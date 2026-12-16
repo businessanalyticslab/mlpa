@@ -1,5 +1,5 @@
-# Who gets the offer?
+# M09 · K-means and RFM
 
-Group 236 shoppers by purchase history and decide how to spend ₹50,000.
+[Current chapter](../part-2-machine-learning/m09-customer-segmentation) · [Interactive reader](https://businessanalyticslab.github.io/mlpa/#M09)
 
-[Interactive lab](https://businessanalyticslab.github.io/mlpa/#M09) · [Study](lesson.ipynb) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/M09/lesson.ipynb) · [Practice](practice.ipynb) · [Run practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/M09/practice.ipynb)
+This folder preserves the pilot URLs.

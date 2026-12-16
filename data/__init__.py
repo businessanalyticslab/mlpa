@@ -1,4 +1,4 @@
-"""Datasets and reusable examples for the MLPA pilot lessons."""
+"""Datasets and reusable examples for the MLPA course."""
 from importlib.resources import files
 import pandas as pd
 
@@ -35,3 +35,10 @@ def rfm(invoices=None, snapshot=365):
         orders=("invoice", "nunique"),
         spend=("inr", "sum"),
     )
+
+
+def load(name):
+    """Load one packaged CSV by catalogue name, for example load("bookings")."""
+    if name not in ['bids', 'bikes', 'bookings', 'cafe', 'couriers', 'delivery', 'demand', 'digits', 'ledger', 'queues', 'retail', 'reviews', 'service', 'tracks']:
+        raise ValueError("Choose a dataset from the MLPA data catalogue")
+    return _read(name + ".csv")

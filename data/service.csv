@@ -1,0 +1,5 @@
+branch,channel,total,fast
+East,Pickup,20,19
+East,Dine-in,80,48
+West,Pickup,80,72
+West,Dine-in,20,10

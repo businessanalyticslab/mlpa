@@ -1,0 +1,106 @@
+# Data catalogue
+
+All business records, fictional tracks and guest comments are original classroom simulations. The digit images come from UCI. The lesson setup cells recreate the simulated tables. Blank mileage in bikes means unknown. No other table uses blanks as a code.
+
+[Checksums and missing counts](manifest.json) · [Course reader](https://businessanalyticslab.github.io/mlpa/)
+
+| CSV | One row | Rows | Chapters |
+|---|---|---:|---|
+| [bids](bids.csv) | One auction bid | 4 | P02 |
+| [bikes](bikes.csv) | One used bicycle listing | 240 | M03 |
+| [bookings](bookings.csv) | One booking known at reservation time | 1,000 | M04, M05, M06, M07, M08, M15 |
+| [cafe](cafe.csv) | One café order line | 10 | P05 |
+| [couriers](couriers.csv) | One delivery | 40 | P07 |
+| [delivery](delivery.csv) | One completed order in sequence | 600 | M01, M02, M14 |
+| [demand](demand.csv) | One trading day | 140 | M11 |
+| [digits](digits.csv) | One handwritten digit | 1,797 | P04, M13 |
+| [ledger](ledger.csv) | One order line | 6 | P06 |
+| [queues](queues.csv) | One lunch period | 100 | P09 |
+| [retail](retail.csv) | One invoice | 1,858 | M09 |
+| [reviews](reviews.csv) | One hand-written review | 26 | M12 |
+| [service](service.csv) | One branch and service channel | 4 | P08 |
+| [tracks](tracks.csv) | One fictional audio track | 90 | M10 |
+
+## bids
+
+One auction bid. name = original spelling including spaces, bid = positive rupees in arrival order. Clean the key before grouping.
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bids.csv) · [P02](https://businessanalyticslab.github.io/mlpa/#P02)
+
+## bikes
+
+One used bicycle listing. age = years, km = distance ridden or missing, type = frame category, price = listing in INR
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bikes.csv) · [M03](https://businessanalyticslab.github.io/mlpa/#M03)
+
+## bookings
+
+One booking known at reservation time. lead = days to arrival, prepaid = deposit indicator, nights = stay length, cancelled = later cancellation flag
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bookings.csv) · [M04](https://businessanalyticslab.github.io/mlpa/#M04) · [M05](https://businessanalyticslab.github.io/mlpa/#M05) · [M06](https://businessanalyticslab.github.io/mlpa/#M06) · [M07](https://businessanalyticslab.github.io/mlpa/#M07) · [M08](https://businessanalyticslab.github.io/mlpa/#M08) · [M15](https://businessanalyticslab.github.io/mlpa/#M15)
+
+## cafe
+
+One café order line. order = receipt, item = product, qty = units, price and cost = rupees per unit, minutes = preparation per unit. Revenue, expense and contribution are line totals. The helper returns the six source columns.
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/cafe.csv) · [P05](https://businessanalyticslab.github.io/mlpa/#P05)
+
+## couriers
+
+One delivery. period = dispatch policy period, minutes = time from order to delivery
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/couriers.csv) · [P07](https://businessanalyticslab.github.io/mlpa/#P07)
+
+## delivery
+
+One completed order in sequence. km = route length, rain = rain flag, zone = delivery area, minutes = observed duration, support = complaint filed after delivery, batch = operating period
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/delivery.csv) · [M01](https://businessanalyticslab.github.io/mlpa/#M01) · [M02](https://businessanalyticslab.github.io/mlpa/#M02) · [M14](https://businessanalyticslab.github.io/mlpa/#M14)
+
+## demand
+
+One trading day. date = local date, meals = unconstrained lunch demand in portions
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/demand.csv) · [M11](https://businessanalyticslab.github.io/mlpa/#M11)
+
+## digits
+
+One handwritten digit. p0 to p63 are the row-major pixels on an 8 × 8 grid, intensity 0 to 16. Label = recorded digit. [UCI Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), E. Alpaydin and C. Kaynak, CC BY 4.0, via scikit-learn. Column names added.
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/digits.csv) · [P04](https://businessanalyticslab.github.io/mlpa/#P04) · [M13](https://businessanalyticslab.github.io/mlpa/#M13)
+
+## ledger
+
+One order line. day = date in January 2026, sku = item code, units = signed quantity with refunds negative, ticket = receipt ID
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/ledger.csv) · [P06](https://businessanalyticslab.github.io/mlpa/#P06)
+
+## queues
+
+One lunch period. day = sequence index, arrivals = visitors, counters = staffed counters, lost = visitors leaving before purchase
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/queues.csv) · [P09](https://businessanalyticslab.github.io/mlpa/#P09)
+
+## retail
+
+One invoice. id = fictional customer, invoice = unique transaction, day = days since 1 January 2025, inr = basket value, returned = full refund.
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/retail.csv) · [M09](https://businessanalyticslab.github.io/mlpa/#M09)
+
+## reviews
+
+One hand-written review. text = fictional guest comment, complaint = human label where 1 requires follow-up. Last six are diagnostic examples
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/reviews.csv) · [M12](https://businessanalyticslab.github.io/mlpa/#M12)
+
+## service
+
+One branch and service channel. branch = counter, channel = order type, total = number served, fast = number within five minutes
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/service.csv) · [P08](https://businessanalyticslab.github.io/mlpa/#P08)
+
+## tracks
+
+One fictional audio track. bpm = beats per minute, energy = intensity, dance = danceability, acoustic = acoustic fraction, vocal = vocal fraction. Last four scaled 0 to 1
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/tracks.csv) · [M10](https://businessanalyticslab.github.io/mlpa/#M10)

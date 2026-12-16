@@ -1,31 +1,46 @@
 # Machine Learning for Predictive Analytics
 
-[**Open the interactive course**](https://businessanalyticslab.github.io/mlpa/) · [Get the offline edition](https://github.com/businessanalyticslab/mlpa/archive/refs/heads/main.zip)
+**[Open the course](https://businessanalyticslab.github.io/mlpa/)** · [First session](start/) · [Data catalogue](data/) · [Revision guide](resources/) · [Capstone briefs](projects/) · [Offline ZIP](https://github.com/businessanalyticslab/mlpa/archive/refs/heads/main.zip)
 
-Choose a case. Read the executed notebook here, explore the experiment in your browser or run your own copy in Colab. Each practice notebook starts from a clean setup.
+Start with a decision. Change a variable in the browser, read the saved output and run your own experiment in Colab. Open a chapter folder for the paired Python scripts. The original P05, M09 and M13 directories preserve published pilot links. Use the two part directories for current lessons.
 
-| Case | Interactive lab | GitHub | Run in Colab | Assignment |
-|---|---|---|---|---|
-| P05 · The bestseller trap | [Explore](https://businessanalyticslab.github.io/mlpa/#P05) | [Read](P05/lesson.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/P05/lesson.ipynb) | [Practise](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/P05/practice.ipynb) |
-| M09 · Who gets the offer? | [Explore](https://businessanalyticslab.github.io/mlpa/#M09) | [Read](M09/lesson.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/M09/lesson.ipynb) | [Practise](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/M09/practice.ipynb) |
-| M13 · Can you fool the digit reader? | [Explore](https://businessanalyticslab.github.io/mlpa/#M13) | [Read](M13/lesson.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/M13/lesson.ipynb) | [Practise](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/M13/practice.ipynb) |
+## Part I · Python for Data Science
 
-## Start here
+| Chapter | Browser experiment | Colab | Independent work |
+|---|---|---|---|
+| [P01 · Variables and arithmetic](part-1-python-for-data-science/p01-variables-and-break-even/) | [Can the festival café break even?](https://businessanalyticslab.github.io/mlpa/#P01) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/practice.ipynb) |
+| [P02 · Lists, sets and dictionaries](part-1-python-for-data-science/p02-collections-and-auctions/) | [Who won the auction?](https://businessanalyticslab.github.io/mlpa/#P02) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/practice.ipynb) |
+| [P03 · Control flow and functions](part-1-python-for-data-science/p03-functions-and-tests/) | [Can two discounts be combined?](https://businessanalyticslab.github.io/mlpa/#P03) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/practice.ipynb) |
+| [P04 · NumPy arrays and masks](part-1-python-for-data-science/p04-numpy-and-pixels/) | [Can you recognise 64 numbers?](https://businessanalyticslab.github.io/mlpa/#P04) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/practice.ipynb) |
+| [P05 · Pandas and grouping](part-1-python-for-data-science/p05-pandas-and-contribution/) | [The bestseller trap](https://businessanalyticslab.github.io/mlpa/#P05) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p05-pandas-and-contribution/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p05-pandas-and-contribution/practice.ipynb) |
+| [P06 · Joins and data quality](part-1-python-for-data-science/p06-joins-and-reconciliation/) | [Where did the extra sales come from?](https://businessanalyticslab.github.io/mlpa/#P06) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/practice.ipynb) |
+| [P07 · Distributions and uncertainty](part-1-python-for-data-science/p07-distributions-and-sampling/) | [Did delivery actually get faster?](https://businessanalyticslab.github.io/mlpa/#P07) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/practice.ipynb) |
+| [P08 · Visualisation and confounding](part-1-python-for-data-science/p08-visualisation-and-confounding/) | [Which branch is really faster?](https://businessanalyticslab.github.io/mlpa/#P08) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/practice.ipynb) |
+| [P09 · Exploratory investigation](part-1-python-for-data-science/p09-exploratory-analysis/) | [Should we add a second counter?](https://businessanalyticslab.github.io/mlpa/#P09) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/practice.ipynb) |
 
-- **Explore** to manipulate the slider, rotate the cluster map or draw a digit. No Python installation needed.
-- **Run** to save a copy in Google Drive. Choose Runtime → Run all. Try the final live experiment, then use the practice link to work independently.
-- **Spyder** users can download the ZIP, extract it, install the packages with `python -m pip install -r requirements.txt` in a Python 3.11 environment, and run the lesson or practice script in each folder. The scripts recreate the data without a network.
-- **Offline** users can open index.html in a browser alongside plotly.min.js. Links to Colab and GitHub need internet access.
+## Part II · Machine Learning and Predictive Decision-Making
 
-## Data and credits
+| Chapter | Browser experiment | Colab | Independent work |
+|---|---|---|---|
+| [M01 · ML workflow and leakage](part-2-machine-learning/m01-prediction-and-leakage/) | [What do we know at checkout?](https://businessanalyticslab.github.io/mlpa/#M01) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/practice.ipynb) |
+| [M02 · Simple linear regression](part-2-machine-learning/m02-linear-regression/) | [How long will this order take?](https://businessanalyticslab.github.io/mlpa/#M02) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m02-linear-regression/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m02-linear-regression/practice.ipynb) |
+| [M03 · Multiple regression and validation](part-2-machine-learning/m03-multiple-regression-and-validation/) | [What is a fair used-bike listing price?](https://businessanalyticslab.github.io/mlpa/#M03) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m03-multiple-regression-and-validation/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m03-multiple-regression-and-validation/practice.ipynb) |
+| [M04 · Logistic regression](part-2-machine-learning/m04-logistic-regression/) | [Which hotel bookings might cancel?](https://businessanalyticslab.github.io/mlpa/#M04) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m04-logistic-regression/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m04-logistic-regression/practice.ipynb) |
+| [M05 · Classification metrics and cost](part-2-machine-learning/m05-classification-metrics-and-costs/) | [Who gets one of 50 reminder calls?](https://businessanalyticslab.github.io/mlpa/#M05) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m05-classification-metrics-and-costs/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m05-classification-metrics-and-costs/practice.ipynb) |
+| [M06 · Nearest neighbours](part-2-machine-learning/m06-nearest-neighbours/) | [Can classmates act as a classifier?](https://businessanalyticslab.github.io/mlpa/#M06) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m06-nearest-neighbours/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m06-nearest-neighbours/practice.ipynb) |
+| [M07 · Decision trees and overfitting](part-2-machine-learning/m07-decision-trees/) | [Can you beat a decision tree?](https://businessanalyticslab.github.io/mlpa/#M07) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m07-decision-trees/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m07-decision-trees/practice.ipynb) |
+| [M08 · Forests, boosting and importance](part-2-machine-learning/m08-ensembles-and-explanations/) | [Are more trees worth the wait?](https://businessanalyticslab.github.io/mlpa/#M08) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m08-ensembles-and-explanations/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m08-ensembles-and-explanations/practice.ipynb) |
+| [M09 · K-means and RFM](part-2-machine-learning/m09-customer-segmentation/) | [Who gets the offer?](https://businessanalyticslab.github.io/mlpa/#M09) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/practice.ipynb) |
+| [M10 · Principal component analysis](part-2-machine-learning/m10-principal-component-analysis/) | [Which songs belong together?](https://businessanalyticslab.github.io/mlpa/#M10) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m10-principal-component-analysis/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m10-principal-component-analysis/practice.ipynb) |
+| [M11 · Time series and inventory](part-2-machine-learning/m11-forecasting-and-inventory/) | [How many lunches should we prepare?](https://businessanalyticslab.github.io/mlpa/#M11) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/practice.ipynb) |
+| [M12 · Text classification and TF-IDF](part-2-machine-learning/m12-text-classification/) | [Is a compliment hiding a complaint?](https://businessanalyticslab.github.io/mlpa/#M12) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/practice.ipynb) |
+| [M13 · Neural networks](part-2-machine-learning/m13-neural-networks-and-vision/) | [Can you fool the digit reader?](https://businessanalyticslab.github.io/mlpa/#M13) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb) |
+| [M14 · Monitoring and drift](part-2-machine-learning/m14-model-monitoring/) | [Would you launch next month?](https://businessanalyticslab.github.io/mlpa/#M14) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m14-model-monitoring/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m14-model-monitoring/practice.ipynb) |
+| [M15 · Capstone and peer audit](part-2-machine-learning/m15-capstone-and-peer-audit/) | [Would another team make the same decision?](https://businessanalyticslab.github.io/mlpa/#M15) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m15-capstone-and-peer-audit/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m15-capstone-and-peer-audit/practice.ipynb) |
 
-[Campus café](data/cafe.csv) has one line per product on an order. Price and cost are rupees per unit. Minutes measure preparation time per unit. [Retail](data/retail.csv) has one row per invoice. Day zero is 1 January 2025. Returns are full refunds. Both cases are simulated.
+## Use the course library
 
-M13 uses [UCI Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49) by E. Alpaydin and C. Kaynak via scikit-learn. Pixels are scaled from 0–16 to 0–1. The browser uses weights from the saved training run. Results can vary by library version. The 3D chart uses Plotly.js (MIT licence).
-
-## Reuse the data and code
-
-In Colab, run this once per session. In a terminal use python -m pip instead of %pip.
+In Colab run the following once per runtime. In a terminal replace %pip with python -m pip.
 
 ```python
 %pip install https://github.com/businessanalyticslab/mlpa/archive/refs/heads/main.zip
@@ -34,13 +49,15 @@ In Colab, run this once per session. In a terminal use python -m pip instead of 
 ```python
 import mlpa
 tickets = mlpa.cafe()
-invoices = mlpa.retail()
 customers = mlpa.rfm()
 X, y = mlpa.digits()
+bookings = mlpa.load("bookings")
 ```
 
-With pandas already imported as pd, load the retail data directly.
+With pandas imported as pd, any catalogue CSV works directly.
 
 ```python
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/retail.csv")
+orders = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/retail.csv")
 ```
+
+[Motion studies and transcripts](assets/video/) · [Python requirements](requirements.txt). The interactive map uses Plotly.js under the MIT licence. Training results may vary slightly across package versions.

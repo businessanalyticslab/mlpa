@@ -1,0 +1,114 @@
+[
+  {
+    "name": "bids",
+    "rows": 4,
+    "columns": 2,
+    "missing": 0,
+    "sha256": "c303b74c1fc40a485dc5598caa2d7681428b35e8ab3f4cd69d152ae4f6c1f222",
+    "units": "P02"
+  },
+  {
+    "name": "bikes",
+    "rows": 240,
+    "columns": 4,
+    "missing": 22,
+    "sha256": "a07685fab18e146c4e9aefb365b6215e7212b29175b82ddf556ed7e687c1f053",
+    "units": "M03"
+  },
+  {
+    "name": "bookings",
+    "rows": 1000,
+    "columns": 4,
+    "missing": 0,
+    "sha256": "9ce838e785f71f428ef3415e3b9071f3527258aa675df73c459d7e07485b8d7c",
+    "units": "M04 M05 M06 M07 M08 M15"
+  },
+  {
+    "name": "cafe",
+    "rows": 10,
+    "columns": 9,
+    "missing": 0,
+    "sha256": "ddbd6098cba6b4276c8c3d30cdb75bce0d8447f0fc9834205e31efe7293f06c4",
+    "units": "P05"
+  },
+  {
+    "name": "couriers",
+    "rows": 40,
+    "columns": 2,
+    "missing": 0,
+    "sha256": "0b4865e8aaee2ef189be7712fb3d0f19a22adbd071e4d6e1680e527dc8a9633d",
+    "units": "P07"
+  },
+  {
+    "name": "delivery",
+    "rows": 600,
+    "columns": 6,
+    "missing": 0,
+    "sha256": "498c5d5f5080da670680bd63a15cffeb9e7b942a206499729f57cbb55f762d76",
+    "units": "M01 M02 M14"
+  },
+  {
+    "name": "demand",
+    "rows": 140,
+    "columns": 2,
+    "missing": 0,
+    "sha256": "101eb6b81e921f7562b9af7c3991c0f2e39e7b35c25c926f8159bd51904bd7e8",
+    "units": "M11"
+  },
+  {
+    "name": "digits",
+    "rows": 1797,
+    "columns": 65,
+    "missing": 0,
+    "sha256": "d7ff1341011182b7af3733b201a919cea2ffe00f25ff23ba48c5e791daffb498",
+    "units": "P04 M13"
+  },
+  {
+    "name": "ledger",
+    "rows": 6,
+    "columns": 4,
+    "missing": 0,
+    "sha256": "7de57508860c1e764d55ff84e3be0c9cb14735dfe7433dd75c61df2fbdc7ec2f",
+    "units": "P06"
+  },
+  {
+    "name": "queues",
+    "rows": 100,
+    "columns": 4,
+    "missing": 0,
+    "sha256": "d5f8ce4ef3fadad72e0b66d368d6d1712c1012dd6ec6ee9306cc027c29dc3abd",
+    "units": "P09"
+  },
+  {
+    "name": "retail",
+    "rows": 1858,
+    "columns": 5,
+    "missing": 0,
+    "sha256": "107599838e09a498c1d050885a6581e6138cbfae9acc5b742d60cea7c2d6b9c8",
+    "units": "M09"
+  },
+  {
+    "name": "reviews",
+    "rows": 26,
+    "columns": 2,
+    "missing": 0,
+    "sha256": "ebca897c12a8b70fc292122d99d1a38fda479bd0d337e64315027cf5a50014fd",
+    "units": "M12"
+  },
+  {
+    "name": "service",
+    "rows": 4,
+    "columns": 4,
+    "missing": 0,
+    "sha256": "c0b346b149f33bb5856e3e30232bd51322c80228fe6e92021bf34c4f13f884be",
+    "units": "P08"
+  },
+  {
+    "name": "tracks",
+    "rows": 90,
+    "columns": 5,
+    "missing": 0,
+    "sha256": "e74fd6e2ecf0005489d20e1c9e2e4207580117212f3d0a65b6dcd7424c6551b3",
+    "units": "M10"
+  }
+]
