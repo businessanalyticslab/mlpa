@@ -6,6 +6,25 @@
 # **P01 · Variables and arithmetic**
 #
 # Rent costs ₹1,800 for one afternoon. You can sell at most 100 drinks. Decide whether to book the stall. Start here even if you have never programmed before.
+#
+# ![Customers wait at the campus lime soda stall while one visitor walks away.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/illustrations/cafe.png)
+
+# %%
+# ## Before you run the till
+#
+# A program is a set of instructions you can repeat with different inputs. Keep the givens, the calculation and the decision separate. If a supplier changes the price of lime, you should be able to change one number and calculate the entire budget again.
+#
+# **Read the symbols aloud.** In `price = 40`, Python gives the name on the left the value on the right. In `price == 40`, Python asks a question with a True or False answer. The text `"40"` looks like a number but adding two copies joins them into `"4040"`. Use `int("40")` for a whole number or `float("40.50")` for a decimal. The hash sign begins a comment that Python ignores.
+#
+# ### Trace the state of the notebook
+#
+# Imagine you have already run `margin = price - cost`. Now run only `price = 35`. The stored margin still says 22. A notebook remembers the result of an earlier calculation. It has no automatic dependency tracking like a spreadsheet. Rerun the margin and profit cells after any change, then restart and run all to confirm the notebook works without leftover values.
+#
+# Multiplication and division happen before addition and subtraction. With 10 orders, `10 * price - cost` deducts ingredients once. `10 * (price - cost)` deducts ingredients ten times. Write both on paper before using Python.
+#
+# **Check yourself.** With a price of ₹40 and a unit cost of ₹18, which expression overstates contribution, and by how much?
+#
+# **Check your reasoning.** The first gives ₹382 and the second gives ₹220. Nine missed ingredient charges explain the ₹162 gap. If your output differs, inspect the current values with `print(price, cost)`.
 
 # %%
 # ## 01 / Run your first cell

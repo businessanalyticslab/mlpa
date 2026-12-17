@@ -8,6 +8,29 @@
 # Write a cancellation rule a receptionist could use. Give the model the same three inputs and ask how much accuracy each extra question buys.
 #
 # **Simulated data** · One booking known at reservation time. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bookings.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#bookings). The setup recreates these rows offline.
+#
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M07.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m07)
+
+# %%
+# ## How a machine writes a rule book
+#
+# Picture the receptionist asking one question at a time. The first question sits at the **root**. Each answer takes a branch to another question or a **leaf**. At the leaf we have a group of training reservations. The fraction cancelled supplies the risk estimate. Following one path is enough to explain a prediction.
+#
+# ### Where do the questions come from?
+#
+# Sort the observed lead times. Between adjacent distinct values consider candidate thresholds. A threshold of 60.5 sends integer lead times up to 60 left and those of 61 or more right. For a binary prepaid indicator, 0.5 separates zero from one. Repeat for each available feature. Compare how mixed the labels are before and after each proposed split.
+#
+# Gini impurity can be understood by randomly assigning a label according to the proportions in the leaf and comparing it with another independent draw. If the cancellation fraction is p, a disagreement happens as cancel then stay, or stay then cancel. Together their probability is 2p(1−p). A half-and-half node gives 0.5. At p = 0.9 it gives 0.18.
+#
+# A split producing a pure group of one can leave almost everyone else in a mixed group. Weight the child impurities by their shares of the parent before subtracting from the parent impurity. This protects against giving a tiny pure node equal influence. Entropy is another criterion that rewards reducing uncertainty. The selected criterion changes how the algorithm values a split.
+#
+# ### Why a rule can look convincing and still fail
+#
+# The standard tree makes the best immediate split it can find, then repeats separately inside each child. This greedy procedure does not search every possible final tree. It can discover an interaction by asking about lead time only among unpaid guests. It can also create a path that describes one unusual person.
+#
+# **Depth** limits how many questions a guest faces. **Minimum leaf size** requires a minimum evidence base at the end of each path. **Pruning** removes branches when the improvement is too small to justify their complexity. Choose these settings with validation data. A leaf with one cancellation out of one reports the same fraction as a leaf with 100 cancellations out of 100, with very different uncertainty.
+#
+# **Check yourself.** A leaf contains 7 cancellations and 13 stays. Its risk is 0.35. A majority vote predicts stay, but a hotel using a 0.30 action threshold would call. The policy can change while the tree stays exactly the same.
 
 # %%
 import numpy as np

@@ -8,6 +8,31 @@
 # You can call at most 50 guests. A false alarm wastes staff time. A missed cancellation can leave a room unsold. Work on validation data and make the trade-off explicit.
 #
 # **Simulated data** · One booking known at reservation time. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bookings.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#bookings). The setup recreates these rows offline.
+#
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M05.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m05)
+
+# %%
+# ## A score is only useful after you choose an action
+#
+# Stand at the hotel desk with 200 reservations and 50 calls. The model supplies one continuous score per booking. The manager needs a yes or no decision. A threshold says “call if the score reaches this level”. A capacity rule says “take the highest scores until we run out of time”. A fixed threshold may produce far more calls on a busy day. A fixed count can force low-value calls on a quiet one.
+#
+# ### Read a confusion matrix in two directions
+#
+# Assign “positive” to cancellation. A positive prediction places the guest on the call list. The true outcome comes from historical reservations, before a new policy changes behaviour. In our worked case the 50 selected include 28 cancellations and 22 stays. Among the 150 others, 31 cancelled and 119 stayed.
+#
+# Read down the selected column to answer the caller’s question. Of the people I call, how many were at risk? Precision is 28/50. Read along the cancelled row to answer the manager’s question. How many of the cancellations did we cover? Recall, also called sensitivity, is 28/59. Specificity is 119/141 among guests who stayed. Accuracy counts correct decisions of either kind, 147/200. Always predicting stay gets 141/200 right and catches no cancellations.
+#
+# The F1 score is 2 × TP divided by 2 × TP + FP + FN. This gives 56/109, about 0.514. It balances precision and recall without assigning a rupee value to either error. A hotel with real costs should examine those costs directly.
+#
+# ### Move the threshold one guest at a time
+#
+# Lowering a threshold adds guests. Recall cannot decrease. Precision can move either way. A precision–recall curve traces these pairs. A ROC curve instead plots recall against the false positive rate, FP divided by all actual stays. ROC AUC describes how often a randomly chosen canceller outranks a randomly chosen guest who stayed, giving ties half credit. Neither area tells us the exact gain at capacity 50.
+#
+# ### Derive a call rule
+#
+# Suppose a successful rescue is worth ₹200 and a call prevents half of otherwise certain cancellations. Expected recovery is risk × 0.5 × ₹200. Pay ₹40 only if this exceeds the cost. Break-even risk is 0.40. At 0.60 the expected net is ₹20. If only one in five can be persuaded, even risk 1 barely covers cost.
+#
+# **Pause.** Would you treat a fall in measured cancellations after calling as proof the old predictions were poor? The action can change the outcome. Keep a randomised comparison group to estimate that effect. The historical confusion matrix evaluates identification, while an experiment evaluates intervention.
 
 # %%
 import numpy as np

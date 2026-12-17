@@ -8,6 +8,33 @@
 # A resale market needs a guide price for a three-year-old road bicycle. Handle missing mileage, represent frame type and decide when to withhold an estimate.
 #
 # **Simulated data** · One used bicycle listing. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bikes.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#bikes). The setup recreates these rows offline.
+#
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M03.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m03)
+
+# %%
+# ## How several inputs become one price
+#
+# A road bicycle and a city bicycle may have the same age and different asking prices. A single line through age averages over those differences. Multiple regression assigns a weight to each input and adds the contributions. With two numerical inputs, picture a tilted plane above a floor whose axes are age and mileage. More predictors extend the same calculation into dimensions we cannot draw.
+#
+# Consider an illustrative rule in raw units. Start at ₹17,000. Deduct ₹900 per year and ₹0.60 per kilometre. Add ₹3,800 for a Road frame or ₹2,000 for a Trail frame, using City as the reference. A three-year-old Road bicycle with 1,500 km gives 17,000 − 2,700 − 900 + 3,800 = ₹17,200. This is a worked example. The fitted pipeline below estimates its own coefficients.
+#
+# ### What does holding other inputs fixed mean?
+#
+# A weight describes a comparison at the same values of the other features. Holding mileage and type fixed, an extra year reduces the example estimate by ₹900. Comparing an old, heavily used City bike with a newer Road bike changes three inputs together. The price gap between them cannot be assigned to age alone.
+#
+# The additive rule also assumes the same depreciation for every frame. If Road frames lose value more slowly, multiply age by a Road indicator and include that product as an **interaction**. Its coefficient changes the age slope only for Road bikes. Validate this extra flexibility on held-out examples.
+#
+# ### Why shrink coefficients?
+#
+# Age and mileage often rise together. A model can assign a large negative weight to age and compensate with a mileage weight while barely changing predictions for typical listings. In another sample the weights may swing. This is multicollinearity. Ridge asks how well a model fits **and** how large its weights are. Its objective is the sum of squared misses plus alpha times the sum of squared weights, excluding the intercept.
+#
+# For two standardised candidate models, suppose the first has error 100 and squared-weight sum 20. The second has error 106 and squared-weight sum 4. At alpha = 1 the scores are 120 and 110. The smaller score wins. At alpha = 0 the first wins. Standardisation prevents the choice of kilometres versus metres from silently changing that penalty. Lasso instead penalises absolute weights and can set some exactly to zero.
+#
+# ### Follow one fold
+#
+# Split the 200 development rows into five groups of 40. For each turn, 160 rows determine the median, scale, categories and regression weights. Transform the other 40 using those learned quantities. Repeat for each alpha. After selecting alpha, the search refits on all 200. The final 40 test listings have never voted on that choice.
+#
+# **Check yourself.** What if a new frame type arrives? The encoder can return zeros for its indicators. That avoids a software error but supplies no evidence about the new category’s premium. Route it for manual pricing.
 
 # %%
 import numpy as np

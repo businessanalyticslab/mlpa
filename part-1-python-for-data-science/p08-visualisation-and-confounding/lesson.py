@@ -10,6 +10,19 @@
 # **Simulated data** · One branch and service channel. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/service.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#service). The setup recreates these rows offline.
 
 # %%
+# ## Choose a chart that answers the decision
+#
+# A manager choosing whom to reward needs comparable rates. A staffing manager may need raw volumes instead. Label the population before choosing the visual. For category totals, aligned bars let the eye compare lengths easily. Start bars at zero because length encodes magnitude. A time series uses position and sequence, so a labelled narrower range can be useful.
+#
+# ### Understand the hidden weights
+#
+# Imagine drawing a random order from East. Its probability of being pickup is the proportion of East orders that are pickup. Its probability of being fast depends both on the channel it comes from and on how well East serves that channel. To get the overall rate, multiply each within-channel rate by the channel’s share and add.
+#
+# East has 20 pickup and 80 dine-in orders. The contribution from pickup is 0.20 × 0.95 = 0.19 and that from dine-in is 0.80 × 0.60 = 0.48. Together they give 0.67. Repeating with West’s own mix changes both the performance figures and the weights. That is why the overall comparison cannot isolate service quality under equal workloads.
+#
+# **Design test.** Draw two bars for each channel using the same vertical scale, branch colours and order throughout. Then write two titles, one for a guest choosing where to eat in and one for a manager planning next month’s actual throughput. The first can compare dine-in alone. The second requires a forecast of the future mix.
+
+# %%
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt

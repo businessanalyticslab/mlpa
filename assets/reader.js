@@ -26,11 +26,11 @@ let done=[],recent=''
 try{done=JSON.parse(localStorage.mlpaCompleted||'[]');recent=localStorage.mlpaLast||''}catch{}
 function index(){
  let count=0,q=el('search').value.toLowerCase().trim()
- el('list').innerHTML=['P','M'].map((p,i)=>{
- let rows=keys.filter(k=>k.startsWith(p)&&[k,course[k].topic,course[k].title,course[k].brief].join(' ').toLowerCase().includes(q))
+ el('list').innerHTML=['P','M','X'].map((p,i)=>{
+ let rows=keys.filter(k=>k.startsWith(p)&&[k,course[k].topic,course[k].title,course[k].brief,course[k].talk?.[0],({M09:'elbow silhouette dbscan mixture hierarchical segmentation',M13:'weights activation bias gradients backpropagation relu sigmoid',X04:'bandits'})[k]].join(' ').toLowerCase().includes(q))
  count+=rows.length
- return rows.length?'<section id="'+(i?'machine':'python')+'"><div class=tag>Part '+(i?'II':'I')+'　/　'+rows.length+' lessons</div><h2>'+ (i?'Machine learning and predictive decision-making':'Python for data science')+'</h2>'+rows.map(k=>{
- let u=course[k];return '<div class=unit><a class=tag href="#'+k+'">'+k+(done.includes(k)?' ✓':'')+'</a><a href="#'+k+'"><b>'+u.topic+'</b><small>'+u.minutes+' min'+(u.movie?' · video':'')+'</small></a><a class=question href="#'+k+'">'+u.title+'</a><a class=action href="#'+k+'/practice">Practice ↗</a></div>'
+ return rows.length?'<section id="'+(['python','machine','advanced'][i])+'"><div class=tag>Part '+(['I','II','III'][i])+'　/　'+rows.length+' lessons</div><h2>'+ (i===2?'Advanced workshops':i?'Machine learning and predictive decision-making':'Python for data science')+'</h2>'+rows.map(k=>{
+ let u=course[k];return '<div class=unit><a class=tag href="#'+k+'">'+k+(done.includes(k)?' ✓':'')+'</a><a href="#'+k+'"><b>'+u.topic+'</b><small>'+u.minutes+' min'+(u.talk?' · narrated':u.movie?' · video':'')+'</small></a><a class=question href="#'+k+'">'+u.title+'</a><a class=action href="#'+k+'/practice">Practice ↗</a></div>'
  }).join('')+'</section>':''}).join('')||'<p>No matches. Try a shorter phrase.</p>'
  el('progress').textContent=count+' chapters shown · '+done.length+' completed on this browser'
  if(keys.includes(recent)){el('resume').href='#'+recent;el('resume').innerText='Resume '+recent+' →'}
@@ -92,7 +92,7 @@ function route(){
  if(!lesson){
  document.title='MLPA · Business Analytics Lab'
  if(guide){el('guide').innerHTML='<a href="#home">← Course</a>'+guides[k];return}
- el('search').value='';index();if(['python','machine'].includes(k))el(k).scrollIntoView();return}
+ el('search').value='';index();if(['python','machine','advanced'].includes(k))el(k).scrollIntoView();return}
  recent=k;try{localStorage.mlpaLast=k}catch{}
  if(!lessons[k]){
  el('reading').textContent='Loading lesson…';el('tools').innerHTML=el('review').innerHTML=el('bottom').innerHTML=el('lab').innerHTML=''
@@ -107,9 +107,51 @@ function route(){
  el('toggle').onclick=()=>{let all=el('toggle').textContent.startsWith('Show');document.querySelectorAll('details.code').forEach(e=>e.open=all);el('toggle').textContent=all?'Collapse code':'Show all code'}
  document.querySelectorAll('article img').forEach(a=>a.onclick=()=>{document.querySelector('dialog img').src=a.src;document.querySelector('dialog').showModal()})
  if(u.movie&&!practice)document.querySelector('#reading h1').insertAdjacentHTML('afterend','<video preload="none" controls playsinline poster="assets/video/'+k+'.png" src="assets/video/'+k+'.mp4"></video><details><summary>Read the video transcript</summary>'+transcripts[k]+'</details>')
+ if(!practice){
+   const article=el('reading'),head=article.querySelector('h1')
+   if(u.talk){
+    const player=article.querySelector('video')
+    if(player){
+      let more=document.createElement('details')
+      more.innerHTML='<summary>Additional animation and transcript</summary>'
+      let transcript=player.nextElementSibling
+      more.append(player,transcript)
+      article.append(more)
+    }
+    head.insertAdjacentHTML('afterend','<div class="watch"><div class="tag">Watch · '+u.talk[0]+'</div><video controls playsinline preload="none" poster="assets/walkthroughs/'+k+'.png" src="assets/walkthroughs/'+k+'.mp4"></video><details><summary>Read the transcript · synthetic voice</summary>'+u.talk[1]+'</details></div>')
+   }
+   head.insertAdjacentHTML('afterend','<details class="contents"><summary>Jump to a section</summary></details>')
+   article.querySelectorAll('h2,h3').forEach(h=>{
+    const jump=document.createElement('button')
+    jump.textContent=h.textContent
+    jump.onclick=()=>{h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView()}
+    article.querySelector('.contents').append(jump)
+   })
+ }
+ if(!practice && ['M09','M13'].includes(k)){
+   const cluster=k==='M09',box=document.createElement('section')
+   box.className='hands'
+   const anchor=Array.from(el('reading').querySelectorAll('h3')).find(n=>n.textContent.includes(cluster?'The elbow method':'Do one complete'))
+   anchor.nextElementSibling.after(box)
+   box.innerHTML='<b>'+(cluster?'Compare one more audience':'Open or close the hidden unit')+'</b><label>'+(cluster?'Number of groups':'Hidden bias')+' <output></output><input type="range" '+(cluster?'min="2" max="6" value="3"':'min="-2" max="1" step="0.1" value="-0.4"')+'></label><div aria-live="polite"></div><button>Reset</button>'
+   let control=box.querySelector('input'),display=box.querySelector('div')
+   function draw(){
+     const x=Number(control.value)
+     box.querySelector('output').value=x
+     if(cluster){
+       const w=[0,708,362.9,266,214.1,177.3,154.2],sil=[0,0,.394,.332,.345,.311,.314],ari=[0,0,.94,.909,.921,.806,.883],size=[0,0,111,55,35,33,23]
+       display.innerHTML=svg(w.slice(1).map((v,i)=>'<rect x="'+(70+i*55)+'" y="'+(178-v*.19)+'" width="34" height="'+(v*.19)+'" fill="'+(i+1===x?'#b54b00':'#39499b')+'"/><text x="'+(87+i*55)+'" text-anchor="middle" y="'+(170-v*.19)+'">'+v+'</text><text x="'+(87+i*55)+'" text-anchor="middle" y="200">'+(i+1)+'</text>').join('')+'<text x="7" y="22">WCSS</text><text x="7" y="200">Groups</text>')+'<p>Adding group '+x+' saves <b>'+(w[x-1]-w[x]).toFixed(1)+'</b> units of squared distance. The smallest audience has <b>'+size[x]+'</b> shoppers.</p>Silhouette <b>'+sil[x]+'</b> · Mean ARI <b>'+ari[x]+'</b><p>Suppose a campaign needs at least 40 people in each group. Which choices survive? Now compare separation and stability.</p>'
+     }else{
+       const z=1+x,h=Math.max(z,0),p=1/(1+Math.exp(.1-.5*h)),g=z>0?(p-1)*.5*.8:0,fix=n=>n.toFixed(3)
+       display.innerHTML=svg('<path d="M40 120H398M190 23V164" stroke="#aaa"/><path d="M40 120H190L390 20" fill="none" stroke="#39499b" stroke-width="4"/><circle cx="'+(190+100*z)+'" cy="'+(120-50*h)+'" r="8" fill="#b54b00"/><text x="198" y="24">ReLU</text><text x="190" y="184">0</text><text x="245" y="184">Hidden score</text><text x="40" y="150">Off</text><text x="290" y="95">On</text>')+'<p>Score = 1 + ('+x+') = <b>'+z.toFixed(1)+'</b>. ReLU sends <b>'+h.toFixed(1)+'</b> forward. The output probability is <b>'+fix(p)+'</b>.</p>Gradient for weight 1 = <b>'+fix(g)+'</b><br>Updated weight = 1.5 − 0.1 × ('+fix(g)+') = <b>'+fix(1.5-.1*g)+'</b><p>'+(z>0?'Try a bias of −1.5. Predict what will change before moving the slider.':'This unit blocks the signal. We use a derivative of zero at the bend. The output bias can still learn.')+'</p>'
+     }
+   }
+   control.oninput=draw;box.querySelector('button').onclick=()=>{control.value=control.defaultValue;draw()};draw()
+ }
+
  if(u.exp)simulate(k);else showPilot(['P05','M09','M13'].indexOf(k))
  showQuiz(k)
- el('bottom').innerHTML='<button id=done>'+(done.includes(k)?'Completed ✓':'Mark complete')+'</button><a href="#'+k+(practice?'':'/practice')+'">'+(practice?'Review lesson':'Practice')+'</a>'+(idx<23?'<a href="#'+keys[idx+1]+'">Next · '+keys[idx+1]+' →</a>':'<a href="#projects">Capstone briefs →</a>')
+ el('bottom').innerHTML='<button id=done>'+(done.includes(k)?'Completed ✓':'Mark complete')+'</button><a href="#'+k+(practice?'':'/practice')+'">'+(practice?'Review lesson':'Practice')+'</a>'+(idx<keys.length-1?'<a href="#'+keys[idx+1]+'">Next · '+keys[idx+1]+' →</a>':'<a href="#projects">Capstone briefs →</a>')
  el('done').onclick=()=>{done=done.includes(k)?done.filter(e=>e!==k):[...done,k];try{localStorage.mlpaCompleted=JSON.stringify(done)}catch{}el('done').innerText=done.includes(k)?'Completed ✓':'Mark complete'}
 }
 window.onhashchange=route;route()

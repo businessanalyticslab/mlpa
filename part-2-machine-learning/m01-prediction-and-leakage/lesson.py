@@ -8,6 +8,40 @@
 # A checkout screen must warn customers about deliveries over 40 minutes. Decide which information is available when the promise is made. Keep the final 150 orders for the later monitoring lesson.
 #
 # **Simulated data** · One completed order in sequence. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/delivery.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#delivery). The setup recreates these rows offline.
+#
+# ![A courier navigates a rainy route between the café and a hotel.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/illustrations/dispatch.png)
+#
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M01.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m01)
+
+# %%
+# ## What does a machine actually learn?
+#
+# A dispatcher can write a rule such as “warn the customer when the route exceeds nine kilometres.” A learning algorithm takes historical examples, compares candidate rules and chooses one according to a numerical criterion. The **algorithm** is the procedure for finding the rule. The **model** is what remains after fitting, ready to accept a new order. The **policy** decides how to act on its output. You can change the warning threshold without teaching the model anything new.
+#
+# ### Turn the business question into rows
+#
+# Picture one order placed at 12:10. The route is eight kilometres and it is raining. It arrives at 12:54. The input row is a set of features available at 12:10. Its later label is 44 minutes. If the service promise is 40 minutes, we could instead label this order 1 for late. The same order supports two different models.
+#
+# | Question | Target or feedback | Form of learning |
+# |---|---|---|
+# | When will lunch arrive? | Observed minutes | Supervised regression |
+# | Will it exceed 40 minutes? | Late or on time | Supervised classification |
+# | Which customers behave similarly? | No assigned group | Unsupervised clustering |
+# | Which offer should we try next? | Response to the offer actually shown | Sequential learning from rewards |
+#
+# **Features** are commonly written as X, with one row per order and one column per attribute. The letter y denotes the target values in the same row order. A single order can have multiple inputs and just one target. Shuffling X separately from y destroys that connection.
+#
+# ### Learning, choosing and examining
+#
+# Consider three rules predicting a duration of 30, 40 and 50 minutes for our 44-minute trip. Their absolute errors are 14, 4 and 6. If every error minute costs the same, the middle rule does best here. Across a fleet we need a summary over many trips. The quantity used to penalise an error is called a **loss**. Fitting searches for parameters that make training loss small. Even perfect recall of yesterday’s orders would be useless if tomorrow’s orders are different.
+#
+# Use **training** data to learn, **validation** data to choose settings and **test** data to estimate performance after your choices are frozen. Think of exercises, a mock exam and an unseen exam. Repeatedly revising the model in response to the final score turns the exam into another practice set. Here the most recent period also lets us ask whether the operating environment changed.
+#
+# ### Read the lab without knowing decision trees yet
+#
+# The tree asks questions such as “Is the trip longer than nine kilometres?” It uses historical labels to decide which questions help most. A depth limit restricts how many successive questions it can ask. In the lab, `fit` learns from old orders and `predict` applies the learned questions to unseen inputs. M07 opens the tree and explains how it selects questions.
+#
+# **Pause.** The platform records its final refund amount perfectly. Can you use it to forecast late orders at checkout? No. Availability at the moment of action matters more than its correlation with the outcome.
 
 # %%
 import numpy as np

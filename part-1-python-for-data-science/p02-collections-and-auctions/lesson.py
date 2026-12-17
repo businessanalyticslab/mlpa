@@ -8,6 +8,26 @@
 # Four bids arrive at a charity auction. The host thinks there are four bidders. Recover each person’s highest bid and report any tie. You need variables from P01.
 
 # %%
+# ## How should the auction remember a bid?
+#
+# Think of the auctioneer reading a message aloud. The name and amount belong together. That pair is a **tuple**. A chronological list of these pairs records what happened. A dictionary answers a different question quickly, such as “What is Ravi’s best offer?” A set of names answers “How many distinct people are here?” You can derive those summaries from events. You cannot reconstruct the original events from a set.
+#
+# | Operation | Read it as | Watch out for |
+# |---|---|---|
+# | `bids[1]` | Second event | Indexing starts at zero |
+# | `bids[1][0]` | Name on the second event | The second index enters the tuple |
+# | `bids[-2:]` | Last two events | Slicing returns a new list |
+# | `bids.append(("Ravi", 750))` | Add an event | This changes the existing list |
+#
+# ### Decode a loop before the shorthand
+#
+# `for name, amount in bids` takes one pair at a time and assigns its two values to two variables. The lines indented below it run once per pair. In a list comprehension such as `[amount for name, amount in bids]`, the expression at the front tells Python what to save after each pass. Try reading the part after “for” first.
+#
+# A string method creates a cleaned value. The raw spelling survives in the source list. Sorting with `key=lambda pair: pair[1]` gives Python a tiny function whose answer is the field to compare. Sorting entire tuples without this instruction compares names first.
+#
+# **Self-check.** Two “Asha” accounts have different customer numbers. Would trimming the name and keeping only the higher bid be valid? No. Normalise spelling for display, but use the customer number as the key when identity matters.
+
+# %%
 # ## 01 / Preserve the evidence
 # A list keeps order. Each tuple pairs a name with a rupee bid. Index 0 means the first entry and −1 the last. A slice stops just before its second index.
 

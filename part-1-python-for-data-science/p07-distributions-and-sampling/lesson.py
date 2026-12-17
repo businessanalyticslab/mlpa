@@ -10,6 +10,21 @@
 # **Simulated data** · One delivery. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/couriers.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#couriers). The setup recreates these rows offline.
 
 # %%
+# ## What does the customer experience?
+#
+# Order the times from fastest to slowest. The median describes the centre by position. The arithmetic mean spreads all minutes equally across orders. A single very long wait changes the mean even if most customers see no change. A percentile gives a boundary in the ordered observations. The 90th percentile speaks to the slow tail.
+#
+# The **interquartile range** is the 75th percentile minus the 25th. It measures the spread of the middle half. A conventional boxplot flags observations more than 1.5 interquartile ranges beyond either quartile. The flag starts a conversation. A storm, an incorrect timestamp and an ordinary but rare delay require different treatment.
+#
+# ### Why resample?
+#
+# Twenty deliveries give one median. Imagine repeating the day with another twenty. The result would vary. Bootstrapping approximates that variability by drawing repeatedly from the observations we have, allowing a delivery to appear more than once. Sampling all twenty without replacement would only change their order and return exactly the same median.
+#
+# The interval below describes variation under the resampling assumptions. It cannot repair a biased sample. If all new deliveries came from one unusually quiet afternoon, sampling that afternoon again would preserve the bias. When orders share a driver or a day, consider resampling whole drivers or days.
+#
+# **Check yourself.** In a service with 100 identical 20-minute deliveries except one that takes 120 minutes, that single replacement raises the mean by one minute. The median remains 20. Which measure should drive a refund policy for individual waits over 45 minutes? Count breaches directly.
+
+# %%
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt

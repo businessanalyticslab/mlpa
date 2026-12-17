@@ -8,6 +8,27 @@
 # A shop promises 10% off baskets of at least ₹1,000 and a further ₹80 for members. The bill cannot go below zero. Write one consistent rule for all cashiers.
 
 # %%
+# ## Turn a policy into a sequence of decisions
+#
+# A cashier must answer three questions in order. Is the basket valid? Is the percentage offer earned? Is the customer a member? Try this trace before looking at code.
+#
+# | Point in the calculation | Value of total | Value of due |
+# |---|---:|---:|
+# | A member brings a ₹1,200 basket | 1,200 | 1,200 |
+# | After the percentage offer | 1,200 | 1,080 |
+# | After the member benefit | 1,200 | 1,000 |
+#
+# Preserving the original total matters because eligibility refers to what was purchased. Changing that input while computing the discount can make a customer fail an eligibility test they had already passed.
+#
+# ### Learn to read a function call
+#
+# `def` introduces a named procedure. The names between parentheses are parameters. When you call `bill(1200, True)`, the function receives these two values for this call. A default such as `member=False` saves you from specifying the ordinary case. Variables created inside the function are local. A new call starts its own calculation.
+#
+# `return` ends the call and hands a value to the caller. `print` merely displays something. If a function only prints a bill, another function cannot use that displayed number as the amount payable. It receives `None` without an explicit return.
+#
+# **Debug a boundary.** Indenting the membership deduction inside the percentage block would deny membership benefits to a ₹500 basket. An ordinary member with that basket should pay ₹420. Test this case and an invalid negative input separately. A negative input should raise a clear exception, since a refund follows different rules.
+
+# %%
 # ## 01 / Translate a promise
 # A comparison produces True or False. The colon opens an indented block. The ≥ boundary matters for customers spending exactly ₹1,000.
 

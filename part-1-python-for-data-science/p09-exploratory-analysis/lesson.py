@@ -10,6 +10,23 @@
 # **Simulated data** · One lunch period. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/queues.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#queues). The setup recreates these rows offline.
 
 # %%
+# ## Build a decision brief from a messy question
+#
+# “Do we need another counter?” combines demand, service quality and money. Specify an action you could reverse, a population and a time window. Here the action is to staff one additional counter for one lunch period. The primary outcome is contribution after wages. Walkaways measure the mechanism. Waiting time and staff workload are useful safeguards.
+#
+# ### What evidence can the data provide?
+#
+# The two groups were selected by managers. If a manager expects a long queue, opening a counter is more likely. This is **selection bias**. Even a perfect record of outcomes cannot tell you what would have happened to a particular lunch if the other staffing choice had been made. That missing alternative is the counterfactual.
+#
+# Look for periods where both choices occur at similar levels of traffic. If every lunch with over 100 arrivals has two counters, there is no direct evidence of performance with one counter at that volume. The safer response is to acknowledge the gap and design a trial.
+#
+# ### A trial you could actually run
+#
+# Pair the same weekday in adjacent weeks. Within each pair, use a coin toss to assign the extra worker to one lunch. Record the assigned staffing even if a worker is absent. Compare within-pair differences and show variation across pairs. Record holidays, menu changes and interruptions. Decide in advance how much queue growth would trigger emergency staffing.
+#
+# **Check yourself.** Can you pay for the worker with three additional buyers? Three times ₹45 is ₹135. The worker costs ₹150. A recommendation should specify how often four or more recoveries seem plausible and how the trial will find out.
+
+# %%
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt

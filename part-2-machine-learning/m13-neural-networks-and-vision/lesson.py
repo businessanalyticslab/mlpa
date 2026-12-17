@@ -1,5 +1,8 @@
-# https://businessanalyticslab.github.io/mlpa/#M13/lesson
-# https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb
+# %%
+# [Interactive lab](https://businessanalyticslab.github.io/mlpa/#M13/lesson) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.py) · [Course index](https://businessanalyticslab.github.io/mlpa/)
+#
+# **Running this notebook** · In Colab, save a copy in Drive and run from the top. GitHub shows saved results. Follow the interactive lab link to experiment without Python.
+
 # %%
 # # Can you fool the digit reader?
 #
@@ -8,6 +11,68 @@
 #
 # **You need** arrays, train/test splits and classification accuracy. Trace an image through a network, compare it with a linear model and design a review rule. The benchmark contains individual digits. Real addresses would require additional steps.
 #
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M13.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m13)
+
+# %%
+# ## What is inside a digit reader?
+#
+# When you see a four, you might look for a vertical stroke and a crossbar. We could try to describe every acceptable version of a four with rules. Instead we show a model labelled images and let it adjust a large collection of numbers until useful combinations of pixels help it predict the labels. This is supervised learning.
+#
+# ### From a pixel to a neuron
+#
+# Each pixel is an input. A **weight** tells a particular neuron how much an input contributes to its score. A positive weight raises the score as that pixel gets darker. A negative weight lowers it. A small weight has little effect for this neuron. The same pixel can have different weights in other neurons.
+#
+# A **bias** is an adjustable starting value added once, even if every input is zero. It moves the point at which the neuron becomes active. This is a model parameter, distinct from social bias or statistical bias. With a positive weight and a sufficiently negative bias, a faint stroke may do nothing while a strong stroke activates the unit.
+#
+# Consider a tiny detector with two input intensities, 0.8 and 0.2. Give the inputs weights 1.5 and −1 and add bias −0.4. The weighted sum is 0.8 × 1.5 + 0.2 × (−1) − 0.4 = 0.6. Swap the intensities and the sum becomes −0.9. The same total ink produces a different response because its position changed.
+#
+# ### Why an activation function is needed
+#
+# An activation converts the weighted sum z into the value passed to the next layer. Suppose one layer computes 2x + 1 and the next simply multiplies by three and adds four. Together they compute 6x + 7, another straight line. Repeating this without a nonlinear step adds parameters without creating a richer shape. A bend or gate between layers lets the model combine simple responses into more flexible patterns.
+#
+# | Function | What it returns | Where it helps | Limitation |
+# |---|---|---|---|
+# | ReLU | Larger of zero and z | Hidden layers with simple on/off behaviour | A unit that stays negative receives zero local gradient |
+# | Sigmoid | A value between 0 and 1 | One binary output, such as damaged versus intact | Very large magnitudes produce tiny changes |
+# | Tanh | A value between −1 and 1 | Hidden responses where both signs matter | Also flattens at the ends |
+# | Softmax | A vector of positive shares summing to one | One of ten mutually exclusive digits | The largest share can still be wrong |
+#
+# A ReLU passes 0.6 and blocks −0.9 in our detector. A sigmoid would pass about 0.646 and 0.289. Softmax compares several final scores at once. If two scores are identical and the other classes are absent, they each receive half the mass. Adding a constant to all final scores leaves the shares unchanged.
+
+# %%
+# ## Trace the structure of our network
+#
+# The input is an 8 × 8 image flattened to 64 values. A **dense** layer connects every input to every hidden unit. Each of our 32 hidden units receives 64 weights plus a bias. The ten output units each receive 32 weights plus a bias. The architecture therefore has 64 × 32 + 32 = 2,080 parameters in the first layer and 32 × 10 + 10 = 330 in the second. That is 2,410 numbers adjusted during training.
+#
+# The 32 responses are called hidden because the dataset does not supply a correct label for any of them. One might be sensitive to a stroke, but it is unsafe to assume every unit has a simple visual meaning. The ten final raw scores are called logits. Softmax converts these to the reported class scores. The largest score determines the predicted digit. This entire calculation is the **forward pass**.
+#
+# ### What tells the network it made a mistake?
+#
+# Suppose the true digit is four. Predicting probability 0.8 for four gives a cross-entropy loss of −log(0.8), about 0.223. Giving four just 0.01 gives a much larger loss of 4.605. Two models can both choose the wrong digit and yet differ substantially in loss. The loss supplies a learning signal even between predictions whose winning class does not change.
+
+# %%
+# ## Backpropagation without a calculus course
+#
+# Imagine adjusting one dial and asking how strongly the final loss changes. That sensitivity is a **gradient**. A positive gradient means a small increase in that parameter raises the loss near the current setting. Gradient descent nudges the parameter in the opposite direction. The learning rate controls the size of a nudge.
+#
+# Backpropagation computes the sensitivities efficiently, starting at the output and working backwards. It reuses the forward pass instead of trying thousands of separate experiments. The optimiser then decides how to update parameters. The two jobs are separate.
+#
+# 1. **Start at the prediction.** For softmax and cross-entropy, subtract the target vector from the probability vector. If the true four gets 0.30, its score signal is 0.30 − 1 = −0.70. A wrong nine at 0.60 gets +0.60.
+# 2. **Connect the error to the output weights.** A hidden unit active at 0.5 contributed half as much per unit of weight as one active at 1. Its weight leading to four receives gradient 0.5 × (−0.70) = −0.35 for this example.
+# 3. **Pass responsibility backwards.** For each hidden unit, weight the signals from all ten outputs by their connecting weights and add them. Multiply by the local activation slope. An active ReLU passes this sensitivity through. A negative ReLU blocks it.
+# 4. **Reach the input weights.** Multiply the hidden signal by each input value. A blank pixel gives zero weight gradient for that particular example. The bias has an effective input of one, so it can still move.
+#
+# A **batch** groups examples before an update. An **epoch** completes one pass over the training set. Starting weights differ across units so they can learn different responses. Our library uses Adam by default, which adapts step sizes using recent gradients and their squared values. The hand calculation later uses ordinary gradient descent so you can verify every number.
+#
+# ### When should learning stop?
+#
+# Watch training loss and validation performance separately. Falling training loss with worsening validation performance warns of overfitting. Fewer hidden units, regularisation, early stopping or realistic additional examples may help. Choose these changes on development data. Reserve the test batch for the chosen procedure.
+#
+# **Operational check.** Softmax will assign a winning digit even to a scribble. A reviewer threshold can catch uncertainty but cannot catch every confident error. The camera experiment below tests this weakness directly. The advanced clothing lab changes the architecture so a small detector can be reused at many positions.
+#
+# [Further reading on multilayer perceptrons](https://scikit-learn.org/stable/modules/neural_networks_supervised.html)
+
+# %%
 # ## 01 / Human versus machine
 #
 # Vote before running the reveal. Record the six digits and circle the one you trust least. These examples come from validation data. The test set stays sealed until the review policy is fixed.
@@ -74,6 +139,67 @@ plt.ylabel("Training loss")
 plt.title("How quickly does training loss flatten?")
 plt.tight_layout()
 plt.show()
+
+# %%
+# ### Compare the responses on the same input
+#
+# The vertical line at zero is where a ReLU changes behaviour. Check how much each function changes between scores of four and five. A nearly flat curve sends a small sensitivity back to earlier layers.
+
+# %%
+z_grid = np.linspace(-5,5,250)
+fig,axes = plt.subplots(1,3,figsize=(10,3.3))
+for ax,title,response in zip(axes,["ReLU","Sigmoid","Tanh"],
+    [np.maximum(0,z_grid),1/(1+np.exp(-z_grid)),np.tanh(z_grid)]):
+    ax.axvline(0,color="grey",ls=":")
+    ax.axhline(0,color="grey",ls=":")
+    ax.plot(z_grid,response,color="#39499b",lw=3)
+    ax.set(xlabel="Weighted sum",title=title)
+axes[0].set_ylabel("Activation")
+plt.tight_layout()
+plt.show()
+print("Learned connections", [a.shape for a in net.coefs_])
+print("Parameters", sum(a.size for a in net.coefs_ + net.intercepts_))
+
+# %%
+# ### Do one complete learning step
+#
+# Temporarily shrink the task to “is this a four?” Use one positive training example with two pixels, one ReLU hidden unit and one sigmoid output. The neuron from the earlier example produces 0.6. Give the output a weight of 0.5 and a bias of −0.1. Its score is 0.2 and its probability is about 0.55. We would like it to move up for this positive example.
+#
+# The output gradient is about −0.45. The signal passed to the hidden unit is −0.45 × 0.5 = −0.225 because its ReLU is active. The gradient for the first pixel weight is about −0.225 × 0.8 = −0.18. With learning rate 0.1 the new weight is 1.5 − 0.1 × (−0.18) = 1.518. Compute every gradient with the **old** weights before moving any of them.
+
+# %%
+pixels = np.array([.8,.2])
+params = np.array([1.5,-1.,-.4,.5,-.1])
+def forward(theta):
+    z = pixels @ theta[:2] + theta[2]
+    h = max(0.,z)
+    p = 1/(1+np.exp(-(theta[3]*h+theta[4])))
+    return z,h,p,-np.log(p)
+
+z,h,p,loss = forward(params)
+out_signal = p-1
+hidden_signal = out_signal*params[3]*(z>0)
+grad = np.r_[pixels*hidden_signal, hidden_signal, h*out_signal, out_signal]
+new_params = params-.1*grad
+print(pd.DataFrame({"old":params,"gradient":grad,"new":new_params},
+                   index=["pixel 1","pixel 2","hidden bias","output weight","output bias"]).round(4))
+print("Probability and loss before",np.round(forward(params)[2:],4))
+print("Probability and loss after ",np.round(forward(new_params)[2:],4))
+
+# %%
+# ### Check backpropagation independently
+#
+# A gradient is the change in loss per small change in a parameter. Nudge only the first weight up and down, measure the loss difference and divide by the distance between those two settings. This numerical estimate is slow for thousands of weights but makes a good audit.
+
+# %%
+step = np.array([.00001,0,0,0,0])
+numerical = (forward(params+step)[3]-forward(params-step)[3])/(2*step[0])
+print("Numerical check",round(numerical,6),"Backward pass",round(grad[0],6))
+assert np.isclose(numerical,grad[0])
+assert forward(new_params)[3] < loss
+
+# %%
+# The decrease shows improvement on one example. It tells us nothing yet about other people's handwriting. Change the hidden bias to −2 and rerun the two cells. Check which gradients become zero. The output bias can still change even when the hidden detector is inactive. Restore the original settings before continuing.
 
 # %%
 # Both models score 97.2% here. Compare the two percentages before choosing a model. A falling training curve alone cannot prove that a new handwriting style will be recognised. We study the network even if the simpler rival is competitive.
@@ -179,3 +305,14 @@ print("After masking", trace(drawing.ravel())[1].round(3))
 # **Exit** · Why might a confident mistake slip past a score threshold? Would the same policy work after the camera moves?
 #
 # Data credit · UCI Optical Recognition of Handwritten Digits, E. Alpaydin and C. Kaynak, via scikit-learn. [Dataset record](https://doi.org/10.24432/C50P49).
+
+# %%
+# ## Live experiment
+# Run this optional display cell after the lesson. If your viewer blocks embedded controls, use the [browser experiment](https://businessanalyticslab.github.io/mlpa/#M13/lesson).
+
+# %%
+# [Start practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb) · [Return to the case](https://businessanalyticslab.github.io/mlpa/#M13)
+
+# %%
+# ## Take this further
+# [Can a scanner recognise a shifted shirt?](https://businessanalyticslab.github.io/mlpa/#X03) · Replace a position-specific digit reader with a small convolutional classifier. A warehouse wants to separate T-shirts and trousers in a controlled scanner. Use the gradient exercise in M13 first.

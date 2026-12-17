@@ -38,6 +38,17 @@ Start with a decision. Change a variable in the browser, read the saved output a
 | [M14 · Monitoring and drift](part-2-machine-learning/m14-model-monitoring/) | [Would you launch next month?](https://businessanalyticslab.github.io/mlpa/#M14) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m14-model-monitoring/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m14-model-monitoring/practice.ipynb) |
 | [M15 · Capstone and peer audit](part-2-machine-learning/m15-capstone-and-peer-audit/) | [Would another team make the same decision?](https://businessanalyticslab.github.io/mlpa/#M15) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m15-capstone-and-peer-audit/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m15-capstone-and-peer-audit/practice.ipynb) |
 
+## Advanced workshops
+
+Choose a follow-up after the relevant core chapter. X01 extends the music map, X02 the retail case, X03 the digit reader and X04 decision costs.
+
+| Workshop | Case | Colab | Independent work |
+|---|---|---|---|
+| [X01 · Recommendation systems](advanced/x01-film-recommendations/) | [What should we screen next?](https://businessanalyticslab.github.io/mlpa/#X01) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/practice.ipynb) |
+| [X02 · Anomaly detection](advanced/x02-returns-anomaly-detection/) | [Which returns deserve a second look?](https://businessanalyticslab.github.io/mlpa/#X02) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/practice.ipynb) |
+| [X03 · Convolutional neural networks](advanced/x03-convolutional-image-classifier/) | [Can a scanner recognise a shifted shirt?](https://businessanalyticslab.github.io/mlpa/#X03) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/practice.ipynb) |
+| [X04 · Exploration and exploitation](advanced/x04-bandits-and-cafe-offers/) | [Which café special should we try next?](https://businessanalyticslab.github.io/mlpa/#X04) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/practice.ipynb) |
+
 ## Use the course library
 
 In Colab run the following once per runtime. In a terminal replace %pip with python -m pip.
@@ -61,3 +72,5 @@ orders = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlp
 ```
 
 [Motion studies and transcripts](assets/video/) · [Python requirements](requirements.txt). The interactive map uses Plotly.js under the MIT licence. Training results may vary slightly across package versions.
+
+[19 narrated walkthroughs and transcripts](assets/walkthroughs/) · [Compare clustering methods and defend the elbow](https://businessanalyticslab.github.io/mlpa/#M09) · [Calculate and check a gradient](https://businessanalyticslab.github.io/mlpa/#M13)

@@ -1,5 +1,15 @@
-# https://businessanalyticslab.github.io/mlpa/#P05/lesson
-# https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p05-pandas-and-contribution/lesson.ipynb
+# %%
+# [Interactive lab](https://businessanalyticslab.github.io/mlpa/#P05/lesson) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p05-pandas-and-contribution/lesson.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p05-pandas-and-contribution/lesson.py) · [Course index](https://businessanalyticslab.github.io/mlpa/)
+#
+# **Running this notebook** · In Colab, save a copy in Drive and run from the top. GitHub shows saved results. Follow the interactive lab link to experiment without Python.
+
+# %%
+# **Data** · [Download the simulated cafe ledger](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/cafe.csv). The setup below recreates the data offline. To load the published version instead, replace the setup for this table with the following line after importing pandas.
+#
+# ```python
+# sales = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/cafe.csv")
+# ```
+
 # %%
 # # The bestseller trap
 #
@@ -7,7 +17,24 @@
 # You run a campus café. Tomorrow's menu board has room for one item. The cashier votes for the biggest seller. The chef disagrees. What would you check before choosing?
 #
 # **You need** basic arithmetic and variables. Learn to read a CSV, calculate a new column and defend a ranking. Work through the ticket, the full ledger and a cost shock. All café figures are simulated for this exercise.
+
+# %%
+# ## From a receipt to a DataFrame
 #
+# The cashier remembers individual orders. The owner wants an item ranking. To move between them, establish the **grain**, meaning what one row represents. Two lines with order 101 indicate a basket with two different products. The line count, the number of distinct receipts and the number of individual products sold answer different questions.
+#
+# Think of a DataFrame as columns sharing an index. Selecting `sales["qty"]` gives a labelled one-dimensional Series. Selecting `sales[["qty"]]` keeps a two-dimensional table. The inner brackets form a list of requested names. A comparison such as `sales["qty"] >= 3` returns a Boolean for every line. Use those results inside `sales.loc[mask, ["item", "qty"]]` to inspect only qualifying lines.
+#
+# ### A safe order of operations
+#
+# 1. Check `sales.shape`, then `sales.dtypes`. A currency column containing a rupee symbol may have been read as text.
+# 2. Derive line totals while both price and quantity are still attached to the right product.
+# 3. Group by the decision unit, here the item. Choose a separate operation for each column. Quantities add, unit prices usually do not.
+# 4. Compare the sum of grouped totals with the line-level total. Check one receipt manually too.
+#
+# **Check yourself.** Two cold brews sell for ₹100 each and a third sells for ₹70. If the first two share one line, the two line prices average ₹85. The effective selling price is ₹270 divided by three units, or ₹90. Grouping early can erase the quantities needed to calculate that weighted average.
+
+# %%
 # ## 01 / Read one ticket
 #
 # A row is one item on an order. An order can have several rows. Prices are actual selling prices in rupees and costs are per unit. We will reconstruct the same small CSV in memory so this runs even offline. The file is also in the data folder.
@@ -104,3 +131,14 @@ print(pd.DataFrame({"possible_units": capacity, "extra_INR": extra}))
 # **Submit** a two-row comparison and a 50-word recommendation. Name the constraint, a calculation and a reason your choice could fail. Test the board on comparable lunch periods randomly assigned to different displays. Compare total contribution per period.
 #
 # **Exit** · Can the revenue leader have negative contribution? Write one example. Then open the practice file for a different demand limit.
+
+# %%
+# ## Live experiment
+# Run this optional display cell after the lesson. If your viewer blocks embedded controls, use the [browser experiment](https://businessanalyticslab.github.io/mlpa/#P05/lesson).
+
+# %%
+# [Start practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p05-pandas-and-contribution/practice.ipynb) · [Return to the case](https://businessanalyticslab.github.io/mlpa/#P05)
+
+# %%
+# ## Take this further
+# [Which café special should we try next?](https://businessanalyticslab.github.io/mlpa/#X04) · The café can display one offer per visitor. Learn from feedback while balancing immediate contribution against information for tomorrow. Start after M05.

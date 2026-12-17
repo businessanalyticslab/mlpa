@@ -1,5 +1,15 @@
-# https://businessanalyticslab.github.io/mlpa/#M09/practice
-# https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/practice.ipynb
+# %%
+# [Interactive lab](https://businessanalyticslab.github.io/mlpa/#M09/practice) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m09-customer-segmentation/practice.py) · [Course index](https://businessanalyticslab.github.io/mlpa/)
+#
+# **Running this notebook** · In Colab, save a copy in Drive and run from the top. GitHub shows saved results. Follow the interactive lab link to experiment without Python.
+
+# %%
+# **Data** · [Download the simulated retail ledger](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/retail.csv). The setup below recreates the data offline. To load the published version instead, replace the setup for this table with the following line after importing pandas.
+#
+# ```python
+# ledger = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/retail.csv")
+# ```
+
 # %%
 # # Practice · Does a simple rule win?
 #
@@ -74,3 +84,15 @@ for k in [2,4]:
 
 # %%
 # **Hand in** a comparison table and a recommendation. Score out of 5 for overlap (1), budget and holdout (2), stability (1) and a measurable outcome (1). Explain why the ledger cannot identify customers persuaded by a discount.
+
+# %%
+# [Review the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/lesson.ipynb) · [Return to the case](https://businessanalyticslab.github.io/mlpa/#M09)
+
+# %%
+# ## Extension · Defend the elbow
+# Compute inertia from one through eight centres. Make a chart of the absolute drop and a second chart of the percentage drop. Compare your choice with stability. Explain one reason to keep a less compact solution. Repeat the density experiment with two radii and count unassigned customers.
+
+# %%
+candidate_k = range(1,9)
+wcss = [fit_groups(X,j).inertia_ for j in candidate_k]
+# Use np.diff and label the first difference at k=2.

@@ -10,6 +10,27 @@
 # **Simulated data** · One order line. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/ledger.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#ledger). The setup recreates these rows offline.
 
 # %%
+# ## Why a lookup can change your totals
+#
+# The order ledger records events, while the catalogue describes products. A good product code identifies one catalogue entry for the date of sale. Many receipt lines can refer to that one product. A join pairs rows that share a key. If two matching records exist in each table, you get four pairs.
+#
+# | Join | Rows retained | Audit question |
+# |---|---|---|
+# | Left | Every ledger row and all matches | Did every sale find a price? |
+# | Inner | Only matching keys | Which sales would disappear? |
+# | Outer | Everything from both sources | Are there products without sales? |
+#
+# A missing price is an absence of information. A zero price asserts that the customer paid nothing. Substituting zero can make a broken system appear to reconcile. Look at missing counts before aggregation and quarantine unresolved sales.
+#
+# ### Read the dates and signs
+#
+# A date stored as text can sort alphabetically. Converting to a date makes comparisons chronological and allows you to calculate elapsed days. Here the day number is padded so day 2 becomes 02 before conversion. For an ambiguous date such as 04/05/2026, request the source convention and give pandas an explicit format.
+#
+# A refund has a negative unit count. When item B sells once and is returned once, the net quantity is zero. Both events still matter to the returns team. Keep gross sales and refund totals alongside net totals if you are diagnosing customer dissatisfaction.
+#
+# **Check yourself.** Six source lines become six output lines. Does this prove the join worked? No. A left join without any duplicate matches can still leave prices missing. Check both uniqueness on the right and completeness of the matches.
+
+# %%
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt

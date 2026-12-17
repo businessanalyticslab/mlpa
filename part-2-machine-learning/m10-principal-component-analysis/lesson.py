@@ -8,6 +8,31 @@
 # Your music app has space for a two-dimensional map. Will neighbouring dots really sound alike? Test a projection against distances in all five original audio features.
 #
 # **Simulated data** · One fictional audio track. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/tracks.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#tracks). The setup recreates these rows offline.
+#
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M10.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m10)
+
+# %%
+# ## Compress a playlist without losing its meaning
+#
+# A song has five measurements. A scatterplot offers only two axes. Choosing tempo and energy is simple, but these can be nearly the same signal. Principal component analysis, or PCA, constructs new axes from combinations of the original measurements. It uses no genre or preference label. The goal is to preserve as much spread as possible for the chosen number of coordinates.
+#
+# ### Imagine turning a strip of paper
+#
+# Plot standardised tempo against energy. If the points form a diagonal cloud, place a strip through its centre and drop each point onto the strip at a right angle. Rotate the strip. Along the long direction, the projected marks spread out. Across the cloud they bunch together. The first principal component chooses the direction with the greatest variance of projected positions.
+#
+# The second component chooses the greatest remaining spread while remaining perpendicular to the first. In two dimensions, keeping both simply rotates or reflects the picture. Throwing away the second coordinate projects all songs onto one line. Information is lost only when coordinates are discarded.
+#
+# ### Follow one song through the calculation
+#
+# Suppose a track is one standard deviation above average in tempo and half a standard deviation above average in energy. A unit direction with weights 0.8 and 0.6 has length one because 0.8² + 0.6² = 1. Its score is 0.8 × 1 + 0.6 × 0.5 = 1.1. The weights specify the direction. The score locates a particular song. Mixing up these two ideas leads to misreading a component table.
+#
+# The covariance matrix records how the centred variables move together. Its principal directions are called eigenvectors. The variance along each direction is its eigenvalue. Software can find equivalent directions by decomposing the data matrix directly. Dividing one direction’s variance by total variance gives its explained variance ratio.
+#
+# ### Use the result deliberately
+#
+# In these simulated tracks, acoustic fraction is constructed as one minus energy. That exact redundancy helps explain the unusually high compression. Real audio measurements need not behave this way. Repeating a signal in several columns can still give it excessive influence after scaling.
+#
+# A curator interested in a broad visual tour might accept two directions. A recommendation service needs to ask a different question. For every track, which other track is nearest before and after compression? If that answer changes often, use the map to explore and the full space to rank. The extension on film recommendations asks what happens when the listener has no history.
 
 # %%
 import numpy as np
@@ -94,3 +119,7 @@ print(df.iloc[[i,pick[i],original[i]]])
 
 # %%
 # [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m10-principal-component-analysis/practice.ipynb) · [Course index](https://businessanalyticslab.github.io/mlpa/)
+
+# %%
+# ## Take this further
+# [What should we screen next?](https://businessanalyticslab.github.io/mlpa/#X01) · The campus film club has one screen and a new member with no viewing history. Build a short list from preferences and compare it with a popularity rule. Start after M06 and M10.

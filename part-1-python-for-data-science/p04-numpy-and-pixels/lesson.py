@@ -8,6 +8,23 @@
 # A scanner hides part of a parcel label. Locate the missing pixels, measure how much ink disappears and decide whether you can still read the digit. You will reuse these images in M13.
 
 # %%
+# ## An image is a table of measurements
+#
+# Place a transparent grid over a handwritten digit. Each square reports how much ink it contains. The result has a row position, a column position and an intensity. For an 8 × 8 image the first row occupies flattened positions 0–7, the second 8–15 and so on. Row 2, column 3 maps to 2 × 8 + 3 = 19 when counting from zero.
+#
+# A NumPy array applies one instruction to many entries. A Python list multiplied by two repeats the list. A numeric array multiplied by two doubles each measurement. Dividing by 16 expresses intensity on the same zero-to-one scale throughout the course. It leaves the shape untouched.
+#
+# ### Why shape matters
+#
+# - A single digit stored as `(64,)` is a vector with one axis.
+# - The same numbers in `(8, 8)` restore the positions for display.
+# - A batch of ten images in `(10, 8, 8)` has the image index first. In `images[:, :2, :]` the first colon selects every image, the middle slice selects two rows and the last colon selects all columns.
+#
+# When you sum over axes 1 and 2 of this batch, those two axes disappear. You keep one ink measurement per image. Summing over all axes gives one number for the entire batch, which hides whether one image lost much more than the others.
+#
+# **Prediction.** Does moving all the ink right by one square change the total? Only when ink is cropped or altered. Even with the same total, many individual input positions change. In M13 you will see why that can change a network’s decision.
+
+# %%
 # ## 01 / Recover the grid
 # An array stores values of a common type. Shape gives the length of each axis. The digits collection represents an image as 64 intensities from 0 to 16. Reshape preserves their order while arranging eight rows of eight.
 

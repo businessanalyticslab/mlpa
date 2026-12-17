@@ -1,5 +1,15 @@
-# https://businessanalyticslab.github.io/mlpa/#M09/lesson
-# https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/lesson.ipynb
+# %%
+# [Interactive lab](https://businessanalyticslab.github.io/mlpa/#M09/lesson) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/lesson.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m09-customer-segmentation/lesson.py) · [Course index](https://businessanalyticslab.github.io/mlpa/)
+#
+# **Running this notebook** · In Colab, save a copy in Drive and run from the top. GitHub shows saved results. Follow the interactive lab link to experiment without Python.
+
+# %%
+# **Data** · [Download the simulated retail ledger](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/retail.csv). The setup below recreates the data offline. To load the published version instead, replace the setup for this table with the following line after importing pandas.
+#
+# ```python
+# ledger = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/retail.csv")
+# ```
+
 # %%
 # # Who gets the offer?
 #
@@ -8,6 +18,53 @@
 #
 # **You need** pandas grouping and a basic understanding of averages. You will turn invoices into features, check a clustering solution and propose a controlled test. The retail ledger is synthetic. We simulate shopping habits along a continuum without assigning segment labels.
 #
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M09.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m09)
+
+# %%
+# ## What counts as a useful customer segment?
+#
+# Suppose a retailer has enough staff to run only two campaigns. One customer bought a costly appliance once. Another buys modest baskets every fortnight. Their total spending can be identical. Would you send the same reminder to both? A segment groups people in a way that supports a different action, message or service. Choosing what similarity means is the analyst’s first decision.
+#
+# Classification learns a mapping to a recorded label such as “cancelled”. In this case no invoice says “loyal” or “at risk”. **Clustering** proposes groups from patterns in measurements. Any word like “loyal” is our interpretation, to be tested against later behaviour. A model can produce clusters even if spending varies smoothly with no natural dividing lines.
+#
+# ### Decide what one point means
+#
+# One invoice per point would group shopping occasions. One customer per point groups histories. We combine retained purchases over a fixed window ending on the same snapshot date for everyone. Recency counts days back to the latest purchase. Frequency counts distinct purchases. Monetary value adds net rupees.
+#
+# Consider a shopper with retained orders on days 100, 280 and 360 for ₹400, ₹500 and ₹600. At day 365 the point is (5, 3, 1500). A refunded order on day 364 must not make that customer look more recent under this definition. A newly acquired customer has had fewer chances to build frequency. Consider comparing customers of similar tenure before treating low frequency as disengagement.
+#
+# ### Geometry is a business choice
+#
+# Two customers differ by ten days, two orders and ₹100. In raw units their squared distance is 10² + 2² + 100² = 10,104. Spend contributes 10,000 by itself. Changing the currency unit to thousands would radically change the grouping even though behaviour is unchanged. In the lab we compress long tails using log(1+x), then express each transformed feature in standard deviations. Large spending differences still matter, but doubling a basket now matters more consistently across spending levels.
+#
+# If frequency and spend measure much the same behaviour, using both can give that behaviour extra influence. Refit with one omitted. If memberships change, ask whether the marketing decision also changes.
+
+# %%
+# ## How K-means builds a partition
+#
+# Choose k, the number of centres. K-means++ spreads initial centres by favouring points far from existing centres. Each customer joins the closest centre by squared Euclidean distance. Recalculate each centre as the coordinate-wise mean of its assigned points. Repeat assignment and update until movement is small or an iteration limit is reached. A centre represents a profile and need not be an actual customer.
+#
+# Why a mean? For customers at positions 1 and 5, placing the centre at 1 costs 0² + 4² = 16. At 3 it costs 2² + 2² = 8. At 4 it costs 3² + 1² = 10. The mean minimises this sum. That property applies independently to every coordinate.
+#
+# Each step can maintain or reduce the objective. It can still settle on a locally good arrangement that another start improves upon. The lab tries ten starts per fit and retains the lowest cost. Group letters have no inherent order. A refit may rename an otherwise identical group.
+#
+# ### Other ways to group the same customers
+#
+# | Approach | How it forms a group | When to investigate it |
+# |---|---|---|
+# | K-means | Nearest mean, one assignment per customer | Compact groups and fast assignment of new customers |
+# | K-medoids | A real member represents each group | A team needs an actual example or distances other than ordinary squared distance |
+# | Agglomerative hierarchy | Start with individual points and merge similar groups | A campaign needs broad audiences with smaller subgroups |
+# | DBSCAN | Connect dense neighbourhoods and leave isolated points as noise | Unusual customers should remain unassigned or groups curve around one another |
+# | Gaussian mixture | Estimate overlapping distributions and membership probabilities | Borderline cases need softer treatment than a hard boundary |
+#
+# In a hierarchy, **linkage** determines which groups merge. Single linkage uses the nearest pair and can connect distant groups through a chain. Complete linkage uses the farthest pair and discourages long groups. Ward linkage merges the pair with the smallest increase in within-group squared error. On a dendrogram, a horizontal cut determines the surviving branches. It provides multiple possible resolutions of the same hierarchy.
+#
+# DBSCAN asks whether enough observations lie within radius epsilon. A core point has at least the minimum count in its neighbourhood, including itself in scikit-learn. Border points lie near core points but lack enough neighbours of their own. Remaining observations are labelled −1. Too small a radius leaves many points isolated. Too large a radius joins groups. Different local densities can make one radius inadequate.
+#
+# A Gaussian mixture treats each group as a distribution with a centre and spread. It alternates estimating how much each group explains a point and updating the groups using those weights. A customer with membership probabilities 0.52 and 0.48 is an ambiguous case. Neither probability estimates response to an offer.
+
+# %%
 # ## 01 / Reconstruct the year
 #
 # The shop records one row per invoice. Returns are full refunds. Day 0 is 1 January 2025. The snapshot is midnight on day 365. Never use a later transaction to define a customer today.
@@ -94,6 +151,74 @@ for k in range(2, 7):
 print(pd.DataFrame(checks, columns=["k","silhouette","mean_ARI","smallest"]).round(3).to_string(index=False))
 
 # %%
+# ### The elbow method on our 236 customers
+#
+# For each customer, measure the distance to the assigned centre, square that distance and add across customers. This total is **within-cluster sum of squares**, also called WCSS or inertia. A lower value means the points sit closer to their centres in the transformed space. If every shopper had a private centre the total would be zero. That would be useless for a marketing team.
+#
+# Keep the data and scaling fixed. Fit a range of k values and inspect the drop in inertia when one centre is added. If the curve goes from steep to shallow, the change of slope is the elbow. It marks diminishing returns rather than an automatic answer. For example, 500 → 280 → 210 → 195 saves 220, then 70, then 15. A retailer might investigate two and three groups. There may be several bends or none.
+#
+# **Predict before running.** Will the number of campaigns always equal k? A campaign might target multiple groups. Some groups should receive no offer.
+
+# %%
+ks = np.arange(1,10)
+inertia = np.array([fit_groups(X,int(j)).inertia_ for j in ks])
+saved = -np.diff(inertia)
+print(pd.DataFrame({"groups":ks,"WCSS":inertia,
+                    "drop_from_previous":np.r_[np.nan,saved]}).round(1).to_string(index=False))
+fig,ax = plt.subplots(1,2,figsize=(10,3.8))
+ax[0].plot(ks,inertia,"o-",color="#39499b",lw=2)
+ax[0].set(xlabel="Number of groups",ylabel="Within-group sum of squares",xticks=ks,title="Fit improves as groups split")
+ax[1].bar(ks[1:],saved,color="#006b62")
+ax[1].set(xlabel="New total groups",ylabel="Reduction in WCSS",xticks=ks[1:],title="What does one more group buy?")
+plt.tight_layout()
+plt.show()
+
+# %%
+# Read the second panel at four to find the improvement over three. The first split removes much more variation than later ones. Check whether a small extra improvement pays for a new audience, message and operating process.
+#
+# ### How to tell whether a point belongs
+#
+# Let a be the average distance to the other members of a customer’s own group. Let b be the smallest average distance to members of another group. The silhouette is (b − a) divided by the larger of a and b. With a = 2 and b = 5 the result is 0.6. With a = 5 and b = 2 it is −0.6. That customer is closer on average to another group. A score near zero warns of a boundary. Never interpret 0.6 as 60% probability of membership.
+#
+# Inertia asks how compact the groups are. Silhouette also asks how far apart they are. Stability asks whether you get similar memberships after changing the sample. The checks above keep the feature scaling fixed, so they test refitting the groups under resampling, not the entire data-preparation pipeline.
+#
+# ### Compare four ways of reading the same space
+#
+# All algorithms below see the same three transformed RFM columns. The plots show just two. The chart for the mixture uses its most probable component. DBSCAN can return a single group or noise depending on the radius. Cluster labels and colours are local to each panel.
+
+# %%
+from sklearn.cluster import AgglomerativeClustering, DBSCAN
+from sklearn.mixture import GaussianMixture
+mixture = GaussianMixture(3,random_state=7,n_init=5).fit(X)
+variants = {"K-means":models[3].labels_,
+            "Ward hierarchy":AgglomerativeClustering(n_clusters=3).fit_predict(X),
+            "Density":DBSCAN(eps=.55,min_samples=6).fit_predict(X),
+            "Mixture":mixture.predict(X)}
+fig, axes = plt.subplots(2,2,figsize=(10,7),sharex=True,sharey=True)
+for ax,(name,lab) in zip(axes.flat,variants.items()):
+    print(name,dict(zip(*[a.tolist() for a in np.unique(lab,return_counts=True)])))
+    for j in np.unique(lab):
+        mask = lab==j
+        ax.scatter(X[mask,0],X[mask,1],s=18,alpha=.75,
+                   marker="x" if j==-1 else "os^DP"[j%5],
+                   color="grey" if j==-1 else ["#0072B2","#D55E00","#006B62","#8055A4"][j%4])
+    ax.set_title(name)
+fig.supxlabel("Recency after log and scaling")
+fig.supylabel("Frequency after log and scaling")
+plt.tight_layout()
+plt.show()
+membership = mixture.predict_proba(X)
+uncertain = membership.max(axis=1).argmin()
+print("Most ambiguous ID",rfm.index[uncertain],"membership shares",membership[uncertain].round(3))
+
+# %%
+# **Audit the result.** A grey cross marks a point the density rule left outside its clusters. It may represent an excellent customer. Change epsilon from 0.55 to 0.35 and 0.85 and recount the unassigned records. Compare the least certain mixture member with its hard K-means label. A small probability gap is a reason to test softer messaging.
+#
+# **Pitch challenge.** Choose the smallest grouping for which you can describe genuinely different actions. Name the group you would leave alone. Give evidence from the elbow, silhouette, resampling and original-unit medians. Explain how you would recognise incremental contribution after a campaign.
+#
+# [Further reading on clustering families and evaluation](https://scikit-learn.org/stable/modules/clustering.html)
+
+# %%
 # Two clusters lead on both average measures. Four is a stronger candidate than three on both measures in this run. Keep a simpler grouping if additional splits are unstable or call for identical actions. Eight resamples give a classroom diagnostic. They do not establish that natural customer types exist.
 #
 # ## 05 / Inspect a candidate
@@ -168,3 +293,14 @@ print("Maximum cost (INR)", 300*len(treated))
 # **Twist** · Your budget falls to ₹30,000. Compare your policy with targeting anyone absent for 90 days. If both fit, explain what additional evidence would justify spending more.
 #
 # **Submit** a labelled map, a profile table and a 90-second pitch. Include a stability check, budget calculation, excluded audience and a measurable test. **Exit** · What evidence would make you abandon clustering altogether?
+
+# %%
+# ## Live experiment
+# Run this optional display cell after the lesson. If your viewer blocks embedded controls, use the [browser experiment](https://businessanalyticslab.github.io/mlpa/#M09/lesson).
+
+# %%
+# [Start practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/practice.ipynb) · [Return to the case](https://businessanalyticslab.github.io/mlpa/#M09)
+
+# %%
+# ## Take this further
+# [Which returns deserve a second look?](https://businessanalyticslab.github.io/mlpa/#X02) · The retail team can inspect twelve invoices this afternoon. Use the M09 ledger to separate unusual behaviour from evidence of a mistake. Start after M09.

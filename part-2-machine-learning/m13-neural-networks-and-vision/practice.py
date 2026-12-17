@@ -1,5 +1,8 @@
-# https://businessanalyticslab.github.io/mlpa/#M13/practice
-# https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb
+# %%
+# [Interactive lab](https://businessanalyticslab.github.io/mlpa/#M13/practice) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.py) · [Course index](https://businessanalyticslab.github.io/mlpa/)
+#
+# **Running this notebook** · In Colab, save a copy in Drive and run from the top. GitHub shows saved results. Follow the interactive lab link to experiment without Python.
+
 # %%
 # # Practice · The camera slips
 #
@@ -71,3 +74,16 @@ wrong = p.argmax(axis=1) != yv
 
 # %%
 # **Hand in** a table of three policies, an example of a failure and a proposed fallback. Score out of 5 for fair comparison (1), correct counts (2), capacity decision (1) and a proposed experiment (1).
+
+# %%
+# [Review the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb) · [Return to the case](https://businessanalyticslab.github.io/mlpa/#M13)
+
+# %%
+# ## Extension · Audit a hidden unit
+# Select the first validation image. Compute the first hidden score from the weights and bias. Pick the pixel with the largest absolute contribution, zero it and compare the original and new winning class. Explain why a large effect on one unit may leave the prediction unchanged.
+
+# %%
+first = net.coefs_[0][:,0]
+contributions = val[0]*first
+print("Hidden score",contributions.sum()+net.intercepts_[0][0])
+# Which pixel changes this score most? Evaluate a copy of the image.

@@ -8,6 +8,31 @@
 # Operations can support a complex model only if it earns its place. Compare three candidates using the same bookings, folds and error costs.
 #
 # **Simulated data** · One booking known at reservation time. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bookings.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#bookings). The setup recreates these rows offline.
+#
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M08.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m08)
+
+# %%
+# ## Why combine several imperfect trees?
+#
+# A small change in the bookings used for training can change a tree’s first split. That redirects every later question. If several trees make different mistakes, their average may be more stable. If they all depend on the same leaked field or unrepresentative sample, averaging preserves that problem.
+#
+# ### Bagging and the random forest
+#
+# Take a training set of 600 rows. Draw 600 times with replacement. Some bookings appear repeatedly and others are absent. Fit one tree to this bootstrap sample. Draw a new sample and train another. A particular row has probability (599/600) raised to 600 of never being drawn, roughly 37%. Predictions from trees that did not see that row can form an out-of-bag check when the sampling assumptions are appropriate.
+#
+# Random forests introduce a second source of diversity. At each split, consider a random subset of predictors. If lead time dominates the hotel data, this gives deposit and length of stay a chance to reveal additional structure. The class probabilities of the fitted trees are averaged. Adding more trees can stabilise that average, with diminishing returns. Leaf size still matters.
+#
+# ### Boosting works in sequence
+#
+# Start with one prediction for everybody. In squared-error regression, if a model predicts 25 minutes for a trip that takes 32, the remaining error is +7. A new shallow tree learns a correction for similar trips. If it suggests +5 and the learning rate is 0.2, update the prediction to 26. Repeat using errors from the updated model.
+#
+# For cancellation classification the corrections operate on scores. With logistic loss, a useful direction for a row is outcome minus predicted probability. A guest who cancelled despite a predicted risk of 0.10 supplies a signal of +0.90. A guest who stayed with the same prediction supplies −0.10. A tree groups similar signals, then the algorithm adjusts leaf contributions to improve the loss. Small steps usually require more rounds. Too many can fit noise.
+#
+# ### Choose a model the hotel can support
+#
+# Compare on identical folds. Report cost at an agreed policy, variability and prediction time. The lab records cross-validation runtime, which includes fitting. That is different from how long the booking screen waits for a single score. Measure both before making a service promise.
+#
+# **Interpretation check.** If shuffling prepaid status barely changes performance, ask whether another input substitutes for it. A permutation score measures how a fitted model uses a column given the other columns. It cannot predict how guests would behave if the hotel changed its deposit policy.
 
 # %%
 import numpy as np

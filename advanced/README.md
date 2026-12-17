@@ -1,0 +1,10 @@
+## Advanced workshops
+
+Choose a follow-up after the relevant core chapter. X01 extends the music map, X02 the retail case, X03 the digit reader and X04 decision costs.
+
+| Workshop | Case | Colab | Independent work |
+|---|---|---|---|
+| [X01 · Recommendation systems](x01-film-recommendations/) | [What should we screen next?](https://businessanalyticslab.github.io/mlpa/#X01) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/practice.ipynb) |
+| [X02 · Anomaly detection](x02-returns-anomaly-detection/) | [Which returns deserve a second look?](https://businessanalyticslab.github.io/mlpa/#X02) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/practice.ipynb) |
+| [X03 · Convolutional neural networks](x03-convolutional-image-classifier/) | [Can a scanner recognise a shifted shirt?](https://businessanalyticslab.github.io/mlpa/#X03) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/practice.ipynb) |
+| [X04 · Exploration and exploitation](x04-bandits-and-cafe-offers/) | [Which café special should we try next?](https://businessanalyticslab.github.io/mlpa/#X04) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/practice.ipynb) |

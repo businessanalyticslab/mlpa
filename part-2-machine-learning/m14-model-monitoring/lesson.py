@@ -8,6 +8,38 @@
 # The dispatch model was accurate last month. Roadworks may have changed one route. Audit by zone before deciding whether to keep the automated promise.
 #
 # **Simulated data** · One completed order in sequence. [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/delivery.csv) · [Field guide](https://github.com/businessanalyticslab/mlpa/tree/main/data#delivery). The setup recreates these rows offline.
+#
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M14.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m14)
+
+# %%
+# ## A model can fail without a software error
+#
+# Imagine dispatch reports that its prediction service ran all day with no crashes. That says requests were answered. It says nothing about whether the promised times were useful. A deployed model needs separate checks for system health, input quality, forecast quality and customer outcomes.
+#
+# ### Ask what moved
+#
+# | Change | Delivery example | Early signal |
+# |---|---|---|
+# | Input distribution | More long-distance orders | Compare distance histograms within zones |
+# | Target distribution | More orders exceeding 40 minutes | Compare observed late-order fractions once labels arrive |
+# | Conditional relationship | A bridge closes, adding time to the same route | Compare residuals for similar journeys before and after |
+# | Data pipeline | Kilometres arrive as metres | Check units, valid ranges and schema before predicting |
+#
+# Several changes can occur together. An input shift can happen without a loss of accuracy. A traffic restriction can raise errors while the distance distribution remains stable. Monitoring only the average input misses the second problem.
+#
+# ### Compare like with like
+#
+# Keep a reference window that represents acceptable operation. Define the recent comparison window in advance. Compare the same weekday mix if demand is seasonal. For each zone report volume, signed error, absolute error and a customer-facing measure such as the fraction of underestimates over ten minutes. A near-zero signed error can conceal large misses in opposite directions.
+#
+# A small zone is vulnerable to noise. With ten journeys, one 50-minute mistake adds five minutes to the average absolute error. Set a minimum sample size before triggering an automatic change. That should not suppress individual serious incidents. Provide a separate escalation route.
+#
+# ### Design the response before the alert
+#
+# At prediction time log the order key, model version, timestamp and estimate. When journeys finish, join actual durations by key and check whether unusually late orders are missing from the evaluation. Removing incomplete trips too early makes the model look better. While outcomes are delayed, monitor missing fields, input ranges, service latency and use of manual overrides.
+#
+# A temporary fallback could show a wider delivery window in the affected zone. Assign an operations owner to investigate route changes. Run the replacement in shadow mode, meaning it issues predictions without controlling the customer display. Compare both models on the same fresh trips. Restore automation only after enough completed orders meet the agreed limits.
+#
+# **Check yourself.** Would you immediately retrain on a sudden thousandfold jump in distance? Verify the measurement pipeline first. Retraining on corrupted units can teach the model to depend on an error.
 
 # %%
 import numpy as np
