@@ -45,7 +45,7 @@
     "columns": 6,
     "missing": 0,
     "sha256": "498c5d5f5080da670680bd63a15cffeb9e7b942a206499729f57cbb55f762d76",
-    "units": "M01 M02 M14"
+    "units": "V02 V03 M01 M02 M14"
   },
   {
     "name": "demand",
@@ -110,5 +110,13 @@
     "missing": 0,
     "sha256": "e74fd6e2ecf0005489d20e1c9e2e4207580117212f3d0a65b6dcd7424c6551b3",
     "units": "M10"
+  },
+  {
+    "name": "titanic",
+    "rows": 891,
+    "columns": 12,
+    "missing": 866,
+    "sha256": "4a437fde05fe5264e1701a7387ac6fb75393772ba38bb2c9c566405af5af4bd7",
+    "units": "P05"
   }
 ]

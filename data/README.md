@@ -1,6 +1,6 @@
 # Data catalogue
 
-All business records, fictional tracks and guest comments are original classroom simulations. The digit images come from UCI. The lesson setup cells recreate the simulated tables. Blank mileage in bikes means unknown. No other table uses blanks as a code.
+All business records, fictional tracks and guest comments are original classroom simulations. The digit images come from UCI. The lesson setup cells recreate the simulated tables. Blank mileage in bikes means unknown. Passenger ages, cabin numbers and embarkation points can be missing in the historical Titanic exercise.
 
 [Checksums and missing counts](manifest.json) · [Course reader](https://businessanalyticslab.github.io/mlpa/)
 
@@ -11,7 +11,7 @@ All business records, fictional tracks and guest comments are original classroom
 | [bookings](bookings.csv) | One booking known at reservation time | 1,000 | M04, M05, M06, M07, M08, M15 |
 | [cafe](cafe.csv) | One café order line | 10 | P05 |
 | [couriers](couriers.csv) | One delivery | 40 | P07 |
-| [delivery](delivery.csv) | One completed order in sequence | 600 | M01, M02, M14 |
+| [delivery](delivery.csv) | One completed order in sequence | 600 | V02, V03, M01, M02, M14 |
 | [demand](demand.csv) | One trading day | 140 | M11 |
 | [digits](digits.csv) | One handwritten digit | 1,797 | P04, M13 |
 | [ledger](ledger.csv) | One order line | 6 | P06 |
@@ -20,6 +20,7 @@ All business records, fictional tracks and guest comments are original classroom
 | [reviews](reviews.csv) | One hand-written review | 26 | M12 |
 | [service](service.csv) | One branch and service channel | 4 | P08 |
 | [tracks](tracks.csv) | One fictional audio track | 90 | M10 |
+| [titanic](titanic.csv) | One recorded passenger | 891 | P05 |
 
 ## bids
 
@@ -104,3 +105,11 @@ One branch and service channel. branch = counter, channel = order type, total = 
 One fictional audio track. bpm = beats per minute, energy = intensity, dance = danceability, acoustic = acoustic fraction, vocal = vocal fraction. Last four scaled 0 to 1
 
 [CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/tracks.csv) · [M10](https://businessanalyticslab.github.io/mlpa/#M10)
+
+## titanic
+
+The [original MLPA dataset](https://github.com/mlclassroom/MLPA/blob/32d13f6ac5b7295d423170ead00b9727028dda97/2-Intro%20to%20Python%20for%20Data%20Science/Datasets/titanic.csv) contains a subset of passenger records. PassengerId identifies the row, Survived records the outcome (1 for survived), Pclass is ticket class and Age is recorded in years where known. See the [P05 transfer lab](https://businessanalyticslab.github.io/mlpa/guides/P05.html#s19).
+
+```python
+ship = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/titanic.csv")
+```
