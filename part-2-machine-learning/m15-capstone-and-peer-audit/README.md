@@ -1,14 +1,44 @@
 # M15 · Capstone and peer audit
 
-## Would another team make the same decision?
+Two consulting teams have exactly the same bookings. One recommends fifty calls. The other recommends stopping the campaign. Your job is to find which assumption, row or rule explains the disagreement.
 
-Act as the hotel’s analytics team. You have 50 possible reminders per 200 guests. Deliver a transparent recommendation that a second team can rerun. Use the worked example to learn the audit procedure, then choose a new brief.
+**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M15.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m15-capstone-and-peer-audit/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m15-capstone-and-peer-audit/practice.ipynb) · [Classroom lab](https://businessanalyticslab.github.io/mlpa/#M15/lab)
 
-[Interactive experiment](https://businessanalyticslab.github.io/mlpa/#M15) · [Course index](../../README.md)
+Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
 
-| Mode | Read | Run in Colab | Spyder |
-|---|---|---|---|
-| Worked case | [Notebook](lesson.ipynb) | [Open](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m15-capstone-and-peer-audit/lesson.ipynb) | [Script](lesson.py) |
-| Activity | [Notebook](practice.ipynb) | [Open](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m15-capstone-and-peer-audit/practice.ipynb) | [Script](practice.py) |
+## Case data
 
-[Dataset](../../data/bookings.csv) · [Definitions](../../data/README.md#bookings)
+[bookings.csv](../../data/bookings.csv) · [cinema.csv](../../data/cinema.csv)
+
+```python
+import pandas as pd
+df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bookings.csv")
+```
+
+## Contents
+
+1. [Open the case file](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s01)
+2. [Audit before you fit](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s02)
+3. [Agree the decision before the contest](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s03)
+4. [Hold a fair tournament](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s04)
+5. [Negotiate a break-even effect](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s05)
+6. [Open the audit envelope](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s06)
+7. [Run a controlled pilot](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s07)
+8. [Make another team reproduce it](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s08)
+9. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s09)
+10. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s10)
+11. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s11)
+12. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s12)
+13. [The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s13)
+14. [Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s14)
+15. [Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s15)
+16. [Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s16)
+17. [Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s17)
+18. [Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s18)
+19. [Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s19)
+20. [Worked lab · Capstone and peer audit](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s20)
+21. [Compare methods · Forests, boosting and importance](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s21)
+22. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s22)
+23. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M15.html#s23)
+
+[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)

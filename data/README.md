@@ -1,6 +1,6 @@
 # Data catalogue
 
-All business records, fictional tracks and guest comments are original classroom simulations. The digit images come from UCI. The lesson setup cells recreate the simulated tables. Blank mileage in bikes means unknown. Passenger ages, cabin numbers and embarkation points can be missing in the historical Titanic exercise.
+The main operating cases are classroom simulations. Additional collection sources are documented below. The digit images come from UCI. The ML guides load the supplied CSV files. Blank mileage in bikes means unknown. Passenger ages, cabin numbers and embarkation points can be missing in the historical Titanic exercise.
 
 [Checksums and missing counts](manifest.json) · [Course reader](https://businessanalyticslab.github.io/mlpa/)
 
@@ -8,7 +8,7 @@ All business records, fictional tracks and guest comments are original classroom
 |---|---|---:|---|
 | [bids](bids.csv) | One auction bid | 4 | P02 |
 | [bikes](bikes.csv) | One used bicycle listing | 240 | M03 |
-| [bookings](bookings.csv) | One booking known at reservation time | 1,000 | M04, M05, M06, M07, M08, M15 |
+| [bookings](bookings.csv) | One booking known at reservation time | 1,000 | S01, M04, M05, M06, M07, M08, M15 |
 | [cafe](cafe.csv) | One café order line | 10 | P05 |
 | [couriers](couriers.csv) | One delivery | 40 | P07 |
 | [delivery](delivery.csv) | One completed order in sequence | 600 | V02, V03, M01, M02, M14 |
@@ -21,6 +21,10 @@ All business records, fictional tracks and guest comments are original classroom
 | [service](service.csv) | One branch and service channel | 4 | P08 |
 | [tracks](tracks.csv) | One fictional audio track | 90 | M10 |
 | [titanic](titanic.csv) | One recorded passenger | 891 | P05 |
+| [cinema](cinema.csv) | One screening | 630 | Part II |
+| [cuisines](cuisines.csv) | One recipe profile | 3,193 | S02 |
+| [mall](mall.csv) | One mall customer | 200 | M09 |
+| [passengers](passengers.csv) | One month | 144 | M11 |
 
 ## bids
 
@@ -113,3 +117,27 @@ The [original MLPA dataset](https://github.com/mlclassroom/MLPA/blob/32d13f6ac5b
 ```python
 ship = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/titanic.csv")
 ```
+
+## cinema
+
+Original simulation of 210 days with three screenings per day. Price is INR, advance counts reservations, rating is known before opening, weekend is a flag, seats is attendance capped at 160 and busy indicates at least 110. A rival affects thriller demand after day 168. The text guide uses separate hand-written cinema messages.
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/cinema.csv)
+
+## cuisines
+
+From the [original MLPA cuisine exercise](https://github.com/mlclassroom/MLPA/blob/32d13f6ac5b7295d423170ead00b9727028dda97/4-Classification/data/cleaned_cuisines.csv). The index and duplicate labelled profiles are omitted. The source was already balanced. Each indicator records ingredient presence and cuisine is the source label.
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/cuisines.csv)
+
+## mall
+
+[Original MLPA customer case](https://github.com/mlclassroom/MLPA/blob/32d13f6ac5b7295d423170ead00b9727028dda97/5-Clustering/Mall%20Customers%20Segmentation/Customers.csv) with shorter headings. Income is annual in thousands of dollars, score ranges from 1 to 100. Only income and score enter clustering.
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/mall.csv)
+
+## passengers
+
+[Airline passenger series used by the earlier course](https://github.com/jbrownlee/Datasets/blob/master/airline-passengers.csv). Monthly passenger volume in thousands, January 1949 to December 1960. The final twelve months are held back.
+
+[CSV](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/passengers.csv)

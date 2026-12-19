@@ -21,7 +21,7 @@
     "columns": 4,
     "missing": 0,
     "sha256": "9ce838e785f71f428ef3415e3b9071f3527258aa675df73c459d7e07485b8d7c",
-    "units": "M04 M05 M06 M07 M08 M15"
+    "units": "M04 M05 M06 M07 M08 M15 S01"
   },
   {
     "name": "cafe",
@@ -118,5 +118,37 @@
     "missing": 866,
     "sha256": "4a437fde05fe5264e1701a7387ac6fb75393772ba38bb2c9c566405af5af4bd7",
     "units": "P05"
+  },
+  {
+    "name": "cinema",
+    "rows": 630,
+    "columns": 8,
+    "missing": 0,
+    "sha256": "1c3803486fcf1dec46b607d823fd18e7bd13d20c7caab2c5b5d7d75211aec6c3",
+    "units": "M01 S01 M02 M03 M04 M05 M06 S02 M07 M08 M09 M10 M11 M13 M14 M15"
+  },
+  {
+    "name": "cuisines",
+    "rows": 3193,
+    "columns": 381,
+    "missing": 0,
+    "sha256": "d8d7548207aeef3b14b4f27a98205c5b4337a810da04887e8f4cee28a7438adc",
+    "units": "S02"
+  },
+  {
+    "name": "mall",
+    "rows": 200,
+    "columns": 5,
+    "missing": 0,
+    "sha256": "03943c9627c82fe6fc7187b5b6be9c17cabf9f0c436a75c0858c6d4c682b205e",
+    "units": "M09"
+  },
+  {
+    "name": "passengers",
+    "rows": 144,
+    "columns": 2,
+    "missing": 0,
+    "sha256": "29a86cac504338c7c5607e721396e4bda240ca61785ffcac9ed1af4088199d42",
+    "units": "M11"
   }
 ]
