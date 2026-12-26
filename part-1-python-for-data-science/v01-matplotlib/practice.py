@@ -1,7 +1,7 @@
 # Python cell script · V01 · Matplotlib from first marks to figures
 # https://businessanalyticslab.github.io/mlpa/guides/V01.html
 from IPython.display import display
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/V01.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/practice.ipynb)
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/V01.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/practice.ipynb)
 # # V01 · Practice
 #
 # The café has eight hourly counts, a staffing target and room for one figure in the meeting. How can a chart reveal exactly when capacity runs out?

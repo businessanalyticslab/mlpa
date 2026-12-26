@@ -1,15 +1,661 @@
-# https://businessanalyticslab.github.io/mlpa/#M13/lesson
-# https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/M13/lesson.ipynb
+# Python cell script · M13 · Neural networks
+# https://businessanalyticslab.github.io/mlpa/guides/M13.html
+from IPython.display import display
+# [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/M13.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb)
+# # M13 · Neural networks
+#
+# ### Turn a detector on and off
+#
+# A parcel scanner reads two parts of a handwritten digit at 0.8 and 0.2 brightness. One stroke supports the guess, the other counts against it. How much reaches the next layer?
+
 # %%
-# # Can you fool the digit reader?
-# 
-# **M13 · Machine learning · 75 min**  
+for bias in [-0.5, -1.5]:
+    score = 2 * 0.8 - 1 * 0.2 + bias
+    print("Bias", bias, "Signal", round(max(0, score), 2))
+
+# The weighted evidence is 1.4. The first bias leaves 0.9. The second pushes the score below zero and ReLU passes zero. This signal is one detector’s output, before any decision about the digit.
+#
+# **Check yourself.** Can the next layer still produce a result if this gate closes?
+#
+# **Reasoning.** Yes. Other detectors and the next layer’s own bias can contribute.
+# ![Is the weighted score positive? Yes — Pass the score. No — Pass zero.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/M13.png)
+# ### The business decision
+#
+# A handwritten 9 becomes a 3 when a sticker covers part of a parcel label. The network is very sure of itself. Your team has to decide which parcels can travel without a human check.
+#
+# |Question|What matters in this case|
+# |---|---|
+# |What is one observation?|One eight-by-eight scan|
+# |What are we trying to learn?|Digit from zero to nine|
+# |Which evidence is unavailable at decision time?|A later corrected parcel code|
+# |What can the team do?|Release or request a second reading|
+#
+# The model learns weighted evidence from labelled scans. A strong output can still reflect an unfamiliar or damaged input.
+#
+# Predict an outcome before running the case. Compare it with the evidence and give one reason you might change your mind. The final brief asks you to defend your choice.
+# ### Try this in class
+#
+# Give one student the two input intensities 0.8 and 0.2. Another holds weights 2 and −1. A third holds a −0.5 bias card. A fourth passes positive numbers and blocks negatives. The final student multiplies by 1.2 and subtracts 0.3. Trace the message forward, then send a correction backwards.
+#
+# **Check yourself.** What did the group discover?
+#
+# **Reasoning.** The first weighted sum is 1.4. The bias brings it to 0.9 and the gate passes that number unchanged. The output score becomes 0.78. Move the hidden bias to −1.5 and repeat. A score of −0.1 now closes the gate. The output still has its own bias, even though the hidden signal is silent.
+# [Watch the case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M13.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m13)
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Try the final task before opening the worked answers or comparing your approach with a partner.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.py)
+# ## 01 · Open the case file
+# Our working file is [digits.csv](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/digits.csv). One row represents **one eight-by-eight scan**. The loader looks in the course data folder before using the public CSV. Keep the classroom examples separate from real customer data. For an online session with pandas imported as pd, use this one line.
+#
+# `df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/digits.csv")`
+#
+# The first number in shape is the number of observations. The second is the number of fields, including any answer column. Look at the first few entries and describe one row in everyday language. The display is deliberately narrow for wide files. The remaining fields stay available to Python.
+
+# %%
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+def load_table(name):
+    filename = name + ".csv"
+    for folder in (Path("data"),Path("../../data")):
+        if (folder/filename).exists():
+            return pd.read_csv(folder/filename)
+    return pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/"+filename)
+df=load_table("digits")
+print(df.shape)
+display(df.iloc[:4,:8])
+
+# ## 02 · Audit before you fit
+# Check for incomplete rows and apparent duplicates. Before changing anything, ask what makes two observations distinct. A repeated feature pattern may describe two different customers. A missing value may be a measurement problem. Inspect a few examples and document why you keep or exclude them.
+
+# %%
+print("Incomplete rows", df.isna().any(axis=1).sum())
+print("Exact repeats", df.duplicated().sum())
+display(df.iloc[:, :7].describe(include="all").T.round(2))
+
+# ## 03 · Read a picture as evidence
+# A parcel sorter receives sixty-four brightness readings. The expected answer is one digit. A person recognises a loop or stroke. A dense network receives a fixed sequence of numbers. Each row of eight follows the previous row. Keep the same order at training and prediction. A change of orientation can leave the amount of ink identical and destroy the useful pattern.
+
+# %%
+X = df.drop(columns="label").to_numpy(dtype=float) / 16
+y = df.label.to_numpy()
+img = X[9].reshape(8, 8)
+fig, axs = plt.subplots(1, 3, figsize=(9, 3))
+for ax, pic, name in zip(
+    axs, [img, img.T, np.flipud(img)], ["Original", "Swap axes", "Flip rows"]
+):
+    ax.imshow(pic, cmap="Blues", vmin=0, vmax=1)
+    ax.set_title(name)
+    ax.axis("off")
+    print(pic.sum())
+plt.show()
+print("Original label", y[9])
+
+# The scanner records intensities from zero to sixteen. Dividing by sixteen gives comparable inputs. A model can react differently to a rotation even when total brightness stays fixed. Ask a classmate to read the pictures before showing the label.
+# **Check yourself.** Why preserve the original file?
+#
+# **Reasoning.** It lets the audit distinguish genuine ambiguity from a mistake in preprocessing.
+# ## 04 · Teach one detector
+# Reduce the image to two pretend inputs, brightness at a loop and brightness in an unwanted gap. Give the loop weight 2 and the gap weight −1. A weight describes how strongly a reading influences a score. The bias is an adjustable starting value. With a bias of −0.5 and readings 0.8 and 0.2 the result is 1.6 − 0.2 − 0.5 = 0.9. This is one neuron before activation.
+
+# %%
+x = np.arange(0, 1.01, 0.1)
+view = pd.DataFrame(
+    {f"Gap {g}": 2 * x - g - 0.5 for g in [0, 0.2, 0.8]}, index=x.round(1)
+)
+view.index.name = "Loop brightness"
+view.columns.name = "Weighted input"
+display(view.round(4))
+
+
+# %%
+fig, ax = plt.subplots(figsize=(8, 3.7), layout="constrained")
+view.plot(
+    ax=ax,
+    marker="o",
+    ms=4,
+    color=["#00695c", "#454399", "#b65015", "#668195"],
+)
+ax.set_ylabel(view.columns.name)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(
+    title=None,
+    frameon=False,
+    ncol=2,
+    loc="lower left",
+    bbox_to_anchor=(0, 1),
+)
+ax.grid(axis="y", alpha=0.18)
+plt.show()
+
+# ### Read one point
+#
+# At **1.0** on the loop brightness axis, read **Gap 0** as 1.5 and **Gap 0.2** as 1.3.
+#
+# The parallel lines differ because the gap offsets the score. Changing the loop weight changes their slope. Bias allows the detector to be quiet until enough evidence arrives. These illustrative weights are chosen by hand. A trained network adjusts them from examples.
+# **Check yourself.** What happens when both inputs are zero?
+#
+# **Reasoning.** The score equals the bias. The activation decides what reaches the next layer.
+# ## 05 · Why activation changes the model
+# A linear score followed by another linear score can be collapsed into one multiplication and addition. More layers alone would add no new shapes. ReLU clips negative scores to zero. Sigmoid compresses scores into the interval from zero to one. Tanh ranges from minus one to one. A stack of detectors can combine several bends to create a complicated boundary.
+
+# %%
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+
+z = np.arange(-4, 4.1, 0.5)
+view = pd.DataFrame(
+    {"ReLU": np.maximum(z, 0), "Sigmoid": sigmoid(z), "Tanh": np.tanh(z)},
+    index=z,
+)
+view.index.name = "Input score"
+view.columns.name = "Activation"
+display(view.round(4))
+
+
+# %%
+fig, ax = plt.subplots(figsize=(8, 3.7), layout="constrained")
+view.plot(
+    ax=ax,
+    marker="o",
+    ms=4,
+    color=["#00695c", "#454399", "#b65015", "#668195"],
+)
+ax.set_ylabel(view.columns.name)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(
+    title=None,
+    frameon=False,
+    ncol=2,
+    loc="lower left",
+    bbox_to_anchor=(0, 1),
+)
+ax.grid(axis="y", alpha=0.18)
+plt.show()
+
+# ### Read one point
+#
+# At **4.0** on the input score axis, read **ReLU** as 4 and **Sigmoid** as 0.982.
+#
+# ReLU passes a positive score unchanged and gives no local gradient on the negative side. Sigmoid changes very little at extreme values. In a deep chain those small slopes can weaken learning. A probability-like number is useful at an output but hidden activations are intermediate features.
+# ### Method notes
+#
+# **`idxmax`**  The result is a label attached to a largest value. On a DataFrame the default searches each column independently. In a tie it chooses the first occurrence. That is a programming convention. A service queue may require a documented tie rule of its own.
+# **Check yourself.** Can a ReLU output exceed one?
+#
+# **Reasoning.** Yes. It represents strength of evidence here. It is not a probability.
+# ## 06 · Follow a forward pass
+# Keep the detector score of 0.9. ReLU passes it forward. Multiply by an output weight of 1.2 and add an output bias of −0.3. This gives 0.78. The sigmoid turns it into a probability for a simplified yes-or-no label. The forward pass is just this sequence from observed values to the model answer. Nothing learns until the answer is compared with the target.
+
+# %%
+def forward(w):
+    z = 0.8 * w - 0.2 - 0.5
+    h = max(z, 0)
+    logit = 1.2 * h - 0.3
+    return z, h, logit, sigmoid(logit)
+
+
+print(forward(2))
+weights = np.arange(0, 3.1, 0.25)
+view = pd.DataFrame(
+    {
+        "Hidden response": [forward(w)[1] for w in weights],
+        "Output probability": [forward(w)[3] for w in weights],
+    },
+    index=weights,
+)
+view.index.name = "First weight"
+view.columns.name = "Response on each scale"
+display(view.round(4))
+
+
+# %%
+fig, ax = plt.subplots(figsize=(8, 3.7), layout="constrained")
+view.plot(
+    ax=ax,
+    marker="o",
+    ms=4,
+    color=["#00695c", "#454399", "#b65015", "#668195"],
+)
+ax.set_ylabel(view.columns.name)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(
+    title=None,
+    frameon=False,
+    ncol=2,
+    loc="lower left",
+    bbox_to_anchor=(0, 1),
+)
+ax.grid(axis="y", alpha=0.18)
+plt.show()
+
+# ### Read one point
+#
+# At **0.0** on the first weight axis, read **Hidden response** as 0 and **Output probability** as 0.4256.
+#
+# The early flat part occurs because ReLU blocks the signal. The output bias still produces a probability. Once the hidden unit switches on, its output increases linearly and the probability eventually flattens.
+# **Check yourself.** If the output weight were zero, would this detector matter?
+#
+# **Reasoning.** It would still compute a response but have no influence through that connection.
+# ## 07 · Give the mistake a size
+# Assume the correct label is yes. The loss is minus the natural log of the model’s probability for yes. If the correct answer were no, the relevant probability would be one minus the forecast. The same picture can therefore ask for opposite changes depending on its label. Bad labels teach a very capable model the wrong lesson.
+
+# %%
+def loss(w):
+    return -np.log(forward(w)[-1])
+
+
+view = pd.DataFrame(
+    {
+        "Target yes": [loss(w) for w in weights],
+        "Target no": [-np.log(1 - forward(w)[-1]) for w in weights],
+    },
+    index=weights,
+)
+print(loss(2))
+view.index.name = "First weight"
+view.columns.name = "Binary log loss"
+display(view.round(4))
+
+
+# %%
+fig, ax = plt.subplots(figsize=(8, 3.7), layout="constrained")
+view.plot(
+    ax=ax,
+    marker="o",
+    ms=4,
+    color=["#00695c", "#454399", "#b65015", "#668195"],
+)
+ax.set_ylabel(view.columns.name)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(
+    title=None,
+    frameon=False,
+    ncol=2,
+    loc="lower left",
+    bbox_to_anchor=(0, 1),
+)
+ax.grid(axis="y", alpha=0.18)
+plt.show()
+
+# ### Read one point
+#
+# At **1.5** on the first weight axis, read **Target yes** as 0.5544 and **Target no** as 0.8544.
+#
+# The vertical height is the penalty. The local slope tells us which small adjustment reduces that penalty. Near a plateau many different weights produce the same mistake. Looking only at classification accuracy can conceal a meaningful probability improvement.
+# **Check yourself.** Why distinguish loss from misclassification rate?
+#
+# **Reasoning.** A probability change from 0.55 to 0.85 improves loss for a positive example without changing the predicted class.
+# ## 08 · Pass responsibility backwards
+# Backpropagation computes how sensitive the loss is to each weight. Begin at the output. For sigmoid with binary log loss the derivative with respect to the output score is predicted probability minus target. Multiply that by the outgoing weight 1.2, the local ReLU slope of one and the input 0.8. Each factor answers how much of a small change reaches the next stage. This multiplication is the chain rule.
+
+# %%
+p = forward(2)[-1]
+signal = p - 1
+grad = signal * 1.2 * 1 * 0.8
+print("Gradient", grad)
+eps = np.array([0.5, 0.1, 0.01, 0.001, 0.0001])
+view = pd.DataFrame(
+    {
+        "Numerical": [(loss(2 + e) - loss(2 - e)) / (2 * e) for e in eps],
+        "Backprop": grad,
+    },
+    index=list(map(str, eps)),
+)
+view.index.name = "Probe size"
+view.columns.name = "Loss slope"
+display(view.round(4))
+
+
+# %%
+fig, ax = plt.subplots(figsize=(8, 3.7), layout="constrained")
+view.plot.bar(
+    ax=ax,
+    rot=28,
+    width=0.76,
+    color=["#00695c", "#454399", "#b65015", "#668195"],
+)
+ax.set_ylabel(view.columns.name)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(
+    title=None,
+    frameon=False,
+    ncol=2,
+    loc="lower left",
+    bbox_to_anchor=(0, 1),
+)
+ax.grid(axis="y", alpha=0.18)
+plt.show()
+
+# ### Read one point
+#
+# At **0.5** on the probe size axis, read **Numerical** as -0.3046 and **Backprop** as -0.3017.
+#
+# The numerical check nudges one weight in both directions and divides the change in loss by the separation. Agreement builds confidence in the calculation. A real model reuses intermediate derivatives for all parameters. Backpropagation supplies gradients. An optimiser uses them to change weights.
+# **Check yourself.** What would happen to this gradient if the hidden score were negative?
+#
+# **Reasoning.** The ReLU derivative would be zero and this example would send no learning signal to that weight.
+# ## 09 · Choose a learning speed
+# Gradient descent subtracts learning rate times gradient. A negative gradient therefore increases the weight. A step that helps this one image can hurt others. To see overshooting clearly, imagine a separate bowl-shaped loss equal to the square of the distance from weight three. Its slope is twice that distance. Follow several updates starting from zero.
+
+# %%
+print("New detector weight", 2 - 0.1 * grad)
+
+
+def train(rate):
+    w = 0.0
+    path = [w]
+    for i in range(8):
+        w -= rate * 2 * (w - 3)
+        path.append(w)
+    return path
+
+
+view = pd.DataFrame({str(r): train(r) for r in [0.1, 0.5, 0.9, 1.05]})
+view.index.name = "Update"
+view.columns.name = "Weight on the illustrative bowl"
+display(view.round(4))
+
+
+# %%
+fig, ax = plt.subplots(figsize=(8, 3.7), layout="constrained")
+view.plot(
+    ax=ax,
+    marker="o",
+    ms=4,
+    color=["#00695c", "#454399", "#b65015", "#668195"],
+)
+ax.set_ylabel(view.columns.name)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(
+    title=None,
+    frameon=False,
+    ncol=2,
+    loc="lower left",
+    bbox_to_anchor=(0, 1),
+)
+ax.grid(axis="y", alpha=0.18)
+plt.show()
+
+# ### Read one point
+#
+# At **8** on the update axis, read **0.1** as 2.4967 and **0.5** as 3.
+#
+# The half-step happens to solve this simple bowl in one move. The 0.9 path alternates around the optimum. The largest rate swings farther away. Real loss surfaces have many directions and no universal best rate.
+# **Check yourself.** Why not simply take tiny steps?
+#
+# **Reasoning.** Training time increases and the model may stop before learning useful patterns.
+# ## 10 · Grow to ten classes
+# A hidden layer of sixteen neurons receives 64 inputs each. Add one bias per neuron. The output layer has ten scores and receives sixteen values per score. Its ten biases are separate. Softmax subtracts the largest score for numerical stability, exponentiates and normalises across the ten alternatives. Increasing one score reduces the share available to the others.
+
+# %%
+width = np.array([4, 8, 16, 32, 64])
+view = pd.DataFrame(
+    {"Input to hidden": 65 * width, "Hidden to output": (width + 1) * 10},
+    index=width,
+)
+logits = np.arange(10) / 2
+parts = np.exp(logits - logits.max())
+print(parts / parts.sum())
+print(view.sum(axis=1))
+view.index.name = "Hidden units"
+view.columns.name = "Trainable parameters"
+display(view.round(4))
+
+
+# %%
+fig, ax = plt.subplots(figsize=(8, 3.7), layout="constrained")
+view.plot.bar(
+    ax=ax,
+    rot=28,
+    width=0.76,
+    color=["#00695c", "#454399", "#b65015", "#668195"],
+)
+ax.set_ylabel(view.columns.name)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(
+    title=None,
+    frameon=False,
+    ncol=2,
+    loc="lower left",
+    bbox_to_anchor=(0, 1),
+)
+ax.grid(axis="y", alpha=0.18)
+plt.show()
+
+# ### Read one point
+#
+# At **64** on the hidden units axis, read **Input to hidden** as 4,160 and **Hidden to output** as 650.
+#
+# At width sixteen there are 1,040 parameters in the first layer and 170 in the second. Softmax forces one shared budget because the task expects one digit. A parcel can have several damage types simultaneously, which would require different output logic.
+# **Check yourself.** Does a high maximum prove the image is a digit?
+#
+# **Reasoning.** No. Even a blank or unfamiliar pattern receives a distribution over the available classes.
+# ## 11 · Decide when to stop
+# A mini-batch is a subset used for one update. An epoch is a pass through the training data. With 1,200 images and batches of 60, an epoch has twenty batches. Track performance on separate validation images. Weight regularisation discourages excessively large values. Early stopping keeps an earlier model if validation stops improving. Reserve independent examples for the final audit.
+
+# %%
+from sklearn.neural_network import MLPClassifier
+from sklearn.model_selection import train_test_split
+
+A, B, a, b = train_test_split(
+    X, y, train_size=1200, stratify=y, random_state=9
+)
+net = MLPClassifier(
+    hidden_layer_sizes=(16,),
+    batch_size=60,
+    learning_rate_init=0.01,
+    alpha=0.001,
+    random_state=3,
+)
+history = []
+for epoch in range(15):
+    net.partial_fit(A, a, classes=np.arange(10))
+    history.append([net.score(A, a), net.score(B[:300], b[:300])])
+view = pd.DataFrame(
+    history, index=range(1, 16), columns=["Training", "Validation"]
+)
+print([w.shape for w in net.coefs_])
+view.index.name = "Epoch"
+view.columns.name = "Accuracy"
+display(view.round(4))
+
+
+# %%
+fig, ax = plt.subplots(figsize=(8, 3.7), layout="constrained")
+view.plot(
+    ax=ax,
+    marker="o",
+    ms=4,
+    color=["#00695c", "#454399", "#b65015", "#668195"],
+)
+ax.set_ylabel(view.columns.name)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(
+    title=None,
+    frameon=False,
+    ncol=2,
+    loc="lower left",
+    bbox_to_anchor=(0, 1),
+)
+ax.grid(axis="y", alpha=0.18)
+plt.show()
+
+# ### Read one point
+#
+# At **1** on the epoch axis, read **Training** as 0.53 and **Validation** as 0.5567.
+#
+# The two lines reveal whether better memorisation transfers to withheld examples. A fixed split on a small dataset cannot establish performance on new handwriting styles. The final network here is the fifteenth model, without automatic early stopping.
+# ### Method notes
+#
+# **`train_test_split`**  Pass predictors and labels together so the random selection preserves alignment. test_size controls how much to reserve. stratify asks the split to preserve approximate class proportions. It does not protect against repeated people or later dates entering both partitions. Choose the split design before training.
+#
+# **`MLPClassifier`**  hidden_layer_sizes is a tuple. A trailing comma in (16,) means one layer with sixteen units. The network also creates an output layer suited to the class count. alpha controls a weight penalty. The solver determines how parameters move, so learning-rate options are relevant only to solvers that use them.
+#
+# **`partial_fit`**  For estimators supporting incremental learning, this method updates an existing fit. An MLP call makes one pass over the supplied observations and preserves optimiser state for the next call. Supply all possible classes on the first call so the output structure can be allocated.
+#
+# **`score`**  The default score depends on the estimator. Classifiers commonly report fraction correct and regressors commonly report R². Always identify the metric before comparing results. A custom scoring rule can be more appropriate when the decision has a hard capacity limit or unequal costs.
+# **Check yourself.** Why split by writer where possible?
+#
+# **Reasoning.** Repeated handwriting from one person can make the test easier than deployment to unfamiliar writers.
+# ## 12 · Send uncertain parcels to a person
+# Examine the highest-confidence errors. A model can be confidently wrong about a faint or unusual digit. Set aside a review lane and record both the fraction diverted and the error rate among parcels released automatically. At a fixed staff budget an apparently safer threshold can create a queue that itself delays deliveries.
+
+# %%
+test = B[300:]
+labels = b[300:]
+probs = net.predict_proba(test)
+pred = probs.argmax(1)
+conf = probs.max(1)
+wrong = np.where(pred != labels)[0]
+ids = wrong[np.argsort(-conf[wrong])][:6]
+fig, axes = plt.subplots(1, 6, figsize=(10, 2.4))
+for ax in axes:
+    ax.axis("off")
+for ax, i in zip(axes, ids):
+    ax.imshow(test[i].reshape(8, 8), cmap="Blues")
+    ax.set_title(f"{labels[i]} read as {pred[i]}\n{conf[i]:.0%}")
+plt.tight_layout()
+plt.show()
+print("Errors", len(wrong), "of", len(labels))
+
+# Cover the titles and read the samples yourself. Decide which might need a second human opinion. In the linked drawing lab, remove one stroke and watch the class ranking. The browser uses a separately trained network, so compare behaviour rather than expecting identical scores.
+# ### Method notes
+#
+# **`predict_proba`**  One incoming row produces one row of class probabilities. Look up the ordering in classes_. The slice [:, 1] keeps the second column for every row. It represents the positive event here because the classes are ordered zero then one. A score needs calibration evidence before using it to provision rooms or staff.
+#
+# **`argmax`**  An index of a maximum is useful for locating the associated observation. If several positions share that value, the first can be returned. On a multidimensional array a flattened position needs conversion back to coordinates.
+#
+# **`where`**  With a condition and two alternatives, the result uses the first alternative at true positions and the second elsewhere. Both argument expressions can be evaluated before selection. Use a guarded numerical operation when an invalid division is possible.
+#
+# **`argsort`**  The result contains the original positions in sorted order. Use it as a shared ordering for measurements, labels and other aligned fields. This avoids losing the link between a high numerical value and its owner.
+# **Check yourself.** What evidence would you collect before automating?
+#
+# **Reasoning.** Record labels from a representative new scanner, manually check some accepted items and estimate review workload during peak hours.
+# ## 13 · Compare the same observations
+# Imagine fixing a scanner that shifts the image one column right and crops the edge. Compare that damaged reading with the same unshifted image. Keep the network fixed.
+#
+# Use the same rows for both methods. Subtract the new cost from the original cost. A positive saving favours the new method. A negative value means that case became worse.
+
+# %%
+d = test.reshape(-1, 8, 8)
+damaged = np.zeros_like(d)
+damaged[:, :, 1:] = d[:, :, :-1]
+changed = net.predict(damaged.reshape(-1, 64))
+before_cost = np.asarray((changed != labels).astype(int), dtype=float)
+after_cost = np.asarray((pred != labels).astype(int), dtype=float)
+print(len(before_cost), len(after_cost))
+
+
+# %%
+paired = pd.DataFrame(
+    {"A": before_cost, "B": after_cost, "group": np.asarray(labels)}
+)
+assert paired.notna().all().all()
+display(paired.head())
+
+
+# %%
+paired["saving"] = paired.A - paired.B
+display(paired.head(1))
+
+
+# %%
+print(paired[["A", "B", "saving"]].mean())
+
+
+# %%
+paired["change"] = np.select(
+    [paired.saving > 1e-8, paired.saving < -1e-8],
+    ["Better", "Worse"],
+    default="Tie",
+)
+print(paired.change.value_counts())
+
+
+# %%
+counts = paired.change.value_counts().reindex(
+    ["Better", "Tie", "Worse"], fill_value=0
+)
+fig, ax = plt.subplots(figsize=(7, 2.6), layout="constrained")
+bars = ax.barh(counts.index, counts, color=["#00695c", "#82918f", "#b34b19"])
+ax.bar_label(bars)
+ax.set_xlabel("Paired observations")
+ax.margins(x=0.13)
+plt.show()
+
+# A positive saving represents a misread avoided through input correction. The experiment combines displacement and edge loss. Separate those mechanisms with a padded image before blaming only the alignment.
+# ## 14 · Worked lab · Neural networks
+# Work from this independent setup. The examples reconstruct their data or load a teaching dataset inside the notebook. Earlier experiments may have used different sample sizes or operating costs. Keep the case boundaries visible in your notes.
+# ### Can you fool the digit reader?
+#
+# **M13 · Machine learning · 75 min**
 # A parcel sorter must read handwritten digits. A wrong digit can send a parcel to the wrong depot. Which predictions should go to a human?
-# 
+#
 # **You need** arrays, train/test splits and classification accuracy. Trace an image through a network, compare it with a linear model and design a review rule. The benchmark contains individual digits. Real addresses would require additional steps.
-# 
-# ## 01 / Human versus machine
-# 
+#
+# [Watch the narrated case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M13.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m13)
+# ### What is inside a digit reader?
+#
+# When you see a four, you might look for a vertical stroke and a crossbar. We could try to describe every acceptable version of a four with rules. Instead we show a model labelled images and let it adjust a large collection of numbers until useful combinations of pixels help it predict the labels. This is supervised learning.
+#
+# ### From a pixel to a neuron
+#
+# Each pixel is an input. A **weight** tells a particular neuron how much an input contributes to its score. A positive weight raises the score as that pixel gets darker. A negative weight lowers it. A small weight has little effect for this neuron. The same pixel can have different weights in other neurons.
+#
+# A **bias** is an adjustable starting value added once, even if every input is zero. It moves the point at which the neuron becomes active. This is a model parameter, distinct from social bias or statistical bias. With a positive weight and a sufficiently negative bias, a faint stroke may do nothing while a strong stroke activates the unit.
+#
+# Consider a tiny detector with two input intensities, 0.8 and 0.2. Give the inputs weights 1.5 and −1 and add bias −0.4. The weighted sum is 0.8 × 1.5 + 0.2 × (−1) − 0.4 = 0.6. Swap the intensities and the sum becomes −0.9. The same total ink produces a different response because its position changed.
+#
+# ### Why an activation function is needed
+#
+# An activation converts the weighted sum z into the value passed to the next layer. Suppose one layer computes 2x + 1 and the next simply multiplies by three and adds four. Together they compute 6x + 7, another straight line. Repeating this without a nonlinear step adds parameters without creating a richer shape. A bend or gate between layers lets the model combine simple responses into more flexible patterns.
+#
+# | Function | What it returns | Where it helps | Limitation |
+# |---|---|---|---|
+# | ReLU | Larger of zero and z | Hidden layers with simple on/off behaviour | A unit that stays negative receives zero local gradient |
+# | Sigmoid | A value between 0 and 1 | One binary output, such as damaged versus intact | Very large magnitudes produce tiny changes |
+# | Tanh | A value between −1 and 1 | Hidden responses where both signs matter | Also flattens at the ends |
+# | Softmax | A vector of positive shares summing to one | One of ten mutually exclusive digits | The largest share can still be wrong |
+#
+# A ReLU passes 0.6 and blocks −0.9 in our detector. A sigmoid would pass about 0.646 and 0.289. Softmax compares several final scores at once. If two scores are identical and the other classes are absent, they each receive half the mass. Adding a constant to all final scores leaves the shares unchanged.
+# ### Trace the structure of our network
+#
+# The input is an 8 × 8 image flattened to 64 values. A **dense** layer connects every input to every hidden unit. Each of our 32 hidden units receives 64 weights plus a bias. The ten output units each receive 32 weights plus a bias. The architecture therefore has 64 × 32 + 32 = 2,080 parameters in the first layer and 32 × 10 + 10 = 330 in the second. That is 2,410 numbers adjusted during training.
+#
+# The 32 responses are called hidden because the dataset does not supply a correct label for any of them. One might be sensitive to a stroke, but it is unsafe to assume every unit has a simple visual meaning. The ten final raw scores are called logits. Softmax converts these to the reported class scores. The largest score determines the predicted digit. This entire calculation is the **forward pass**.
+#
+# ### What tells the network it made a mistake?
+#
+# Suppose the true digit is four. Predicting probability 0.8 for four gives a cross-entropy loss of −log(0.8), about 0.223. Giving four just 0.01 gives a much larger loss of 4.605. Two models can both choose the wrong digit and yet differ substantially in loss. The loss supplies a learning signal even between predictions whose winning class does not change.
+# ### Backpropagation without a calculus course
+#
+# Imagine adjusting one dial and asking how strongly the final loss changes. That sensitivity is a **gradient**. A positive gradient means a small increase in that parameter raises the loss near the current setting. Gradient descent nudges the parameter in the opposite direction. The learning rate controls the size of a nudge.
+#
+# Backpropagation computes the sensitivities efficiently, starting at the output and working backwards. It reuses the forward pass instead of trying thousands of separate experiments. The optimiser then decides how to update parameters. The two jobs are separate.
+#
+# 1. **Start at the prediction.** For softmax and cross-entropy, subtract the target vector from the probability vector. If the true four gets 0.30, its score signal is 0.30 − 1 = −0.70. A wrong nine at 0.60 gets +0.60.
+# 2. **Connect the error to the output weights.** A hidden unit active at 0.5 contributed half as much per unit of weight as one active at 1. Its weight leading to four receives gradient 0.5 × (−0.70) = −0.35 for this example.
+# 3. **Pass responsibility backwards.** For each hidden unit, weight the signals from all ten outputs by their connecting weights and add them. Multiply by the local activation slope. An active ReLU passes this sensitivity through. A negative ReLU blocks it.
+# 4. **Reach the input weights.** Multiply the hidden signal by each input value. A blank pixel gives zero weight gradient for that particular example. The bias has an effective input of one, so it can still move.
+#
+# A **batch** groups examples before an update. An **epoch** completes one pass over the training set. Starting weights differ across units so they can learn different responses. Our library uses Adam by default, which adapts step sizes using recent gradients and their squared values. The hand calculation later uses ordinary gradient descent so you can verify every number.
+#
+# ### When should learning stop?
+#
+# Watch training loss and validation performance separately. Falling training loss with worsening validation performance warns of overfitting. Fewer hidden units, regularisation, early stopping or realistic additional examples may help. Choose these changes on development data. Reserve the test batch for the chosen procedure.
+#
+# **Operational check.** Softmax will assign a winning digit even to a scribble. A reviewer threshold can catch uncertainty but cannot catch every confident error. The camera experiment below tests this weakness directly. The advanced clothing lab changes the architecture so a small detector can be reused at many positions.
+#
+# [Further reading on multilayer perceptrons](https://scikit-learn.org/stable/modules/neural_networks_supervised.html)
+# ### Human versus machine
+#
 # Vote before running the reveal. Record the six digits and circle the one you trust least. These examples come from validation data. The test set stays sealed until the review policy is fixed.
 
 # %%
@@ -39,9 +685,8 @@ def gallery(images, titles):
     plt.show()
 gallery(val[:6], list("ABCDEF"))
 
-# %%
-# ## 02 / What the network receives
-# 
+# ### What the network receives
+#
 # The scikit-learn digits collection provides 64 intensity values from 0 to 16. Dividing by 16 gives inputs between 0 and 1. Reshaping changes their arrangement for display while preserving the values. Stratification keeps similar digit proportions in each split.
 
 # %%
@@ -49,13 +694,12 @@ print("Answer key", yv[:6])
 print("Image A in original units")
 print((val[0].reshape(8,8)*16).astype(int))
 
-# %%
 # Pick the largest entry in a row and locate the corresponding dark square. A model receives these numbers without the name of the digit.
-# 
-# ## 03 / Give the network a rival
-# 
+#
+# ### Give the network a rival
+#
 # Logistic regression learns a weighted score per class. Our network first learns 32 hidden responses. Each hidden unit adds up its 64 weighted inputs and a bias. ReLU replaces negative totals with zero. A second layer combines those responses into ten scores.
-# 
+#
 # During training the network adjusts weights to reduce log loss. Confident wrong predictions incur a large loss. An epoch is one pass through the training examples.
 
 # %%
@@ -75,11 +719,66 @@ plt.title("How quickly does training loss flatten?")
 plt.tight_layout()
 plt.show()
 
+# ### Compare the responses on the same input
+#
+# The vertical line at zero is where a ReLU changes behaviour. Check how much each function changes between scores of four and five. A nearly flat curve sends a small sensitivity back to earlier layers.
+
 # %%
+z_grid = np.linspace(-5,5,250)
+fig,axes = plt.subplots(1,3,figsize=(10,3.3))
+for ax,title,response in zip(axes,["ReLU","Sigmoid","Tanh"],
+    [np.maximum(0,z_grid),1/(1+np.exp(-z_grid)),np.tanh(z_grid)]):
+    ax.axvline(0,color="grey",ls=":")
+    ax.axhline(0,color="grey",ls=":")
+    ax.plot(z_grid,response,color="#39499b",lw=3)
+    ax.set(xlabel="Weighted sum",title=title)
+axes[0].set_ylabel("Activation")
+plt.tight_layout()
+plt.show()
+print("Learned connections", [a.shape for a in net.coefs_])
+print("Parameters", sum(a.size for a in net.coefs_ + net.intercepts_))
+
+# ### Do one complete learning step
+#
+# Temporarily shrink the task to “is this a four?” Use one positive training example with two pixels, one ReLU hidden unit and one sigmoid output. The neuron from the earlier example produces 0.6. Give the output a weight of 0.5 and a bias of −0.1. Its score is 0.2 and its probability is about 0.55. We would like it to move up for this positive example.
+#
+# The output gradient is about −0.45. The signal passed to the hidden unit is −0.45 × 0.5 = −0.225 because its ReLU is active. The gradient for the first pixel weight is about −0.225 × 0.8 = −0.18. With learning rate 0.1 the new weight is 1.5 − 0.1 × (−0.18) = 1.518. Compute every gradient with the **old** weights before moving any of them.
+
+# %%
+pixels = np.array([.8,.2])
+params = np.array([1.5,-1.,-.4,.5,-.1])
+def forward(theta):
+    z = pixels @ theta[:2] + theta[2]
+    h = max(0.,z)
+    p = 1/(1+np.exp(-(theta[3]*h+theta[4])))
+    return z,h,p,-np.log(p)
+
+z,h,p,loss = forward(params)
+out_signal = p-1
+hidden_signal = out_signal*params[3]*(z>0)
+grad = np.r_[pixels*hidden_signal, hidden_signal, h*out_signal, out_signal]
+new_params = params-.1*grad
+print(pd.DataFrame({"old":params,"gradient":grad,"new":new_params},
+                   index=["pixel 1","pixel 2","hidden bias","output weight","output bias"]).round(4))
+print("Probability and loss before",np.round(forward(params)[2:],4))
+print("Probability and loss after ",np.round(forward(new_params)[2:],4))
+
+# ### Check backpropagation independently
+#
+# A gradient is the change in loss per small change in a parameter. Nudge only the first weight up and down, measure the loss difference and divide by the distance between those two settings. This numerical estimate is slow for thousands of weights but makes a good audit.
+
+# %%
+step = np.array([.00001,0,0,0,0])
+numerical = (forward(params+step)[3]-forward(params-step)[3])/(2*step[0])
+print("Numerical check",round(numerical,6),"Backward pass",round(grad[0],6))
+assert np.isclose(numerical,grad[0])
+assert forward(new_params)[3] < loss
+
+# The decrease shows improvement on one example. It tells us nothing yet about other people's handwriting. Change the hidden bias to −2 and rerun the two cells. Check which gradients become zero. The output bias can still change even when the hidden detector is inactive. Restore the original settings before continuing.
 # Both models score 97.2% here. Compare the two percentages before choosing a model. A falling training curve alone cannot prove that a new handwriting style will be recognised. We study the network even if the simpler rival is competitive.
-# 
-# ## 04 / Rebuild a prediction
-# 
+#
+# ### Rebuild a prediction
+#
 # Python's `@` multiplies each input by its weight and sums across inputs. Softmax exponentiates the final scores and divides by their sum. Subtracting the maximum first keeps numbers manageable without changing their relative probabilities.
 
 # %%
@@ -103,9 +802,8 @@ axes[2].set(xticks=range(10),ylim=(0,1),title="10 class scores")
 plt.tight_layout()
 plt.show()
 
-# %%
-# ## 05 / A one-pixel challenge
-# 
+# ### A one-pixel challenge
+#
 # **Predict** · How much accuracy would be lost if the camera moved one pixel? Shift the entire validation batch to the right. Zero padding keeps pixels from wrapping around. The last column is cropped, so the test combines displacement with some information loss.
 
 # %%
@@ -124,11 +822,10 @@ examples = changed[:3]
 gallery([a[i] for i in examples for a in (val,moved)],
         [f"Read {p[i]}" for i in examples for p in (before,after)])
 
-# %%
 # Correct readings fall from 350 to 184. Of 171 newly wrong readings, five are offset by previously wrong readings becoming correct. A shift can move ink away from the positions that received high weights. Inspect whether a person can still read each pair. The change across the full batch matters more than one striking failure.
-# 
-# ## 06 / When should a person intervene?
-# 
+#
+# ### When should a person intervene?
+#
 # Review a digit if its highest score is below a threshold. The review rate uses all images as its denominator. The accepted error rate uses only automatically accepted images. A high score is no guarantee of correctness.
 
 # %%
@@ -142,10 +839,9 @@ def audit(batch, truth, threshold):
 columns = ["threshold","review_n","missed_n","accepted_error_pct"]
 print(pd.DataFrame([audit(val,yv,t) for t in [0,.8,.9,.95,.99]], columns=columns))
 
-# %%
 # **Decide** · Your reviewer can handle 36 out of 360 images. Select a threshold on validation data before continuing. Our worked policy uses 0.90. If the queue exceeds capacity, escalate the overflow instead of silently accepting it.
-# 
-# ## 07 / Open the sealed batch once
+#
+# ### Open the sealed batch once
 
 # %%
 threshold = .90
@@ -160,11 +856,10 @@ ax.set(xticks=range(10),yticks=range(10),xlabel="Predicted digit",ylabel="Actual
 plt.tight_layout()
 plt.show()
 
-# %%
 # At 0.90 we send 31 of 360 for review and miss two errors among the 329 accepted images. Each diagonal cell is a correct prediction. Read across a row to find what a digit was mistaken for. Blank cells are zeros. The policy table above excludes reviewed cases from automatic errors. Keep the test result as your final estimate for similar images.
-# 
-# ## 08 / Beat the sorter
-# 
+#
+# ### Beat the sorter
+#
 # **Pairs · 15 min.** Draw a digit in the student reader or change a copy of a validation image below. Keep the intended label secret. A partner must recognise the digit before you reveal the prediction. Change just one region and repeat.
 
 # %%
@@ -173,10 +868,93 @@ drawing[:3, :4] = 0
 gallery([val[0],drawing], ["Original", "Masked"])
 print("After masking", trace(drawing.ravel())[1].round(3))
 
-# %%
 # **Submit** your pair of images, intended class, partner's guess, network scores and one explanation. Propose a fix such as including shifted examples during training and a fair validation comparison. Use the practice file for a batch experiment.
-# 
+#
 # **Exit** · Why might a confident mistake slip past a score threshold? Would the same policy work after the camera moves?
-# 
+#
 # Data credit · UCI Optical Recognition of Handwritten Digits, E. Alpaydin and C. Kaynak, via scikit-learn. [Dataset record](https://doi.org/10.24432/C50P49).
-
+# ### Method notes
+#
+# **`LogisticRegression`**  The word regression refers to fitting the underlying score. The estimator produces class probabilities and class decisions. Its default regularisation discourages very large coefficients. C controls the inverse strength of that penalty. max_iter is a limit for the numerical solver. Increasing it can help convergence but does not add new evidence.
+#
+# **`linspace`**  The third argument counts samples. With both ends included, n samples make n−1 intervals. Use endpoint=False when adjoining grids must share a boundary without sampling that point twice.
+#
+# **`isclose`**  A tolerance comparison allows small representation differences. For measurements close to zero choose an absolute tolerance in the correct unit. For values of very different scales a relative tolerance can be more meaningful.
+#
+# **`allclose`**  A tolerance-based comparison is suitable after floating-point operations. Set absolute and relative tolerances according to the smallest difference that matters. Also compare shapes when broadcasting could hide a missing dimension.
+#
+# **`shift`**  A positive displacement places earlier observations beside later rows. Sort chronologically first. For several independent entities, shift within each entity to avoid using the last record of a different person or branch.
+#
+# **`predict`**  A prediction requires the fields used in training, in the same units and order. The returned sequence follows the incoming row order. Attach a stable identifier before sorting anything. For regression the output is usually a number in target units. For classification it is a label drawn from the classes observed during fitting.
+#
+# **`confusion_matrix`**  Rows describe observed classes and columns describe predictions. Explicit label order keeps the table stable even when a sample lacks a class. With zero followed by one, reading across both rows yields true negatives, false positives, false negatives and true positives.
+#
+# **`ravel`**  A flattened array can be a view. The default traversal reads across the last axis first. Keep the original shape and traversal convention with saved features so a future reader can reconstruct the image.
+# ### Try a new drawing
+#
+# [Draw directly in the browser and inspect all ten scores](https://businessanalyticslab.github.io/mlpa/#M13/lab). Clear the canvas, draw one loop and change a single cell. Explain which digit gained probability and whether the automatic release decision changed.
+# ## 15 · Independent management brief
+# Draw the same digit six times. Mask a stroke in half of them. Record top prediction, probability and whether a second reader agrees before revealing the correct answer.
+#
+# ### Prepare a two-minute recommendation
+#
+# Give your audience the decision in the first sentence. Show one figure with a labelled unit, the alternative it beats and the number of observations behind the comparison. State the price of the most important mistake. If that price is an assumption, show where a different price would reverse your recommendation.
+#
+# Ask a colleague to reproduce one value without opening your output. Reconcile the input file, order of operations and interpretation of the result. Keep a record of disagreements. Close with the name of the person who can pause the decision and the observation that would justify doing so.
+#
+# |Assessment|What earns credit|Marks|
+# |---|---|---:|
+# |Business judgement|A feasible action, an alternative and a measurable outcome|5|
+# |Model understanding|Walk one case through the method and explain an assumption|5|
+# |Visual evidence|Accurate units, honest comparison and a clearly labelled uncertainty|5|
+# |Independent check|Reproducible calculation, stress test and limitation|5|
+# ### Worked solution
+#
+# Keep the original image beside the alteration and randomise presentation order for the human. Separate low-confidence mistakes from high-confidence releases. Six examples can expose a failure mode. A representative new set is needed to estimate its frequency.
+#
+# **Return to your first call.** The model learns weighted evidence from labelled scans. A strong output can still reflect an unfamiliar or damaged input. Explain whether your recommendation changed and name the specific result that influenced it.
+# **Compare with another method.** Can a text model also be confident about a message it barely recognises? Explore [Text classification and TF-IDF](https://businessanalyticslab.github.io/mlpa/guides/M12.html).
+# ## 16 · Method index
+#
+# |Method|First use|
+# |---|---|
+# |`allclose`|Section 14|
+# |`append`|Section 09|
+# |`arange`|Section 04|
+# |`argmax`|Section 12|
+# |`argsort`|Section 12|
+# |`array`|Section 08|
+# |`astype`|Section 13|
+# |`axhline`|Section 14|
+# |`axvline`|Section 14|
+# |`bar`|Section 08|
+# |`bar_label`|Section 13|
+# |`barh`|Section 13|
+# |`confusion_matrix`|Section 14|
+# |`copy`|Section 14|
+# |`DataFrame`|Section 04|
+# |`describe`|Section 02|
+# |`duplicated`|Section 02|
+# |`fit`|Section 14|
+# |`imshow`|Section 03|
+# |`isclose`|Section 14|
+# |`isna`|Section 02|
+# |`legend`|Section 04|
+# |`linspace`|Section 14|
+# |`LogisticRegression`|Section 14|
+# |`mean`|Section 13|
+# |`MLPClassifier`|Section 11|
+# |`partial_fit`|Section 11|
+# |`plot`|Section 04|
+# |`predict`|Section 13|
+# |`predict_proba`|Section 12|
+# |`ravel`|Section 14|
+# |`read_csv`|Section 01|
+# |`reindex`|Section 13|
+# |`reshape`|Section 03|
+# |`score`|Section 11|
+# |`shift`|Section 14|
+# |`subplots`|Section 03|
+# |`train_test_split`|Section 11|
+# |`value_counts`|Section 13|
+# |`where`|Section 12|

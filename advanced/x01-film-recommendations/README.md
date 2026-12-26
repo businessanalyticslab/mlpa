@@ -1,16 +1,22 @@
-# X01 · What should we screen next?
+# X01 · Recommendation systems
 
-The campus film club has one screen and a new member with no viewing history. Build a short list from preferences and compare it with a popularity rule. Start after M06 and M10.
+A streaming service has one space left. One film scores 0.9 for personal taste and 0.3 for popularity. A second scores 0.5 and 0.8. Does the winner change as personalisation increases?
 
-[Interactive lesson](https://businessanalyticslab.github.io/mlpa/#X01) · [Video](../../assets/walkthroughs/X01.mp4) · [Transcript](../../assets/walkthroughs/#x01)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/X01.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#X01/lab)
 
-| Start here | GitHub | Colab | Spyder |
-|---|---|---|---|
-| Worked example | [Read](lesson.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/lesson.ipynb) | [Script](lesson.py) |
-| Your investigation | [Read](practice.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/practice.ipynb) | [Script](practice.py) |
+![Do we know the viewer’s taste?](../../assets/diagrams/X01.png)
 
-Run the cells in order. These examples create their own simulated data. [Local setup](../../start/)
+## Study files
 
-## Your assignment
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
-Compare a comedy fan with a suspense fan. Remove seen films, produce three suggestions each and explain one repeated title. Simulate a new film with no votes. Propose a measure of diversity alongside hit rate.
+## Contents
+
+1. [Describe a film and a viewer](https://businessanalyticslab.github.io/mlpa/guides/X01.html#s01)
+2. [Decide how much to personalise](https://businessanalyticslab.github.io/mlpa/guides/X01.html#s02)
+3. [Test on a later choice](https://businessanalyticslab.github.io/mlpa/guides/X01.html#s03)
+4. [Build a shelf for a new customer](https://businessanalyticslab.github.io/mlpa/guides/X01.html#s04)
+5. [Measure the cost of similar choices](https://businessanalyticslab.github.io/mlpa/guides/X01.html#s05)
+6. [Independent investigation](https://businessanalyticslab.github.io/mlpa/guides/X01.html#s06)
+
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

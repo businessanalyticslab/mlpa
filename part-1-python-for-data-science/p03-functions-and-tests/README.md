@@ -1,10 +1,14 @@
 # P03 · Programming and functions
 
-Can two discounts be combined?
+A member has a ₹999 basket. Adding ₹1 unlocks ten percent off before a ₹80 voucher. Will that extra rupee make the bill larger?
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/P03.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/practice.ipynb) · [Short classroom lab](https://businessanalyticslab.github.io/mlpa/#P03/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/P03.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#P03/lab)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![Is the basket at least ₹1,000?](../../assets/diagrams/P03.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,13 +36,13 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Compare policies as inputs](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s22)
 23. [Produce an exception report](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s23)
 24. [Package the handover](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s24)
-25. [Watch the discount boundary](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s25)
-26. [Find unused voucher value](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s26)
-27. [Order the conditions](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s27)
-28. [Choose one offer or stack them](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s28)
-29. [Charge for a started kilometre](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s29)
-30. [A competing flat fee](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s30)
-31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s31)
+25. [Watch the discount boundary](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s25) · optional
+26. [Find unused voucher value](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s26) · optional
+27. [Order the conditions](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s27) · optional
+28. [Choose one offer or stack them](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s28) · optional
+29. [Charge for a started kilometre](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s29) · optional
+30. [A competing flat fee](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s30) · optional
+31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s31) · optional
 32. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/P03.html#s32)
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

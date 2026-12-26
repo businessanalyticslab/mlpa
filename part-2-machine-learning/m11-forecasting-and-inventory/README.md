@@ -1,19 +1,14 @@
 # M11 · Time series and inventory
 
-At 7 am the kitchen needs a number of portions, not a graph of expected sales. A stockout loses ₹60 and a leftover costs ₹25. Should the chef deliberately cook above the central forecast?
+On four of ten comparable days the last portion would sell. A sale adds ₹60. An unsold lunch wastes ₹25. Is the next portion worth cooking?
 
-**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M11.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/practice.ipynb) · [Classroom lab](https://businessanalyticslab.github.io/mlpa/#M11/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M11.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#M11/lab)
 
-Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
+![Will the extra meal sell?](../../assets/diagrams/M11.png)
 
-## Case data
+## Study files
 
-[demand.csv](../../data/demand.csv) · [cinema.csv](../../data/cinema.csv) · [passengers.csv](../../data/passengers.csv) · [delivery.csv](../../data/delivery.csv)
-
-```python
-import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/demand.csv")
-```
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -26,19 +21,15 @@ df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/ma
 7. [Order for asymmetric losses](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s07)
 8. [Transfer to airline traffic](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s08)
 9. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s09)
-10. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s10)
-11. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s11)
-12. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s12)
-13. [The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s13)
-14. [Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s14)
-15. [Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s15)
-16. [Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s16)
-17. [Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s17)
-18. [Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s18)
-19. [Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s19)
-20. [Worked lab · Time series and inventory](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s20)
-21. [Compare methods · Simple linear regression](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s21)
-22. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s22)
-23. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s23)
+10. [Worked lab · Time series and inventory](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s10)
+11. [Extension · The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s11) · optional
+12. [Extension · Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s12) · optional
+13. [Extension · Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s13) · optional
+14. [Extension · Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s14) · optional
+15. [Extension · Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s15) · optional
+16. [Extension · Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s16) · optional
+17. [Extension · Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s17) · optional
+18. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s18)
+19. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M11.html#s19)
 
-[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

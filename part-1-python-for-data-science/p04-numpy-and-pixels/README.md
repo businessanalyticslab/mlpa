@@ -1,10 +1,14 @@
 # P04 · NumPy for data science
 
-Can you recognise 64 numbers?
+Two cafés report 12 and 18 cups on Monday, then 20 and 10 on Tuesday. Which day was busier, and which branch sold more?
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/P04.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/practice.ipynb) · [Short classroom lab](https://businessanalyticslab.github.io/mlpa/#P04/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/P04.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#P04/lab)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![Which totals do we need?](../../assets/diagrams/P04.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,13 +36,13 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Transfer to handwriting](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s22)
 23. [Batch damage experiment](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s23)
 24. [Save and verify arrays](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s24)
-25. [Count pixels and bytes](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s25)
-26. [Count entries in a crop](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s26)
-27. [Make an integer overflow visible](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s27)
-28. [Change a feature weight](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s28)
-29. [Threshold a handwritten digit](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s29)
-30. [Test where damage occurs](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s30)
-31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s31)
+25. [Count pixels and bytes](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s25) · optional
+26. [Count entries in a crop](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s26) · optional
+27. [Make an integer overflow visible](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s27) · optional
+28. [Change a feature weight](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s28) · optional
+29. [Threshold a handwritten digit](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s29) · optional
+30. [Test where damage occurs](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s30) · optional
+31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s31) · optional
 32. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/P04.html#s32)
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

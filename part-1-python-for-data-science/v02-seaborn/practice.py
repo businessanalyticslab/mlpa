@@ -1,7 +1,7 @@
 # Python cell script · V02 · Statistical graphics with Seaborn
 # https://businessanalyticslab.github.io/mlpa/guides/V02.html
 from IPython.display import display
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/V02.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/practice.ipynb)
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/V02.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/practice.ipynb)
 # # V02 · Practice
 #
 # The dispatch team has hundreds of records and a new operating pattern. Can you show where delays concentrate without hiding sample sizes behind an attractive plot?

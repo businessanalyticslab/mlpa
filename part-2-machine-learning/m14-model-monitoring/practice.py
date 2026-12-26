@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#M14) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m14-model-monitoring/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m14-model-monitoring/practice.py)
+# Python cell script · M14 · Monitoring and drift
+# https://businessanalyticslab.github.io/mlpa/guides/M14.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/M14.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m14-model-monitoring/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m14-model-monitoring/practice.ipynb)
 #
 # # Practice · Would you launch next month?
 #
@@ -26,7 +28,6 @@ df = pd.DataFrame(dict(km=km,rain=rain,zone=zone,minutes=minutes,
                        support=(minutes>40).astype(int),batch=np.where(later,"New","Old")))
 print(df.head().to_string(index=False))
 
-# %%
 # ## Your analysis
 # Change the starter code. Use a small hand calculation or an assertion to check the result.
 
@@ -35,7 +36,6 @@ from sklearn.linear_model import LinearRegression
 features = ["km","rain"]
 # Fit on rows before 300. Inspect zones on rows 300:450 and 450 onward.
 
-# %%
 # ## Decision note
 # Replace the prompts in the next cell. Swap with a partner and ask them to reproduce your result from a clean session.
 
@@ -45,8 +45,5 @@ evidence = ""  # Include a number and its unit.
 limitation = ""  # What could reverse your decision?
 print(claim, evidence, limitation)
 
-# %%
 # **Submit** the completed notebook or script, a table or figure and your decision note. Five marks for correct calculations (2), a reproducible check (1), evidence (1) and a limitation (1).
-
-# %%
 # [Revisit lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m14-model-monitoring/lesson.ipynb) · [Course index](https://businessanalyticslab.github.io/mlpa/)

@@ -4,6 +4,23 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P03.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/practice.ipynb)
 # # P03 · Programming and functions
 #
+# ### What happens at the discount boundary?
+#
+# A member has a ₹999 basket. Adding ₹1 unlocks ten percent off before a ₹80 voucher. Will that extra rupee make the bill larger?
+
+# %%
+for basket in [999, 1000]:
+    saving = basket * 0.10 if basket >= 1000 else 0
+    print(basket, max(0, basket - saving - 80))
+
+# The bills are ₹919 and ₹820. Crossing the boundary saves ₹99 on the final bill. A program can follow a policy perfectly even when the policy rewards a surprising choice.
+#
+# **Check yourself.** What if the cashier tests eligibility after subtracting ₹80?
+#
+# **Reasoning.** The qualifying amount would be ₹920. The percentage would vanish. Order is part of the policy.
+# ![Is the basket at least ₹1,000? Yes — Apply 10% first. No — Skip the percentage.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P03.png)
+# ### The full case
+#
 # A shop’s discount turns one extra rupee of purchases into a smaller bill. Can you specify a consistent policy, test its boundaries and catch errors before a cashier uses it?
 #
 # ### Before you begin
@@ -24,6 +41,11 @@ from IPython.display import display
 # |4|19–24|Delivery policies|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p03-functions-and-tests/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p03-functions-and-tests/lesson.py)
 # ## 01 · Translate a promise into rules
 #
 # A shop advertises a ten percent reduction on baskets of at least ₹1,000. Members receive a further ₹80. No customer should receive money back for an ordinary purchase. Before writing code identify inputs, conditions, processing order and the output. Agree whether a threshold refers to the original basket or the amount after vouchers.
@@ -786,7 +808,7 @@ plt.show()
 # | 1,001 | 900.9 | 820.9 |
 # | 1,010 | 909 | 829 |
 #
-# Between settings 999 and 1001, **ordinary** changes by -98.100 and **member** by -98.100. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 999 and 1001, **ordinary** changes by -98.100 and **member** by -98.100.
 #
 # Both lines fall at the threshold. Eligibility is evaluated on the original amount. The membership gap stays at ₹80 throughout this window. Automatic tests of monotonicity would flag this deliberate jump and need to be reviewed with the policy owner.
 #
@@ -843,7 +865,7 @@ plt.show()
 # | 80 | 0 | 80 |
 # | 160 | 80 | 80 |
 #
-# Between settings 45 and 55, **final charge** changes by +0.000 and **voucher used** by +10.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 45 and 55, **final charge** changes by +0.000 and **voucher used** by +10.000.
 #
 # The two amounts add back to the basket. Below the benefit limit the amount redeemed grows one-for-one with purchases. Above it the voucher remains fixed. A max operation on the final price alone can leave an incorrect report if the discount is always logged as ₹80.
 #
@@ -901,7 +923,7 @@ plt.show()
 # | 1,060 | 874 | 980 |
 # | 1,150 | 955 | 963 |
 #
-# Between settings 1040 and 1060, **original first** changes by +18.000 and **voucher first** by +20.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 1040 and 1060, **original first** changes by +18.000 and **voucher first** by +20.000.
 #
 # From ₹1,000 through just below ₹1,080 the second rule grants only the voucher. Once both grant the percentage a smaller discrepancy remains. The same ten percent is being applied to different bases. Debug the earliest divergent intermediate value before editing code.
 #
@@ -958,7 +980,7 @@ plt.show()
 # | 1,250 | 1,045 | 1,125 |
 # | 2,000 | 1,720 | 1,800 |
 #
-# Between settings 1150 and 1250, **stacked** changes by +90.000 and **single best** by +90.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 1150 and 1250, **stacked** changes by +90.000 and **single best** by +90.000.
 #
 # Below eligibility the programs agree. At ₹1,200 the new rule saves the shop the entire ₹80 voucher relative to stacking, provided the customer still purchases. A program comparing historical bills can quantify a price change without predicting how the customer will respond.
 #
@@ -1019,7 +1041,7 @@ plt.show()
 # | 35 | 64 | 52 |
 # | 60 | 88 | 88 |
 #
-# Between settings 30 and 32, **round upwards** changes by +12.000 and **truncate** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 30 and 32, **round upwards** changes by +12.000 and **truncate** by +0.000.
 #
 # The two methods agree at exact whole kilometres above the allowance. Just beyond each boundary the truncated calculation undercharges by one complete block. A test suite containing only whole kilometres would miss the defect entirely.
 #
@@ -1074,7 +1096,7 @@ plt.show()
 # | 45 | 76 | 55 |
 # | 80 | 112 | 55 |
 #
-# Between settings 39 and 41, **block price** changes by +12.000 and **flat price** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 39 and 41, **block price** changes by +12.000 and **flat price** by +0.000.
 #
 # The block price is ₹52 at exactly three kilometres and ₹64 immediately above it. There is no journey length with a ₹55 block charge. A comparison function should permit the preferred plan to change without requiring an equality case.
 #
@@ -1131,7 +1153,7 @@ assert fresh + printing == ticket
 # `return` ends the call and hands a value to the caller. `print` merely displays something. If a function only prints a bill, another function cannot use that displayed number as the amount payable. It receives `None` without an explicit return.
 #
 # **Debug a boundary.** Indenting the membership deduction inside the percentage block would deny membership benefits to a ₹500 basket. An ordinary member with that basket should pay ₹420. Test this case and an invalid negative input separately. A negative input should raise a clear exception, since a refund follows different rules.
-# ### 01 / Translate a promise
+# ### Translate a promise
 # A comparison produces True or False. The colon opens an indented block. The ≥ boundary matters for customers spending exactly ₹1,000.
 
 # %%
@@ -1150,7 +1172,7 @@ if basket >= 1000:
 # |50|Yes|0|
 #
 # These are acceptance tests. If the owner changes the order of discounts, rewrite expected results before editing the function.
-# ### 02 / Package the rule
+# ### Package the rule
 # A function accepts parameters and returns a value to its caller. Two independent if statements allow both discounts. An elif would skip the second test after a successful first one.
 
 # %%
@@ -1168,7 +1190,7 @@ for total in [50,999,1000,1200]:
     print(total, bill(total), bill(total, True))
 
 # A ₹1,000 member pays ₹820. The same order with ₹80 subtracted first and a percentage applied to the remaining ₹920 would cost ₹828 if eligibility were fixed. State the order explicitly.
-# ### 03 / Test the edges
+# ### Test the edges
 # An assertion stops execution when its condition fails. Test both sides of the threshold and the floor. Use integer paise or decimal arithmetic for production billing.
 
 # %%

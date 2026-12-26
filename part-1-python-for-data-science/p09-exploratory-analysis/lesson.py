@@ -4,6 +4,22 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P09.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/practice.ipynb)
 # # P09 · Exploratory data analysis
 #
+# ### Should we open another counter?
+#
+# An extra server costs ₹150 per lunch. Each additional customer contributes ₹45. How many extra purchases justify the shift?
+
+# %%
+for buyers in [3, 4, 5]:
+    print(buyers, buyers * 45 - 150)
+
+# Three extra purchases lose ₹15. Four earn ₹30 after staffing. A busy day with more staff can still lose more customers. Compare similar lunch periods before attributing a gain to staffing.
+#
+# **Check yourself.** What if the extra counter only shifts customers from another till?
+#
+# **Reasoning.** Count total additional purchases across all counters. Moving the same sale does not pay for extra labour.
+# ![Are there similar lunch periods? Yes — Compare within the overlap. No — Collect new evidence.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P09.png)
+# ### The full case
+#
 # A second counter appears to lose more customers. The manager wants a recommendation by noon. Can you find a useful comparison without treating a historical staffing choice as a controlled experiment?
 #
 # ### Before you begin
@@ -24,6 +40,11 @@ from IPython.display import display
 # |4|19–24|Plan a trial|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p09-exploratory-analysis/lesson.py)
 # ## 01 · Begin with a decision brief
 #
 # The café can open a second counter for ₹150 per lunch. Each recovered sale contributes ₹45. The owner has a hundred simulated daily records. Before exploring them, write what action is under consideration, who will act and what evidence would change the decision. Separate the question of busy days from the effect of adding staff.
@@ -871,7 +892,7 @@ plt.show()
 # | 85 | 4.5946 | 7.3171 |
 # | 120 | 6.4865 | 10.3301 |
 #
-# Between settings 75 and 85, **one-counter estimate** changes by +0.541 and **two-counter estimate** by +0.861. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 75 and 85, **one-counter estimate** changes by +0.541 and **two-counter estimate** by +0.861.
 #
 # The higher pooled fraction for two counters persists in this arithmetic calculation. Multiplying by a common number of visitors does not control for the original selection of busy days. The denominator is now comparable, while the operating conditions that produced the rates still differ.
 #
@@ -930,7 +951,7 @@ plt.show()
 # | 13 | 11 | 18 |
 # | 25 | 22 | 34 |
 #
-# Between settings 9 and 11, **one-counter days** changes by +1.000 and **two-counter days** by +1.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 9 and 11, **one-counter days** changes by +1.000 and **two-counter days** by +1.000.
 #
 # At a half-width of ten the window is 65 through 85. Narrow windows bring the selected traffic levels closer but may leave only a few observations on either side. A larger sample is valuable only when the comparisons it supports remain relevant.
 #
@@ -993,7 +1014,7 @@ plt.show()
 # | 53 | 153.9524 | 150 |
 # | 80 | 232.381 | 150 |
 #
-# Between settings 44 and 46, **scenario recovery** changes by +5.810 and **worker cost** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 44 and 46, **scenario recovery** changes by +5.810 and **worker cost** by +0.000.
 #
 # The recovery line reaches the wage at a contribution of about ₹51.64. At the current ₹45 the scenario falls short. The difference between an observed group contrast and a genuine staffing effect remains unresolved at every point on this chart.
 #
@@ -1053,7 +1074,7 @@ plt.show()
 # | 55 | 198 | 150 |
 # | 100 | 360 | 150 |
 #
-# Between settings 45 and 55, **saved contribution** changes by +36.000 and **extra wage** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 45 and 55, **saved contribution** changes by +36.000 and **extra wage** by +0.000.
 #
 # A five-point change in the assumed share changes expected contribution by ₹18. At 50% the four recovered sales generate ₹180. The net gain is ₹30. A missed visitor may be a group sharing one purchase, so verify how a visitor maps to a transaction.
 #
@@ -1108,7 +1129,7 @@ plt.show()
 # | 13 | 1,950 | 2,340 |
 # | 24 | 3,600 | 4,320 |
 #
-# Between settings 7 and 9, **extra wages** changes by +300.000 and **four buyers per pair** by +360.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 7 and 9, **extra wages** changes by +300.000 and **four buyers per pair** by +360.000.
 #
 # At eight pairs the additional wage budget is ₹1,200. A hypothetical four additional purchases per treated lunch contribute ₹1,440. The difference is ₹240 before administration. The number of pairs that is affordable may differ from the number needed to estimate a small effect reliably.
 #
@@ -1162,7 +1183,7 @@ plt.show()
 # | 55 | 18.75 | 26.5 |
 # | 100 | 30 | 40 |
 #
-# Between settings 45 and 55, **a late (%)** changes by +2.500 and **b late (%)** by +3.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 45 and 55, **a late (%)** changes by +2.500 and **b late (%)** by +3.000.
 #
 # Both projected late rates increase with rain. A remains lower across every common workload. The pooled experience can still favour B because B operates mostly in dry weather. This exercise mirrors the staffing selection issue with two simple strata that are easy to check.
 #
@@ -1199,7 +1220,7 @@ lost = np.maximum(0, np.rint(.25*(arrivals-45)-4*(counters-1)+rng.normal(0,2,100
 df = pd.DataFrame(dict(day=range(1,101), arrivals=arrivals, counters=counters, lost=lost))
 print(df.head().to_string(index=False))
 
-# ### 01 / Start with an audit
+# ### Start with an audit
 # One row covers one lunch period. A lost visitor left before buying. Check for duplicated days, impossible counts and incomplete fields before calculating averages.
 
 # %%
@@ -1217,7 +1238,7 @@ print(df.groupby("counters")[["arrivals","lost"]].agg(["size","mean"]).round(1))
 # |4|180|30|
 #
 # A small error around three to four recovered sales changes the staffing decision. Report a range before recommending a permanent change.
-# ### 02 / Compare similar lunches
+# ### Compare similar lunches
 # Use overlapping demand between 65 and 85 visitors. Read sample sizes alongside means. Narrowing the range reduces some differences while sacrificing precision.
 
 # %%
@@ -1232,7 +1253,7 @@ plt.legend()
 plt.title("Compare staffing where demand overlaps")
 plt.show()
 
-# ### 03 / Put a price on the evidence
+# ### Put a price on the evidence
 # Subtract mean walkaways with two counters from those with one. The comparison below is a scenario estimate. The observed difference may still include weather, menu or staff experience.
 
 # %%

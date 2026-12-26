@@ -4,6 +4,22 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P01.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/practice.ipynb)
 # # P01 · Python foundations
 #
+# ### Will the stall cover rent?
+#
+# A ₹40 drink costs ₹18 to make. After 81 sales, will the club cover ₹1,800 of rent? Try one extra sale.
+
+# %%
+print(81 * (40 - 18) - 1800)
+print(82 * (40 - 18) - 1800)
+
+# At 81 sales the club is ₹18 short. The next drink adds ₹22 and leaves ₹4. This is why the team needs a whole number of sales.
+#
+# **Check yourself.** Change the ingredient cost to ₹20. How many drinks now cover rent?
+#
+# **Reasoning.** You need 90 cups. The smaller contribution has to cover the same fixed payment.
+# ![Price minus cost is positive? Yes — Cover fixed rent. No — Revise the offer.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P01.png)
+# ### The full case
+#
 # A festival stall has one afternoon to recover its rent. What does a Python calculation have to get right before the club can trust a booking decision?
 #
 # ### Before you begin
@@ -24,6 +40,11 @@ from IPython.display import display
 # |4|19–24|A film screening|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p01-variables-and-break-even/lesson.py)
 # ## 01 · A first conversation with Python
 #
 # A customer hands you ₹100 for two ₹40 drinks. You can already solve the problem. Learning to program means spelling out the operations so another person can change the inputs and reproduce the answer. Python reads an expression, computes a value and passes it to print. Parentheses mark the arguments supplied to that function. Quotation marks keep a message together as text.
@@ -665,7 +686,7 @@ plt.show()
 # | 46 | 28 | 22 |
 # | 50 | 32 | 22 |
 #
-# Between settings 44 and 46, **fresh margin** changes by +2.000 and **copied margin** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 44 and 46, **fresh margin** changes by +2.000 and **copied margin** by +0.000.
 #
 # At the original price the two methods agree. Testing only that setting would miss the defect. Each rupee added to the price should flow through to margin. A horizontal response reveals that a dependency has been lost. In a notebook rerun the assignment that creates the derived value and then the cells that use it.
 #
@@ -720,7 +741,7 @@ plt.show()
 # | 86 | 84 | 96 |
 # | 96 | 96 | 96 |
 #
-# Between settings 84 and 86, **floor rule** changes by +0.000 and **cover all** by +12.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 84 and 86, **floor rule** changes by +0.000 and **cover all** by +12.000.
 #
 # Adding eleven before whole-number division implements round-up for positive integer requests. At exact multiples both formulas agree. Just above a multiple the cheaper-looking rule immediately creates a shortage. Infer the cost of that shortage only after checking what stock can be carried over.
 #
@@ -781,7 +802,7 @@ plt.show()
 # | 76 | -560 | -128 |
 # | 100 | 400 | 400 |
 #
-# Between settings 74 and 76, **prepared in advance** changes by +80.000 and **made to order** by +44.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 74 and 76, **prepared in advance** changes by +80.000 and **made to order** by +44.000.
 #
 # The first club has committed ₹3,600. Every buyer recovers ₹40. The second commits rent, then gains ₹22 for each sale. The two lines meet only when the entire batch sells. This distinction explains why identifying fixed and variable costs depends on when the decision is made.
 #
@@ -837,7 +858,7 @@ plt.show()
 # | 91 | 1,456 | 1,636 |
 # | 100 | 1,600 | 1,780 |
 #
-# Between settings 89 and 91, **whole invoice** changes by -146.000 and **marginal tier** by +34.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 89 and 91, **whole invoice** changes by -146.000 and **marginal tier** by +34.000.
 #
 # The first contract has a step. Buying ninety can cost less than buying eighty-nine. In the second contract only the slope changes at the threshold. Confusing the two leads to a substantial purchasing error even when the per-unit prices are typed correctly.
 #
@@ -898,7 +919,7 @@ plt.show()
 # | 46 | 60 | 360 |
 # | 60 | 900 | 1,200 |
 #
-# Between settings 40 and 42, **including steward** changes by -180.000 and **ignoring steward** by +120.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 40 and 42, **including steward** changes by -180.000 and **ignoring steward** by +120.000.
 #
 # Look at the first difference between successive values. Ordinary increments are ₹60. From forty to forty-one the net change is negative ₹240. A straight-line forecast misses the extra shift because the additional worker serves several customers together.
 #
@@ -954,7 +975,7 @@ plt.show()
 # | 11 | 75 | 240 |
 # | 20 | -600 | -300 |
 #
-# Between settings 9 and 11, **actual surplus** changes by -150.000 and **snacks omitted** by -120.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 9 and 11, **actual surplus** changes by -150.000 and **snacks omitted** by -120.000.
 #
 # The correct surplus falls by ₹75 per complimentary guest. The other calculation falls by only ₹60 because it silently removes a snack. At ten seats the difference is ₹150. The deciding variable for refreshments is attendance, while the deciding variable for receipts is payment.
 #
@@ -1007,7 +1028,7 @@ assert fresh + printing == ticket
 # **Check yourself.** With a price of ₹40 and a unit cost of ₹18, which expression overstates contribution, and by how much?
 #
 # **Check your reasoning.** The first gives ₹382 and the second gives ₹220. Nine missed ingredient charges explain the ₹162 gap. If your output differs, inspect the current values with `print(price, cost)`.
-# ### 01 / Run your first cell
+# ### Run your first cell
 # In Colab click the triangle beside the code or press Shift+Enter. In Spyder open the script and press F5. Python reads from top to bottom. The equals sign stores the result on the right under a name on the left. Quotation marks mark text. Numbers without quotes can participate in arithmetic.
 
 # %%
@@ -1027,7 +1048,7 @@ print(item, margin, type(price), type(item))
 # |Available towards rent|22|440|
 #
 # The ₹1,800 rent stays fixed. Selling 20 cups leaves ₹1,360 of rent to recover. Try exchanging the two price numbers and predict the sign of profit.
-# ### 02 / Cover the rent
+# ### Cover the rent
 # Each cup contributes ₹22 after ingredients. At q cups, profit in rupees is q × (price − cost) − rent. Break-even is the smallest whole quantity with non-negative profit. Division gives a fraction. Rounding down here would leave a loss.
 
 # %%
@@ -1038,7 +1059,7 @@ print("Cups", needed, "Profit", needed * margin - fixed)
 print("One fewer", (needed - 1) * margin - fixed)
 
 # At 81 cups you lose ₹18. At 82 you keep ₹4. If cost reaches price, division by zero raises an error. With a negative margin each sale increases the loss.
-# ### 03 / Stress the price
+# ### Stress the price
 # The plotting library draws a straight line between two endpoints because every additional cup adds the same amount. The horizontal line marks zero profit.
 
 # %%

@@ -4,6 +4,37 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/V02.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/practice.ipynb)
 # # V02 · Statistical graphics with Seaborn
 #
+# ### Do equal averages mean equal service?
+#
+# Two routes both average 30 minutes. One dispatcher claims that a single average hides the worst customer experience. Look at the individual trips.
+
+# %%
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+trips = pd.DataFrame(
+    {"Route": ["A"] * 3 + ["B"] * 3, "Minutes": [29, 30, 31, 15, 25, 50]}
+)
+sns.stripplot(
+    data=trips,
+    x="Minutes",
+    y="Route",
+    jitter=False,
+    size=10,
+    color="#00695c",
+)
+plt.axvline(40, color="#b34b19", ls="--")
+plt.show()
+
+# Route A is tightly grouped. Route B includes a fifty-minute trip. The line marks a forty-minute promise. Dots let us see all six observations.
+#
+# **Check yourself.** Can three trips establish the better route?
+#
+# **Reasoning.** They illustrate a difference in this sample. Collect comparable trips across shifts before changing routes.
+# ![How many observations are there? Few — Plot every trip. Many — Show a distribution.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/V02.png)
+# ### The full case
+#
 # The dispatch team has hundreds of records and a new operating pattern. Can you show where delays concentrate without hiding sample sizes behind an attractive plot?
 #
 # ### Before you begin
@@ -24,6 +55,11 @@ from IPython.display import display
 # |4|19–24|Audit and report|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/v02-seaborn/lesson.py)
 # ## 01 · A question for the dispatch team
 #
 # The outer delivery zone appears slower. Does the difference persist on dry days, in both periods and at similar distances? Seaborn maps columns in a table to visual properties. It can also perform statistical calculations before drawing. Always determine whether a displayed mark represents one journey or an estimate based on many.
@@ -985,7 +1021,7 @@ plt.show()
 # | 43 | 66.2551 | 64.0351 |
 # | 65 | 80.6584 | 98.2456 |
 #
-# Between settings 34 and 36, **dry share (%)** changes by +6.996 and **rain share (%)** by +3.509. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 34 and 36, **dry share (%)** changes by +6.996 and **rain share (%)** by +3.509.
 #
 # These are cumulative shares starting at twenty. They need not reach one hundred because earlier journeys have been excluded. Compare them to an ECDF that starts at the smallest observation. Explicit endpoints keep a visual comparison tied to a well-defined group of customers.
 #
@@ -1047,7 +1083,7 @@ plt.show()
 # | 41 | 80.6584 | 56.1404 |
 # | 65 | 100 | 100 |
 #
-# Between settings 39 and 41, **dry complete (%)** changes by +5.761 and **rain complete (%)** by +10.526. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 39 and 41, **dry complete (%)** changes by +5.761 and **rain complete (%)** by +10.526.
 #
 # The curves increase in steps as additional journeys qualify. The rainy group has fewer observations so an individual trip causes a larger step. Read across to a fixed completion percentage when the practical question is how much time to promise.
 #
@@ -1106,7 +1142,7 @@ plt.show()
 # | 7 | 22.0479 | 28.2842 |
 # | 12 | 30.5069 | 37.4627 |
 #
-# Between settings 5 and 7, **old mean (min)** changes by +2.934 and **new mean (min)** by +3.861. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 5 and 7, **old mean (min)** changes by +2.934 and **new mean (min)** by +3.861.
 #
 # A point at six kilometres includes all trips from the shortest observed route through six. A band mean near six would ask a different question. Adjacent points reuse many of the same observations, so they cannot be treated as independent evidence.
 #
@@ -1165,7 +1201,7 @@ plt.show()
 # | 91 | 54.906 | 45.735 |
 # | 100 | 63.9 | 50.2 |
 #
-# Between settings 89 and 91, **outer minutes** changes by +1.223 and **central minutes** by +0.765. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 89 and 91, **outer minutes** changes by +1.223 and **central minutes** by +0.765.
 #
 # The median and maximum mark the ends of this comparison. At the upper boundary the graphic describes a single record in each group. A violin shape cannot replace the actual observations when explaining a severe delay to a supervisor.
 #
@@ -1236,7 +1272,7 @@ plt.show()
 # | 50 | 31.0696 | 36.181 |
 # | 100 | 30.9061 | 42.6143 |
 #
-# Between settings 20 and 30, **central mean** changes by -0.033 and **outer mean** by +1.287. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 20 and 30, **central mean** changes by -0.033 and **outer mean** by +1.287.
 #
 # One changing mixture can affect the displayed gap even with fixed performance within every group. The line endpoints correspond to conditional estimates. Before applying this to future work, investigate whether a historical regime is actually expected to recur.
 #
@@ -1298,7 +1334,7 @@ plt.show()
 # | 10 | 4.321 | 18.4211 |
 # | 20 | 0 | 0.8772 |
 #
-# Between settings 4 and 6, **dry trips (%)** changes by -2.675 and **rainy trips (%)** by -14.912. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 4 and 6, **dry trips (%)** changes by -2.675 and **rainy trips (%)** by -14.912.
 #
 # A value above five indicates a journey more than five minutes slower than its fitted reference. A negative residual indicates an overestimate. This diagnostic was computed on the data used to fit the line, so a fresh evaluation sample is required for a performance claim.
 #

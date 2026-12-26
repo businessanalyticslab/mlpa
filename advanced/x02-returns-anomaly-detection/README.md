@@ -1,16 +1,22 @@
-# X02 · Which returns deserve a second look?
+# X02 · Anomaly detection
 
-The retail team can inspect twelve invoices this afternoon. Use the M09 ledger to separate unusual behaviour from evidence of a mistake. Start after M09.
+Two customers returned a purchase. One has only ever bought once. The other has placed fifty orders. Should they trigger the same alert?
 
-[Interactive lesson](https://businessanalyticslab.github.io/mlpa/#X02) · [Video](../../assets/walkthroughs/X02.mp4) · [Transcript](../../assets/walkthroughs/#x02)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/X02.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#X02/lab)
 
-| Start here | GitHub | Colab | Spyder |
-|---|---|---|---|
-| Worked example | [Read](lesson.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/lesson.ipynb) | [Script](lesson.py) |
-| Your investigation | [Read](practice.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/practice.ipynb) | [Script](practice.py) |
+![How was an account selected?](../../assets/diagrams/X02.png)
 
-Run the cells in order. These examples create their own simulated data. [Local setup](../../start/)
+## Study files
 
-## Your assignment
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
-Allocate nine places to unusual accounts and three to random checks. Refit with a second seed, measure top-nine overlap and show how the list changes if you exclude single-order accounts. Give a neutral reason for each review.
+## Contents
+
+1. [Decide what unusual means](https://businessanalyticslab.github.io/mlpa/guides/X02.html#s01)
+2. [Isolate a point](https://businessanalyticslab.github.io/mlpa/guides/X02.html#s02)
+3. [Prepare a review queue](https://businessanalyticslab.github.io/mlpa/guides/X02.html#s03)
+4. [Compare a local exception with a global outlier](https://businessanalyticslab.github.io/mlpa/guides/X02.html#s04)
+5. [Keep a window into missed cases](https://businessanalyticslab.github.io/mlpa/guides/X02.html#s05)
+6. [Independent investigation](https://businessanalyticslab.github.io/mlpa/guides/X02.html#s06)
+
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

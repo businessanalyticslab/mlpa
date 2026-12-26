@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#X01) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/advanced/x01-film-recommendations/practice.py)
+# Python cell script · X01 · Recommendation systems
+# https://businessanalyticslab.github.io/mlpa/guides/X01.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/X01.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/practice.ipynb)
 #
 # # Practice · What should we screen next?
 #
@@ -21,11 +23,8 @@ movies = pd.DataFrame([
     columns=["title","suspense","humour","drama","votes"]).set_index("title")
 print(movies)
 
-# %%
 # ## Your assignment
 # Compare a comedy fan with a suspense fan. Remove seen films, produce three suggestions each and explain one repeated title. Simulate a new film with no votes. Propose a measure of diversity alongside hit rate.
-
-# %%
 # ### Change one assumption
 # Save your original result and compare against it.
 
@@ -33,8 +32,5 @@ print(movies)
 from sklearn.metrics.pairwise import cosine_similarity
 # Compare two profiles [1,5,1] and [5,1,1]. Test at least three weights.
 
-# %%
 # **Submit** a comparison table, a supporting figure and a decision in 100 words. Award two marks for correct implementation, one for using the same evaluation cases, one for interpretation and one for recognising a limitation.
-
-# %%
 # [Open lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/lesson.ipynb) · [More workshops](https://businessanalyticslab.github.io/mlpa/#advanced)

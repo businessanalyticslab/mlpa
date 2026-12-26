@@ -1,19 +1,14 @@
 # M02 · Simple linear regression
 
-Dispatch wants a promise a driver can calculate in their head. The analyst wants the best-fitting equation. If both miss by roughly three minutes, what would earn the analyst’s version a place on the screen?
+A driver needs ten minutes to collect the order and three minutes per kilometre. For eight kilometres, what should the customer see if the actual journey later takes 39 minutes?
 
-**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M02.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m02-linear-regression/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m02-linear-regression/practice.ipynb) · [Classroom lab](https://businessanalyticslab.github.io/mlpa/#M02/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M02.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m02-linear-regression/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m02-linear-regression/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#M02/lab)
 
-Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
+![Where is the observed arrival?](../../assets/diagrams/M02.png)
 
-## Case data
+## Study files
 
-[delivery.csv](../../data/delivery.csv) · [cinema.csv](../../data/cinema.csv)
-
-```python
-import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/delivery.csv")
-```
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -26,19 +21,8 @@ df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/ma
 7. [Inspect what remains](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s07)
 8. [Transfer to advertising](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s08)
 9. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s09)
-10. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s10)
-11. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s11)
-12. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s12)
-13. [The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s13)
-14. [Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s14)
-15. [Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s15)
-16. [Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s16)
-17. [Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s17)
-18. [Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s18)
-19. [Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s19)
-20. [Worked lab · Simple linear regression](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s20)
-21. [Compare methods · ML workflow and leakage](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s21)
-22. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s22)
-23. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s23)
+10. [Worked lab · Simple linear regression](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s10)
+11. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s11)
+12. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M02.html#s12)
 
-[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

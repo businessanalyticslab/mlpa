@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#X02) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/advanced/x02-returns-anomaly-detection/practice.py)
+# Python cell script · X02 · Anomaly detection
+# https://businessanalyticslab.github.io/mlpa/guides/X02.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/X02.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/practice.ipynb)
 #
 # # Practice · Which returns deserve a second look?
 #
@@ -27,11 +29,8 @@ accounts = ledger.groupby("id").agg(orders=("invoice","size"),value=("inr","sum"
                                       refunds=("returned","sum"))
 print(accounts.describe().round(1))
 
-# %%
 # ## Your assignment
 # Allocate nine places to unusual accounts and three to random checks. Refit with a second seed, measure top-nine overlap and show how the list changes if you exclude single-order accounts. Give a neutral reason for each review.
-
-# %%
 # ### Change one assumption
 # Save your original result and compare against it.
 
@@ -39,8 +38,5 @@ print(accounts.describe().round(1))
 # Calculate rate and mean basket. Sample controls only from the remaining accounts.
 assert accounts.index.is_unique
 
-# %%
 # **Submit** a comparison table, a supporting figure and a decision in 100 words. Award two marks for correct implementation, one for using the same evaluation cases, one for interpretation and one for recognising a limitation.
-
-# %%
 # [Open lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/lesson.ipynb) · [More workshops](https://businessanalyticslab.github.io/mlpa/#advanced)

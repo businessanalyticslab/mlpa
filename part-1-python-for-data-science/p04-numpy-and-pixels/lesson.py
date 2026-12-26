@@ -4,6 +4,25 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P04.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/practice.ipynb)
 # # P04 · NumPy for data science
 #
+# ### Which axis answers the question?
+#
+# Two cafés report 12 and 18 cups on Monday, then 20 and 10 on Tuesday. Which day was busier, and which branch sold more?
+
+# %%
+import numpy as np
+
+cups = np.array([[12, 18], [20, 10]])
+print("Days", cups.sum(axis=1))
+print("Branches", cups.sum(axis=0))
+
+# Both days total 30. The first branch sold 32 and the second sold 28. Axis 1 collapses the columns within each day. Axis 0 collapses the days for each branch.
+#
+# **Check yourself.** What if we transpose the table?
+#
+# **Reasoning.** The same four values move to different positions. Swap the reduction axes to recover the original answers.
+# ![Which totals do we need? Days — Sum across each row. Branches — Sum down each column.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P04.png)
+# ### The full case
+#
 # A parcel reader receives 64 numbers per image. Can you predict which measurements change when the top of a label is hidden, and protect the original scan while testing?
 #
 # ### Before you begin
@@ -24,6 +43,11 @@ from IPython.display import display
 # |4|19–24|Test a scanner|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p04-numpy-and-pixels/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p04-numpy-and-pixels/lesson.py)
 # ## 01 · Why an array changes arithmetic
 #
 # A three-branch chain sells 12, 18 and 24 sandwiches. Doubling demand means multiplying each number by two. In a Python list the multiplication operator repeats the sequence. A NumPy array interprets the same expression element by element. Select the representation according to what the numbers mean.
@@ -710,7 +734,7 @@ plt.show()
 # | 18 | 324 | 2,592 |
 # | 32 | 1,024 | 8,192 |
 #
-# Between settings 6 and 10, **byte array** changes by +64.000 and **float64 array** by +512.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 6 and 10, **byte array** changes by +64.000 and **float64 array** by +512.000.
 #
 # The curve bends because both dimensions grow. Doubling the side produces four times as many pixels. The ratio between the two representations stays at eight. These counts exclude object overhead, labels and temporary arrays. Memory for a batch also scales with the number of images.
 #
@@ -770,7 +794,7 @@ plt.show()
 # | 4 | 16 | 32 |
 # | 8 | 32 | 64 |
 #
-# Between settings 2 and 4, **four-column strip** changes by +8.000 and **full width** by +16.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 2 and 4, **four-column strip** changes by +8.000 and **full width** by +16.000.
 #
 # The narrow crop contains four values per retained row. Changing the row stop from three to four adds a complete row. A slice starting and ending at zero has no rows even though the retained column dimension still has a meaningful length.
 #
@@ -825,7 +849,7 @@ plt.show()
 # | 241 | 5 | 255 |
 # | 255 | 19 | 255 |
 #
-# Between settings 239 and 241, **byte result** changes by +2.000 and **clipped result** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 239 and 241, **byte result** changes by +2.000 and **clipped result** by +0.000.
 #
 # The discontinuity occurs as soon as the true result reaches 256. A nearly white pixel can become dark because of its representation. Explicit modular arithmetic reproduces the wrap even on systems that warn about a scalar overflow. Clipping discards detail in very bright areas.
 #
@@ -880,7 +904,7 @@ plt.show()
 # | 80 | 2,640 | 2,740 |
 # | 160 | 4,080 | 4,020 |
 #
-# Between settings 25 and 35, **day one** changes by +180.000 and **day two** by +160.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 25 and 35, **day one** changes by +180.000 and **day two** by +160.000.
 #
 # A price increase of one rupee adds eighteen to the first total and sixteen to the second. Comparing slopes explains how a smaller original total catches up. The experiment fixes demand, so it is an arithmetic scenario rather than a prediction of customer behaviour.
 #
@@ -936,7 +960,7 @@ plt.show()
 # | 9 | 20 | 24 |
 # | 16 | 0 | 6 |
 #
-# Between settings 7 and 9, **strictly above** changes by -4.000 and **at least** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 7 and 9, **strictly above** changes by -4.000 and **at least** by +0.000.
 #
 # The gap between the lines is the number of pixels exactly equal to the chosen threshold. At zero the inclusive rule keeps the entire background. At sixteen the strict rule excludes even the brightest stroke. The best threshold for recognition requires a separate accuracy comparison.
 #
@@ -996,7 +1020,7 @@ plt.show()
 # | 4 | 56.535 | 48.3283 |
 # | 8 | 100 | 100 |
 #
-# Between settings 1 and 3, **top loss (%)** changes by +35.866 and **left loss (%)** by +26.444. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 1 and 3, **top loss (%)** changes by +35.866 and **left loss (%)** by +26.444.
 #
 # Equal areas need not contain equal amounts of ink. Flat sections indicate that the next row or column had no recorded intensity. The cumulative values must never decrease as the mask grows. At eight every pixel has been removed in either direction.
 #
@@ -1021,7 +1045,7 @@ plt.show()
 # When you sum over axes 1 and 2 of this batch, those two axes disappear. You keep one ink measurement per image. Summing over all axes gives one number for the entire batch, which hides whether one image lost much more than the others.
 #
 # **Prediction.** Does moving all the ink right by one square change the total? Only when ink is cropped or altered. Even with the same total, many individual input positions change. In M13 you will see why that can change a network’s decision.
-# ### 01 / Recover the grid
+# ### Recover the grid
 # An array stores values of a common type. Shape gives the length of each axis. The digits collection represents an image as 64 intensities from 0 to 16. Reshape preserves their order while arranging eight rows of eight.
 
 # %%
@@ -1040,7 +1064,7 @@ print((grid * 16).astype(int))
 # |8 and 16|0.5 and 1|Only 16|
 #
 # A strict threshold excludes exactly 0.5. Compare > with >= when counting ink.
-# ### 02 / Simulate a damaged label
+# ### Simulate a damaged label
 # In grid[row, column], the top left is [0,0]. The slice [:3, 2:6] covers three rows and four columns. A slice may share storage with its parent. Copy before changing it.
 
 # %%
@@ -1051,7 +1075,7 @@ print("Nonblank pixels", ink.sum())
 print("Ink lost", round(100*(1-damaged.sum()/grid.sum()),1), "%")
 
 # Counting nonzero pixels gives equal weight to faint and dark marks. Summing intensity measures their combined strength instead.
-# ### 03 / Model a fading scanner
+# ### Model a fading scanner
 # Broadcasting lets a column of eight factors multiply each row by a different number. The added axis changes shape from (8,) to (8,1). Omitting it fades columns instead.
 
 # %%

@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#P09) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p09-exploratory-analysis/practice.py)
+# Python cell script · P09 · Exploratory data analysis
+# https://businessanalyticslab.github.io/mlpa/guides/P09.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/P09.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/practice.ipynb)
 #
 # # Practice · Should we add a second counter?
 #
@@ -22,7 +24,6 @@ lost = np.maximum(0, np.rint(.25*(arrivals-45)-4*(counters-1)+rng.normal(0,2,100
 df = pd.DataFrame(dict(day=range(1,101), arrivals=arrivals, counters=counters, lost=lost))
 print(df.head().to_string(index=False))
 
-# %%
 # ## Your analysis
 # Change the starter code. Use a small hand calculation or an assertion to check the result.
 
@@ -31,7 +32,6 @@ for lo,hi in [(60,80),(70,90)]:
     group = df[df.arrivals.between(lo,hi)]
     # Compare means, inspect support, then value one recovered order at ₹35 and ₹55.
 
-# %%
 # ## Decision note
 # Replace the prompts in the next cell. Swap with a partner and ask them to reproduce your result from a clean session.
 
@@ -41,8 +41,5 @@ evidence = ""  # Include a number and its unit.
 limitation = ""  # What could reverse your decision?
 print(claim, evidence, limitation)
 
-# %%
 # **Submit** the completed notebook or script, a table or figure and your decision note. Five marks for correct calculations (2), a reproducible check (1), evidence (1) and a limitation (1).
-
-# %%
 # [Revisit lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/lesson.ipynb) · [Course index](https://businessanalyticslab.github.io/mlpa/)

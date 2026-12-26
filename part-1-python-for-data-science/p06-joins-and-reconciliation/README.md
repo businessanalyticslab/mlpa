@@ -1,10 +1,14 @@
 # P06 · Data preparation and joins
 
-Where did the extra sales come from?
+A till records two cups of product A. A price sheet lists A twice at ₹30. Guess the reported revenue after a simple join.
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/P06.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/practice.ipynb) · [Short classroom lab](https://businessanalyticslab.github.io/mlpa/#P06/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/P06.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#P06/lab)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![Does each line have one valid price?](../../assets/diagrams/P06.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,13 +36,13 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Transfer to customer matching](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s22)
 23. [Track coverage and exceptions](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s23)
 24. [Release a defensible extract](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s24)
-25. [Predict a repeated join](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s25)
-26. [Measure the missing subtotal](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s26)
-27. [Handle a signed return](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s27)
-28. [Review an effective price](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s28)
-29. [Convert inventory units](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s29)
-30. [Choose a coverage metric](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s30)
-31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s31)
+25. [Predict a repeated join](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s25) · optional
+26. [Measure the missing subtotal](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s26) · optional
+27. [Handle a signed return](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s27) · optional
+28. [Review an effective price](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s28) · optional
+29. [Convert inventory units](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s29) · optional
+30. [Choose a coverage metric](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s30) · optional
+31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s31) · optional
 32. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/P06.html#s32)
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

@@ -1,10 +1,14 @@
 # P09 · Exploratory data analysis
 
-Should we add a second counter?
+An extra server costs ₹150 per lunch. Each additional customer contributes ₹45. How many extra purchases justify the shift?
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/P09.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/practice.ipynb) · [Short classroom lab](https://businessanalyticslab.github.io/mlpa/#P09/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/P09.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p09-exploratory-analysis/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#P09/lab)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![Are there similar lunch periods?](../../assets/diagrams/P09.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,13 +36,13 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Design a stronger test](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s22)
 23. [Prepare a reproducible memo](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s23)
 24. [Defend a recommendation](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s24)
-25. [Choose the unit of analysis](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s25)
-26. [Widen the comparison window](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s26)
-27. [Price the observed difference](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s27)
-28. [Apply a recovery fraction](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s28)
-29. [Budget a pilot](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s29)
-30. [Transfer the logic to delivery teams](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s30)
-31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s31)
+25. [Choose the unit of analysis](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s25) · optional
+26. [Widen the comparison window](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s26) · optional
+27. [Price the observed difference](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s27) · optional
+28. [Apply a recovery fraction](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s28) · optional
+29. [Budget a pilot](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s29) · optional
+30. [Transfer the logic to delivery teams](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s30) · optional
+31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s31) · optional
 32. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/P09.html#s32)
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

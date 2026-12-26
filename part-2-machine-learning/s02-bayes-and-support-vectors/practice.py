@@ -1,7 +1,7 @@
 # Python cell script · S02 · Naive Bayes and support vectors
 # https://businessanalyticslab.github.io/mlpa/guides/S02.html
 from IPython.display import display
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/S02.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/practice.ipynb)
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/S02.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/practice.ipynb)
 # # Naive Bayes and support vectors · Practice
 #
 # The recipe app labels a family dish incorrectly. A cook asks whether the program recognised a spice combination or simply guessed the most common shelf. Make the app’s reasoning inspectable.

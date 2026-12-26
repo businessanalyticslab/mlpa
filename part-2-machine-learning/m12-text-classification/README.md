@@ -1,19 +1,14 @@
 # M12 · Text classification and TF-IDF
 
-The guest writes a glowing first sentence and reports a broken lock at the end. Can the routing system spot the request for help before it sends a cheerful thank-you note?
+A hotel receives “clean room” and “room not clean”. Its software recognises just clean, dirty and room. Can it tell which guest needs help?
 
-**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M12.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/practice.ipynb) · [Classroom lab](https://businessanalyticslab.github.io/mlpa/#M12/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M12.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#M12/lab)
 
-Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
+![Does the vocabulary keep “not”?](../../assets/diagrams/M12.png)
 
-## Case data
+## Study files
 
-[reviews.csv](../../data/reviews.csv) · [bookings.csv](../../data/bookings.csv)
-
-```python
-import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/reviews.csv")
-```
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -33,12 +28,8 @@ df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/ma
 14. [Send uncertainty to an agent](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s14)
 15. [Try a wording attack in class](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s15)
 16. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s16)
-17. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s17)
-18. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s18)
-19. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s19)
-20. [Worked lab · Text classification and TF-IDF](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s20)
-21. [Compare methods · Logistic regression](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s21)
-22. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s22)
-23. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s23)
+17. [Worked lab · Text classification and TF-IDF](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s17)
+18. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s18)
+19. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M12.html#s19)
 
-[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

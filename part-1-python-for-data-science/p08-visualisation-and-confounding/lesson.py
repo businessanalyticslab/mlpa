@@ -4,6 +4,23 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P08.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/practice.ipynb)
 # # P08 · Visual reasoning and fair comparisons
 #
+# ### Which branch should earn the bonus?
+#
+# East serves mostly dine-in customers and West mostly pickups. East is faster within each channel. Can West still win the headline comparison?
+
+# %%
+print("East", 0.2 * 95 + 0.8 * 60)
+print("West", 0.8 * 90 + 0.2 * 50)
+print("Equal mix", (95 + 60) / 2, (90 + 50) / 2)
+
+# West leads 82% to 67% with the actual mix. At equal weights East leads 77.5% to 70%. These answer different management questions.
+#
+# **Check yourself.** Which would you report for current customer experience?
+#
+# **Reasoning.** Keep the actual mix. For a future site, choose a defensible expected mix before comparing branches.
+# ![What will the comparison decide? Today — Report observed rates. New site — Fix a common mix.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P08.png)
+# ### The full case
+#
 # The slower branch wins the headline comparison. Can four small rows explain why two careful managers read the same report and recommend different bonuses?
 #
 # ### Before you begin
@@ -24,6 +41,11 @@ from IPython.display import display
 # |4|19–24|Set a policy|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p08-visualisation-and-confounding/lesson.py)
 # ## 01 · Read the claim before the chart
 #
 # A restaurant chain promises service within five minutes. The regional manager sees more fast orders in West and proposes a bonus. The East manager points to the workload mix. Before designing a graphic decide whose experience the bonus should reflect and how much control each team has over the customer mix.
@@ -817,7 +839,7 @@ plt.show()
 # | 95 | 93.25 | 88 |
 # | 100 | 95 | 90 |
 #
-# Between settings 85 and 95, **east fast (%)** changes by +3.500 and **west fast (%)** by +4.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 85 and 95, **east fast (%)** changes by +3.500 and **west fast (%)** by +4.000.
 #
 # Moving ten percentage points of workload to pickup adds 3.5 points in East and four in West. The lines approach without crossing on the feasible interval. The result depends on the assumption that teams maintain their within-channel rates at the new mix.
 #
@@ -874,7 +896,7 @@ plt.show()
 # | 81 | 67 | 82.4 |
 # | 100 | 67 | 90 |
 #
-# Between settings 79 and 81, **east actual (%)** changes by +0.000 and **west projected (%)** by +0.800. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 79 and 81, **east actual (%)** changes by +0.000 and **west projected (%)** by +0.800.
 #
 # West begins at the dine-in rate of 50%. Each percentage point transferred to pickup adds 0.4 points. At 42.5% pickup the two overall rates would coincide. For whole percentages 43 is the first value above the East rate. This is how case mix creates a reversal.
 #
@@ -935,7 +957,7 @@ plt.show()
 # | 61 | 6 | 21 |
 # | 65 | 2 | 17 |
 #
-# Between settings 59 and 61, **visible east length** changes by -2.000 and **visible west length** by -2.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 59 and 61, **visible east length** changes by -2.000 and **visible west length** by -2.000.
 #
 # The numeric difference remains fifteen. At baseline sixty, the ratio of visible lengths is twenty-two divided by seven. The apparent visual advantage is much larger than the underlying rate ratio. This is why length-based comparisons normally need a meaningful zero.
 #
@@ -994,7 +1016,7 @@ plt.show()
 # | 81 | 17 | 7 |
 # | 100 | 32 | 10 |
 #
-# Between settings 79 and 81, **east conversions** changes by +1.000 and **west conversions** by +1.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 79 and 81, **east conversions** changes by +1.000 and **west conversions** by +1.000.
 #
 # East handles eighty dine-in orders. Each improvement changes the rate by 1.25 points. West handles twenty, so one order moves the rate five points. The two series have different step widths despite the common target. A manager should see both the target and the actual operational workload.
 #
@@ -1048,7 +1070,7 @@ plt.show()
 # | 55 | 1,600 | 3,360 |
 # | 100 | 7,000 | 8,400 |
 #
-# Between settings 45 and 55, **campaign a** changes by +1,200.000 and **campaign b** by +1,120.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 45 and 55, **campaign a** changes by +1,200.000 and **campaign b** by +1,120.000.
 #
 # Campaign A gains more orders per point of desktop share. At equal mix it still earns less after the higher cost. Negative net values mean that expected contribution fails to cover the campaign fee. The comparison assumes the extra sales would not otherwise occur.
 #
@@ -1104,7 +1126,7 @@ plt.show()
 # | 51 | 72.145 | 76.12 |
 # | 100 | 67 | 82 |
 #
-# Between settings 49 and 51, **east score** changes by -0.210 and **west score** by +0.240. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 49 and 51, **east score** changes by -0.210 and **west score** by +0.240.
 #
 # At zero the scores are standardised. At one hundred they equal observed performance. The lines cross at a weight of one third. A score that changes the winner at this point is a value judgement about priorities. Explain that choice openly to both teams.
 #
@@ -1135,7 +1157,7 @@ df = pd.DataFrame({"branch":["East","East","West","West"],
                    "total":[20,80,80,20], "fast":[19,48,72,10]})
 print(df.head().to_string(index=False))
 
-# ### 01 / Recreate the leaderboard
+# ### Recreate the leaderboard
 # A rate needs a numerator and denominator from the same population. Add counts before dividing. The simple average of percentages gives tiny channels too much influence.
 
 # %%
@@ -1152,7 +1174,7 @@ print(totals, overall)
 # |West|90|50|140|
 #
 # Both branches now receive exactly 100 orders of each type. Divide the last column by 200 to obtain comparable rates.
-# ### 02 / Separate the order types
+# ### Separate the order types
 # A pivot puts branches in columns so that each row compares the same service channel. Consistent axes expose the reversal.
 
 # %%
@@ -1168,7 +1190,7 @@ plt.tight_layout()
 plt.show()
 
 # East wins within both channels, yet handles mostly slower dine-in orders. This is Simpson’s paradox. The aggregate and conditional comparisons answer different questions.
-# ### 03 / Give both branches the same workload
+# ### Give both branches the same workload
 # Standardise using 50% pickup and 50% dine-in. A weighted average multiplies each channel rate by its assumed share. Shares must sum to one.
 
 # %%

@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#M11) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m11-forecasting-and-inventory/practice.py)
+# Python cell script · M11 · Time series and inventory
+# https://businessanalyticslab.github.io/mlpa/guides/M11.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/M11.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/practice.ipynb)
 #
 # # Practice · How many lunches should we prepare?
 #
@@ -21,7 +23,6 @@ meals = np.array([74,80,84,82,95,48,38])[dates.day_of_week] + rng.normal(0,7,140
 df = pd.DataFrame(dict(date=dates, meals=meals.round().astype(int)))
 print(df.head().to_string(index=False))
 
-# %%
 # ## Your analysis
 # Change the starter code. Use a small hand calculation or an assertion to check the result.
 
@@ -30,7 +31,6 @@ df["last_week"] = df.meals.shift(7)
 dev, final = df.iloc[28:112], df.iloc[112:]
 # Derive the new quantile using only development errors.
 
-# %%
 # ## Decision note
 # Replace the prompts in the next cell. Swap with a partner and ask them to reproduce your result from a clean session.
 
@@ -40,8 +40,5 @@ evidence = ""  # Include a number and its unit.
 limitation = ""  # What could reverse your decision?
 print(claim, evidence, limitation)
 
-# %%
 # **Submit** the completed notebook or script, a table or figure and your decision note. Five marks for correct calculations (2), a reproducible check (1), evidence (1) and a limitation (1).
-
-# %%
 # [Revisit lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m11-forecasting-and-inventory/lesson.ipynb) · [Course index](https://businessanalyticslab.github.io/mlpa/)

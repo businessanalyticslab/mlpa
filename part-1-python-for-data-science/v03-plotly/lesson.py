@@ -11,6 +11,27 @@ def save_panel(chart):
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/V03.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v03-plotly/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v03-plotly/practice.ipynb)
 # # V03 · Interactive visualisation with Plotly
 #
+# ### Which delivery needs a call?
+#
+# Three trips take 22, 39 and 53 minutes. Which trip ID belongs to the point above the forty-minute promise? Read its label or hover on the marker.
+
+# %%
+import pandas as pd
+import plotly.express as px
+sample = pd.DataFrame({'trip': ['T11', 'T12', 'T13'], 'km': [2, 6, 7], 'minutes': [22, 39, 53]})
+fig = px.scatter(sample, x='km', y='minutes', text='trip', hover_name='trip')
+fig.update_traces(textposition='bottom center', marker_size=12)
+fig.add_hline(y=40, line_dash='dash')
+save_panel(fig)
+
+# T13 took 53 minutes and missed the promise by 13 minutes. Showing the identifier directly also makes the printed chart useful.
+#
+# **Check yourself.** Would a hover-only chart work in a printed report?
+#
+# **Reasoning.** No. Include the key label and a small evidence table in a static handout.
+# ![What must stay visible in a screenshot? Essential — Show it on the chart. Detail — Reveal it on demand.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/V03.png)
+# ### The full case
+#
 # A supervisor wants to filter a route report in a browser, inspect individual trips and send the result to a colleague. How can you keep every displayed state tied to a verified number?
 #
 # ### Before you begin
@@ -31,6 +52,11 @@ def save_panel(chart):
 # |4|19–24|Publish and audit|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v03-plotly/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/v03-plotly/lesson.py)
 # ## 01 · Plan the interaction
 #
 # A dispatch supervisor wants to find delayed journeys without reading six hundred rows. Decide which questions should stay visible and which details can appear on demand. A good initial view shows the comparison, hover reveals one record, and a control lets the user request another view. Preserve a numerical summary for people reading a static copy.
@@ -928,7 +954,7 @@ plt.show()
 # | 475 | 450 | 25 |
 # | 600 | 450 | 150 |
 #
-# Between settings 425 and 475, **old trips** changes by +25.000 and **new trips** by +25.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 425 and 475, **old trips** changes by +25.000 and **new trips** by +25.000.
 #
 # The preview contains no recent journeys until the selection passes 450. An interactive legend cannot recover a missing period. A random sample or explicit stratified preview is better for testing every group. Render all eligible records for the final report when practical.
 #
@@ -984,7 +1010,7 @@ plt.show()
 # | 9 | 333 | 78 |
 # | 12 | 486 | 114 |
 #
-# Between settings 7 and 9, **dry points** changes by +89.000 and **rain points** by +27.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 7 and 9, **dry points** changes by +89.000 and **rain points** by +27.000.
 #
 # The last setting should recover all 600 records across both traces. At smaller distances some journeys share similar coordinates and can cover each other. Lower opacity and a grouped numerical table provide independent ways to inspect density.
 #
@@ -1043,7 +1069,7 @@ plt.show()
 # | 41 | 25.7576 | 63.0952 |
 # | 60 | 0 | 2.381 |
 #
-# Between settings 39 and 41, **central late (%)** changes by -4.545 and **outer late (%)** by -4.762. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 39 and 41, **central late (%)** changes by -4.545 and **outer late (%)** by -4.762.
 #
 # The two traces decline at different rates. A plateau means no recorded trip fell in that interval. The denominator remains all recent journeys in the particular zone. A change in the denominator after moving a deadline would signal a mistaken filtering step.
 #
@@ -1107,7 +1133,7 @@ plt.show()
 # | 13 | -2.0167 | 8.9036 |
 # | 25 | -14.0167 | -3.0964 |
 #
-# Between settings 9 and 11, **central mean error** changes by -2.000 and **outer mean error** by -2.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 9 and 11, **central mean error** changes by -2.000 and **outer mean error** by -2.000.
 #
 # Increasing the fixed preparation estimate reduces every signed residual by the same amount. The gap between zones therefore stays unchanged. A line can be centred for one zone while remaining systematically optimistic in another. Use the chart to formulate a better model rather than conceal a difference.
 #
@@ -1169,7 +1195,7 @@ plt.show()
 # | 95 | 55 | 26 |
 # | 180 | 1 | 1 |
 #
-# Between settings 85 and 95, **elapsed-time filter** changes by -7.000 and **also spend ≥ 3000** by -6.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 85 and 95, **elapsed-time filter** changes by -7.000 and **also spend ≥ 3000** by -6.000.
 #
 # The second group is contained within the first. Rotating the view cannot change either count. Bringing the two calculations together helps distinguish occluded points from absent observations. A point cloud is a display of the eligible sample and should not determine eligibility by eye.
 #
@@ -1230,7 +1256,7 @@ plt.show()
 # | 11 | 5 | 11 |
 # | 20 | 11 | 20 |
 #
-# Between settings 4 and 6, **common ids** changes by +1.000 and **slots per list** by +2.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 4 and 6, **common ids** changes by +1.000 and **slots per list** by +2.000.
 #
 # A small gap between slots and common IDs indicates a stable decision under the two cutoffs. The counts alone do not tell us that any call changed a purchase. Save both selection rules and the eligible population alongside the final interactive presentation.
 #

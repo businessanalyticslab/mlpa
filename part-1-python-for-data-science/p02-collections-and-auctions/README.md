@@ -1,10 +1,14 @@
 # P02 · Collections and text
 
-Who won the auction?
+Asha bids ₹500, Neel bids ₹620 and Asha returns with ₹700. How many people bid, and what evidence must the organiser keep?
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/P02.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/practice.ipynb) · [Short classroom lab](https://businessanalyticslab.github.io/mlpa/#P02/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/P02.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#P02/lab)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![Must we replay every bid?](../../assets/diagrams/P02.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,13 +36,13 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Transfer to event registration](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s22)
 23. [Reconcile attendance](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s23)
 24. [Choose a storage design](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s24)
-25. [Trace an event prefix](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s25)
-26. [Move a slice boundary](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s26)
-27. [A later lower offer](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s27)
-28. [Test a tie rule](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s28)
-29. [Reconstruct a preference change](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s29)
-30. [Verify door scans](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s30)
-31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s31)
+25. [Trace an event prefix](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s25) · optional
+26. [Move a slice boundary](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s26) · optional
+27. [A later lower offer](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s27) · optional
+28. [Test a tie rule](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s28) · optional
+29. [Reconstruct a preference change](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s29) · optional
+30. [Verify door scans](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s30) · optional
+31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s31) · optional
 32. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/P02.html#s32)
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

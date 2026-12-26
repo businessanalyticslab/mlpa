@@ -1,9 +1,9 @@
-# %%
-# [Interactive lab](https://businessanalyticslab.github.io/mlpa/#M13/practice) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.py) · [Course index](https://businessanalyticslab.github.io/mlpa/)
+# Python cell script · M13 · Neural networks
+# https://businessanalyticslab.github.io/mlpa/guides/M13.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/M13.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb)
 #
 # **Running this notebook** · In Colab, save a copy in Drive and run from the top. GitHub shows saved results. Follow the interactive lab link to experiment without Python.
-
-# %%
 # # Practice · The camera slips
 #
 # **20 min · Pairs**. Run the setup. Leave the final test set untouched. Your review queue can take 36 images per batch of 360.
@@ -50,7 +50,6 @@ plt.title("How quickly does training loss flatten?")
 plt.tight_layout()
 plt.show()
 
-# %%
 # ## 1 / Move the camera vertically
 #
 # Predict which model will suffer more. Evaluate both on a downward shift of one pixel. Discuss the cropped bottom edge.
@@ -61,7 +60,6 @@ down = np.pad(frames, ((0,0),(1,0),(0,0)))[:,:8,:].reshape(-1,64)
 gallery(down[:6], list("ABCDEF"))
 # TODO compare model.score(val, yv) and model.score(down, yv) for both models
 
-# %%
 # ## 2 / Stress the review rule
 #
 # Count confident errors and requests for review at thresholds 0.80, 0.90 and 0.95. Compare against capacity.
@@ -72,13 +70,8 @@ wrong = p.argmax(axis=1) != yv
 # TODO create a mask for review using p.max(axis=1) < threshold
 # Count mistakes that escape review with (wrong & ~review).sum()
 
-# %%
 # **Hand in** a table of three policies, an example of a failure and a proposed fallback. Score out of 5 for fair comparison (1), correct counts (2), capacity decision (1) and a proposed experiment (1).
-
-# %%
 # [Review the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb) · [Return to the case](https://businessanalyticslab.github.io/mlpa/#M13)
-
-# %%
 # ## Extension · Audit a hidden unit
 # Select the first validation image. Compute the first hidden score from the weights and bias. Pick the pixel with the largest absolute contribution, zero it and compare the original and new winning class. Explain why a large effect on one unit may leave the prediction unchanged.
 

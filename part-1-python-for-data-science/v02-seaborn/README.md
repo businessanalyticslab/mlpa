@@ -1,10 +1,14 @@
 # V02 · Statistical graphics with Seaborn
 
-What do averages hide?
+Two routes both average 30 minutes. One dispatcher claims that a single average hides the worst customer experience. Look at the individual trips.
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/V02.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/practice.ipynb)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/V02.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v02-seaborn/practice.ipynb)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![How many observations are there?](../../assets/diagrams/V02.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,12 +36,12 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Manage category order and missing groups](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s22)
 23. [Transfer to a second case](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s23)
 24. [Publish the evidence](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s24)
-25. [Choose a duration interval](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s25)
-26. [Investigate an empirical distribution](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s26)
-27. [Monitor a conditional average](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s27)
-28. [Explore tail sensitivity](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s28)
-29. [Account for the period mix](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s29)
-30. [Inspect the regression error](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s30)
-31. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s31)
+25. [Choose a duration interval](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s25) · optional
+26. [Investigate an empirical distribution](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s26) · optional
+27. [Monitor a conditional average](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s27) · optional
+28. [Explore tail sensitivity](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s28) · optional
+29. [Account for the period mix](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s29) · optional
+30. [Inspect the regression error](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s30) · optional
+31. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/V02.html#s31) · optional
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

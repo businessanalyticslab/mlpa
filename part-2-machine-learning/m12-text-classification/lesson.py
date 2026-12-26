@@ -4,33 +4,35 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/M12.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/practice.ipynb)
 # # M12 · Text classification and TF-IDF
 #
+# ### When a complaint disappears
+#
+# A hotel receives “clean room” and “room not clean”. Its software recognises just clean, dirty and room. Can it tell which guest needs help?
+
+# %%
+known = {"clean", "room", "dirty"}
+for text in ["clean room", "room not clean"]:
+    print(sorted(word for word in text.split() if word in known))
+
+# Both messages become the same two words. Once the crucial word disappears a classifier receiving those counts cannot recover the difference.
+#
+# **Check yourself.** Does adding not to the vocabulary solve every problem?
+#
+# **Reasoning.** It fixes this collision. Word order, sarcasm and unfamiliar phrases can still change the meaning.
+# ![Does the vocabulary keep “not”? No — Both messages match. Yes — Check the neighbours.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/M12.png)
+# ### The business decision
+#
 # The guest writes a glowing first sentence and reports a broken lock at the end. Can the routing system spot the request for help before it sends a cheerful thank-you note?
 #
-# ### What you will decide
+# |Question|What matters in this case|
+# |---|---|
+# |What is one observation?|One review|
+# |What are we trying to learn?|Needs service follow-up|
+# |Which evidence is unavailable at decision time?|A later resolution code|
+# |What can the team do?|Escalate or request review|
 #
 # The content that matters to operations can be a small part of an otherwise positive review.
 #
-# |Question|Case definition|
-# |---|---|
-# |What does one observation represent?|One review|
-# |What do we want to learn?|Needs service follow-up|
-# |What information must stay outside the inputs?|A later resolution code|
-# |What happens after scoring?|Escalate or request review|
-#
-# **Make a first call.** Write the action you would authorise today and one piece of evidence that could change it. Keep the note until the final briefing. If you work in a team, ask one person to represent the customer, another to defend the budget and a third to check how the evidence was collected.
-#
-# ### Choose a path
-#
-# |Session|Activity|Your output|
-# |---|---|---|
-# |1 · See the model|Explore the first 6 visual explanations|A sketch and a prediction in your own words|
-# |2 · Change the setting|Move the method into the cinema case|A decision with a numerical comparison|
-# |3 · Check the reasoning|Run the worked lab and compare with M04|A reproducible test and a limitation|
-# |4 · Defend the decision|Complete the independent brief and practice file|A short recommendation for management|
-#
-# Start with the pictures. Move the controls in the [interactive guide](https://businessanalyticslab.github.io/mlpa/guides/M12.html), inspect a surprising result and try the question before opening its answer. In Colab run the cells from the beginning. Each case starts a fresh analysis and can reuse names from the previous one. In Spyder use the cell markers in the [Python file](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m12-text-classification/lesson.py). The saved tables are a reference for checking your own run. Randomised fits, runtime measurements and small numerical details can vary across installations.
-#
-# [Open the classroom simulation and quiz](https://businessanalyticslab.github.io/mlpa/#M12/lab)
+# Predict an outcome before running the case. Compare it with the evidence and give one reason you might change your mind. The final brief asks you to defend your choice.
 # ### Build a hotel help desk
 #
 # Give one group the words “clean room” and another the words “room not clean”. Put each word on a separate card. Remove any card outside the vocabulary clean, room, dirty. Shuffle the remaining cards. Ask a third team to point to the complaint using only the cards it receives.
@@ -40,15 +42,19 @@ from IPython.display import display
 # **Reasoning.** Both teams now have one clean and one room. Once the distinguishing word disappears, even an excellent classifier has no basis for separating them. Let the team restore not. Both “not clean room” and “clean room, not!” now still share counts. Preserve adjacent pairs and compare the resulting representations.
 #
 # [Watch the narrated walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M12.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m12)
-# ### A four-document example
+# ### Try this in class
 #
-# Write four reviews on paper. The first is clean room. The second is quiet room. The third is dirty room. The fourth is dirty towels. Count the reviews that contain room and the reviews that contain towels. Room appears in three documents and towels in one. A repeated word inside a single review would still count once toward document frequency.
+# Give one group the words “clean room” and another the words “room not clean”. Put each word on a separate card. Remove any card outside the vocabulary clean, room, dirty. Shuffle the remaining cards. Ask a third team to point to the complaint using only the cards it receives.
 #
-# With the smoothing rule used later, room receives a weight of one plus the natural logarithm of five divided by four, about 1.22. Towels receives one plus the natural logarithm of five divided by two, about 1.92. The rarer clue gets more emphasis. Nothing in that arithmetic knows that a dirty towel is unpleasant.
+# **Check yourself.** What did the group discover?
 #
-# Now imagine a fifth guest writes “towels towels towels”. The raw count for towels triples. Normalising the entire document to unit length will bring that single nonzero coordinate back to one. Compare a long message containing several different service issues. Its weights have to share the available length. A brief but serious phrase can become less prominent. The hotel therefore needs an escalation policy for urgent reports as well as a statistical classifier.
+# **Reasoning.** Both teams now have one clean and one room. Once the distinguishing word disappears, even an excellent classifier has no basis for separating them. Let the team restore not. Both “not clean room” and “clean room, not!” now still share counts. Preserve adjacent pairs and compare the resulting representations.
+# [Watch the case walkthrough](https://businessanalyticslab.github.io/mlpa/assets/walkthroughs/M12.mp4) · [Transcript](https://github.com/businessanalyticslab/mlpa/tree/main/assets/walkthroughs#m12)
+# ### How to study this chapter
 #
-# Before running the example, have two classmates independently label “quiet room, broken lock”. A sentiment task and a safety-routing task need different instructions. Treat disagreement as an opportunity to improve those instructions before asking for a more complex model.
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Try the final task before opening the worked answers or comparing your approach with a partner.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m12-text-classification/lesson.py)
 # ## 01 · Open the case file
 # Our working file is [reviews.csv](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/reviews.csv). One row represents **one review**. The loader looks in the course data folder before using the public CSV. Keep the classroom examples separate from real customer data. For an online session with pandas imported as pd, use this one line.
 #
@@ -74,42 +80,13 @@ print(df.shape)
 display(df.iloc[:4,:8])
 
 # ## 02 · Audit before you fit
-# ### Check the storage types
-#
-# Numbers can encode categories, dates or actual measurements. Arithmetic on a room identifier has very different meaning from arithmetic on a room price. Identify which fields can sensibly be averaged. A column of text may need encoding, parsing or exclusion. An input that carries the answer must stay outside the model regardless of its storage type.
+# Check for incomplete rows and apparent duplicates. Before changing anything, ask what makes two observations distinct. A repeated feature pattern may describe two different customers. A missing value may be a measurement problem. Inspect a few examples and document why you keep or exclude them.
 
 # %%
-display(df.dtypes.value_counts())
+print("Incomplete rows", df.isna().any(axis=1).sum())
+print("Exact repeats", df.duplicated().sum())
+display(df.iloc[:, :7].describe(include="all").T.round(2))
 
-# ### Count incomplete observations
-#
-# A blank data cell means an observation was not recorded. It does not automatically mean an event failed to happen. Count rows with at least one missing field before deciding what can be salvaged. Ask whether the people with missing records could systematically differ. A complete file can also omit entire transactions that never reached the system.
-
-# %%
-print('Rows with missing values',df.isna().any(axis=1).sum())
-
-# ### Investigate apparent duplicates
-#
-# An exact repeated row is a lead for an audit. Two distinct customers can make identical choices, and repeated observations can reflect real demand. Establish the business key before deleting records. Conversely, two near-identical revisions of the same incident can escape this test and enter both training and evaluation.
-
-# %%
-print('Exact repeated rows',df.duplicated().sum())
-
-# ### Check the range of possible answers
-#
-# Distinct counts expose constants, switches and possible identifiers. Two observed values could mean a genuine binary flag or a feature recorded on only two dates. Nearly one unique value per record can indicate a key that memorises rows. Check its definition before using it as evidence.
-
-# %%
-display(df.iloc[:,:7].nunique())
-
-# ### Look for impossible values
-#
-# Read the minimum, middle and maximum where available. For text columns look at the common value and frequency. A summary can make an impossible value visible but cannot certify every relationship between columns. Ask what the person recording the observation was permitted to enter. Verify a surprising value against the source before changing it.
-
-# %%
-display(df.iloc[:,:7].describe(include='all').T.round(2))
-
-# **Review decision.** Reserve a later resolution code for the appropriate later audit. Name a field that would become unreliable if the source software changed. Who should be notified before the next prediction?
 # ## 03 · Listen for the complaint
 # A guest writes “great lobby but dirty room”. A star rating and an operational service problem are different targets. The desk cares whether someone needs to act. Agree what counts as a complaint, label borderline examples independently and resolve disagreements. Reserve the final six messages for challenges. They are deliberately difficult and cannot estimate typical performance.
 
@@ -154,16 +131,6 @@ plt.show()
 # At **No complaint** on the routing decision axis, read **Training** as 10 and **Challenges** as 2.
 #
 # A balanced set of short phrases is useful for seeing mistakes. A real hotel may receive long descriptions, multilingual text and few complaints. The operating proportion affects how many alerts turn out to be relevant.
-# ### Check the calculation
-#
-# Locate the first observation by position. Check the units before interpreting its values.
-
-# %%
-print(view.iloc[0].round(4))
-
-# ### Method notes
-#
-# **`value_counts`**  A frequency table counts observed occurrences, normally in descending frequency order. Pass dropna=False to expose missing entries. With normalize=True the denominator depends on which records survived the selection.
 # **Check yourself.** Does a positive word cancel a complaint?
 #
 # **Reasoning.** A guest can praise the staff and report a hazard. Keep the actionable issue visible.
@@ -211,13 +178,6 @@ plt.show()
 # At **room room** on the message axis, read **clean** as 0 and **dirty** as 0.
 #
 # The third row can match the first because the training vocabulary lacks negation. Converting a tiny slice to a dense array is useful for teaching. Doing it for millions of reviews can exhaust memory.
-# ### Check the calculation
-#
-# Inspect the range of the displayed values in each column. The minimum and maximum may belong to different rows.
-
-# %%
-display(view.agg(['min','max']).round(4))
-
 # ### Method notes
 #
 # **`fit_transform`**  This convenience method learns a representation and returns transformed training rows. The vocabulary, medians or scaling factors become part of the recipe. To process later examples reuse the same object with transform. Asking for a fresh fit on later rows would move the reference points against which the model was trained.
@@ -269,13 +229,6 @@ plt.show()
 # Compare **IDF** at word settings **service** and **clean**. The displayed values are 2.9459 and 3.3514.
 #
 # An unusual room number can have high weight and little transferable meaning. Replace identifying information before analysis. Weighting reflects rarity in this corpus, not sentiment intensity.
-# ### Check the calculation
-#
-# Find where each series reaches its highest displayed value. A high value may represent a cost, so decide which direction is desirable.
-
-# %%
-print(view.idxmax())
-
 # ### Method notes
 #
 # **`idxmax`**  The result is a label attached to a largest value. On a DataFrame the default searches each column independently. In a tie it chooses the first occurrence. That is a programming convention. A service queue may require a documented tie rule of its own.
@@ -330,16 +283,6 @@ plt.show()
 # At **pool closed** on the training phrase axis, read **Mixed** as 0 and **Negation** as 0.
 #
 # A close neighbour may express the opposite meaning. The zero column means no recognised evidence. Sending it to routine service by default can conceal a serious message.
-# ### Check the calculation
-#
-# Inspect the last two rows. These are selected by position. Check how the source table was ordered before treating them as the latest observations.
-
-# %%
-display(view.tail(2).round(3))
-
-# ### Method notes
-#
-# **`argsort`**  The result contains the original positions in sorted order. Use it as a shared ordering for measurements, labels and other aligned fields. This avoids losing the link between a high numerical value and its owner.
 # **Check yourself.** How would retrieval help an agent?
 #
 # **Reasoning.** Show relevant past cases and their resolutions alongside the original text. Let the agent verify context.
@@ -396,13 +339,6 @@ plt.show()
 # At **24** on the review number axis, read **Words** as 0.6997 and **Words and pairs** as 0.6487.
 #
 # Read the review alongside the score. A near-half result can reflect a lack of useful vocabulary. Record whether a mistake came from an unseen expression, a mixed message or an ambiguous labelling rule.
-# ### Check the calculation
-#
-# Read the simple column averages. Each plotted row receives equal weight regardless of how many observations it represents.
-
-# %%
-print(view.mean().round(4))
-
 # ### Method notes
 #
 # **`make_pipeline`**  Follow the arguments from left to right like stations at an airport. Each intermediate station must know how to transform a table. The final station makes the decision or estimate. A validation routine can copy and fit this entire chain in each round, protecting the validation rows from the learning steps.
@@ -471,16 +407,6 @@ plt.show()
 # At **1** on the challenge axis, read **Known token share** as 1 and **Complaint score** as 0.7273.
 #
 # An incident can be hidden by familiar praise. Staff escalation rules for urgent content need their own checks. Sample quiet cases as well as alerts so that the team can learn about false negatives.
-# ### Check the calculation
-#
-# Look at the last row in isolation and reconstruct its position on the chart.
-
-# %%
-print(view.iloc[-1].round(4))
-
-# ### Method notes
-#
-# **`enumerate`**  This iterator supplies a counter and an item on each pass. A chosen starting number affects the displayed counter, leaving the underlying sequence positions unchanged. Use it to attach line numbers to an exception report.
 # **Check yourself.** Why avoid training on the six final challenges and quoting their revised accuracy?
 #
 # **Reasoning.** They would become examples the analyst already optimised for. Reserve new data for evaluation.
@@ -914,9 +840,7 @@ print(view.max().round(3))
 # ## 16 · Compare the same observations
 # Run the original hotel classifier and the extended cinema vocabulary against the same twelve authored messages. The score compares the assigned risk with the intended classroom label.
 #
-# The unit on the report is **squared routing error**. Call the current arrangement A and the proposed alternative B. Lower cost is better. To compare them fairly, retain both outcomes on the same row. An easy case should help both methods, and a difficult case should challenge both. Comparing A on an ordinary Monday and B during a disruption would mix a change of method with a change of workload.
-#
-# We will subtract B from A. A positive number means the proposed change saves something. A negative number means it makes this case worse. This convention is easy to reverse by accident, so check the first observation by hand before showing the result to a manager.
+# Use the same rows for both methods. Subtract the new cost from the original cost. A positive saving favours the new method. A negative value means that case became worse.
 
 # %%
 d = pd.DataFrame({"label": labels, "message": messages})
@@ -949,36 +873,12 @@ print(paired[["A", "B", "saving"]].mean())
 
 
 # %%
-print(
-    "Reconciled",
-    np.isclose(paired.saving.mean(), paired.A.mean() - paired.B.mean()),
-)
-
-# The average difference should equal the difference between the averages when every row appears once on each side with equal weight. Passing that identity alone cannot detect a shuffled prediction column. Record order and identifiers matter because every later claim about winners and losers depends on correct pairing.
-# ## 17 · Look beyond the average
-# Ask five people to share a change worth a total of ten units. Everyone might gain two. Alternatively, one person might gain thirty and the other four lose five each. Both stories have the same mean. Only the second needs an explanation of who carries the loss. Classify rows as improvements, ties or deteriorations. A tiny tolerance stops numerical rounding from turning a tie into an apparent win.
-#
-# The median describes the middle observation after sorting. A mean well above the median suggests that the largest improvements deserve inspection. When most cases tie, the median can stay at zero even as the total changes. The largest gain and loss are useful starting points for investigation. They are poor estimates of what every customer should expect.
-
-# %%
 paired["change"] = np.select(
     [paired.saving > 1e-8, paired.saving < -1e-8],
     ["Better", "Worse"],
     default="Tie",
 )
 print(paired.change.value_counts())
-
-
-# %%
-display(paired.saving.quantile([0, 0.1, 0.5, 0.9, 1]))
-
-
-# %%
-display(paired.nlargest(3, "saving"))
-
-
-# %%
-display(paired.nsmallest(3, "saving"))
 
 
 # %%
@@ -992,105 +892,8 @@ ax.set_xlabel("Paired observations")
 ax.margins(x=0.13)
 plt.show()
 
-# The sample was constructed for diagnosis. Repeating messages in a simulation cannot make them representative. Look for the particular word that changed the score and seek independent examples. Try covering the totals and reading only the three bars. What conclusion would you draw? Now recover the sizes of gains and losses. Explain why a majority vote over cases need not agree with the total saving.
-# ## 18 · Who carries the downside?
-# A team may accept a small average loss in exchange for more consistent service to a group exposed to larger harms. Another may need a clear minimum improvement in every group before rollout. State the rule before seeing the breakdown. Choose a column already meaningful in the case and check both average and total. They answer different management questions.
-#
-# An average gives a sense of typical exposure for someone in that group. A total gives an indication of how much that group contributes to the portfolio result. A small group can experience the largest deterioration per person and still leave barely a mark on the total. Keep groups with few examples visible and resist precise claims about them.
-
-# %%
-summary = paired.groupby("group").saving.agg(["size", "mean", "sum"])
-display(summary)
-
-
-# %%
-print("Rows accounted for", summary["size"].sum() == len(paired))
-
-
-# %%
-print("Equal group weights", summary["mean"].mean())
-
-
-# %%
-print("Observed mix", np.average(summary["mean"], weights=summary["size"]))
-
-
-# %%
-fig, ax = plt.subplots(figsize=(8, 3.5), layout="constrained")
-ax.barh(
-    summary.index.astype(str),
-    summary["mean"],
-    color=np.where(summary["mean"] >= 0, "#00695c", "#b34b19"),
-)
-ax.axvline(0, color="#273847")
-ax.set_xlabel("Mean saving in squared routing error")
-plt.show()
-
-# The weighted calculation should reproduce the overall mean. The equally weighted calculation describes a hypothetical mix where every group contributes equally. Neither automatically represents next month. Ask operations for a forecast of the incoming mix and test a proposal under both ordinary and difficult conditions.
-# ## 19 · Could a few observations change the story?
-# Imagine drawing the same number of cases from this file with replacement. Some appear twice, some disappear. Keep the comparison between A and B intact by sampling complete differences. Calculate their average. Repeating this exercise creates a bootstrap distribution. Its spread shows how sensitive this summary is to the particular observations represented in the file.
-#
-# The fitted models stay fixed. We are not repeating training, choosing new settings or simulating new competitors. A narrow range cannot repair leakage or biased selection. If several rows describe the same person or week, sample those independent units together for a serious analysis. A class demonstration on individual rows is only a first check.
-#
-# Use the middle ninety percent of simulated means as a descriptive sensitivity range. A range that crosses zero allows reversals under these resampled mixes. A range entirely on one side still leaves the practical question of how large an improvement would justify the change.
-
-# %%
-gains = paired.saving.to_numpy()
-draw_rng = np.random.default_rng(42)
-print(draw_rng.choice(gains, size=5))
-
-
-# %%
-draws = np.array(
-    [
-        draw_rng.choice(gains, size=len(gains), replace=True).mean()
-        for _ in range(1000)
-    ]
-)
-print(draws[:5])
-
-
-# %%
-limits = np.quantile(draws, [0.05, 0.5, 0.95])
-print(limits)
-
-
-# %%
-print("Resampled means below zero", sum(draws < 0))
-
-
-# %%
-fig, ax = plt.subplots(figsize=(8, 3), layout="constrained")
-ax.hist(draws, bins=22, color="#00695c")
-ax.axvline(0, ls="--", color="#b34b19", label="No improvement")
-ax.axvline(gains.mean(), color="#373584", label="Recorded mean")
-ax.set(xlabel="Mean paired saving", ylabel="Resamples")
-ax.legend(frameon=False)
-plt.show()
-
-
-# %%
-print("Largest absolute difference", np.abs(gains).max())
-
-
-# %%
-print(
-    "Average without largest absolute case",
-    np.delete(gains, np.argmax(abs(gains))).mean(),
-)
-
-
-# %%
-print(
-    "Reversal check",
-    np.sign(gains.mean())
-    != np.sign(np.delete(gains, np.argmax(abs(gains))).mean()),
-)
-
-# Removing one influential record is a sensitivity question. The original result remains the primary comparison unless the underlying observation is demonstrably wrong. If a sign turns on one example, retrieve that example, document what happened and request another period before making an expensive commitment.
-#
-# **Brief the room.** Draw a horizontal line at zero and mark the recorded mean and both ends of the resampling range. Explain what uncertainty this drawing leaves out. Name a condition under which you would deliberately choose the method with the higher recorded cost.
-# ## 20 · Worked lab · Text classification and TF-IDF
+# The sample was constructed for diagnosis. Repeating messages in a simulation cannot make them representative. Look for the particular word that changed the score and seek independent examples.
+# ## 17 · Worked lab · Text classification and TF-IDF
 # Work from this independent setup. The examples reconstruct their data or load a teaching dataset inside the notebook. Earlier experiments may have used different sample sizes or operating costs. Keep the case boundaries visible in your notes.
 # ### How a model reads a guest review
 #
@@ -1127,7 +930,7 @@ probe = ["not clean","not very quiet","great lobby but dirty room",
 df = pd.DataFrame({"text":praise+issues+probe,"complaint":[0]*10+[1]*10+[1,1,1,0,1,0]})
 print(df.head().to_string(index=False))
 
-# ### 01 / Define the label
+# ### Define the label
 # We want follow-up requests, even when part of a comment is positive. The first twenty hand-labelled comments teach a toy classifier. Six deliberately difficult probes test its behaviour. They cannot estimate production accuracy.
 
 # %%
@@ -1146,7 +949,7 @@ print(probe)
 # |not|0|Excluded|
 #
 # These are the raw inverse-frequency factors before row normalisation. Inspect the signs of the fitted coefficients separately. A high IDF indicates rarity, not sentiment.
-# ### 02 / Turn words into features
+# ### Turn words into features
 # Term frequency counts occurrences. Inverse document frequency reduces the weight of terms found in many documents. The default smoothed IDF is 1 + log((1 + documents)/(1 + documents containing the word)). Rows are then normalised. Fit the vocabulary on training text alone.
 
 # %%
@@ -1162,7 +965,7 @@ plt.tight_layout()
 plt.show()
 
 # A word with a positive coefficient pushes the score towards complaint. A coefficient near zero may indicate that both categories use the same word.
-# ### 03 / Read every error
+# ### Read every error
 
 # %%
 probe["risk"] = model.predict_proba(probe.text)[:,1]
@@ -1178,115 +981,7 @@ print("Identical vectors", (model[0].transform(["clean"])!=model[0].transform(["
 # ### Method notes
 #
 # **`predict`**  A prediction requires the fields used in training, in the same units and order. The returned sequence follows the incoming row order. Attach a stable identifier before sorting anything. For regression the output is usually a number in target units. For classification it is a label drawn from the classes observed during fitting.
-# ## 21 · Compare methods · Logistic regression
-# How should the desk interpret a score of 0.7 when the model has little vocabulary coverage?
-#
-# Use this companion case from M04 to compare assumptions. Identify one idea that transfers to the opening decision and one that would give a misleading answer. The exercise uses its own sample and operating assumptions.
-# ### From a booking to a probability
-#
-# A guest either cancels or stays. Until arrival, the hotel faces uncertainty. We want a number that can be added across guests to estimate expected cancellations and ranked to prioritise calls. Fitting an ordinary straight line to zeros and ones can produce values below zero or above one. Logistic regression uses a straight-line score inside a curved transformation.
-#
-# ### Three ways to describe one risk
-#
-# A cancellation probability of 0.25 means 25 cancellations per 100 comparable bookings on average. **Odds** compare the two outcomes, 25 to 75 or 1 to 3. The natural logarithm of those odds is about −1.10. Log odds can range across the real line, which makes them convenient for adding feature contributions.
-#
-# Take the hypothetical score z = −2 + 0.03 × days ahead − 1 × prepaid. With 80 days ahead and no deposit, z = 0.4. The sigmoid turns this into about 0.599. With a deposit the score is −0.6 and the probability is about 0.354. Both predictions concern guests with the same lead time. They describe an association, because people who choose to prepay may differ in other ways.
-#
-# ### Learn the weights from outcomes
-#
-# Suppose a guest cancels. A model assigning 0.90 cancellation probability gave that outcome strong support. One assigning 0.10 was surprised. Log loss turns surprise into a number. For a cancellation it is −log(p). For a stay it is −log(1−p). These are the same rule applied to the probability of what actually happened.
-#
-# | Predicted cancellation risk | Loss if cancelled | Loss if stayed |
-# |---:|---:|---:|
-# | 0.10 | 2.303 | 0.105 |
-# | 0.50 | 0.693 | 0.693 |
-# | 0.90 | 0.105 | 2.303 |
-#
-# Training starts with provisional weights, calculates how the loss would change if each weight moved slightly and updates them. A model that repeatedly underpredicts cancellations for long lead times has evidence to raise their score. Regularisation discourages extreme weights from a few unusual bookings.
-#
-# ### Probability, ranking and action
-#
-# A model can put guests in the right order while doubling almost every risk estimate. The call list might remain useful but the hotel could overbook. Test calibration by comparing mean risk and observed fraction in similar bands. A band with only two bookings is weak evidence even when both cancel.
-#
-# **Check yourself.** Adding a constant to every score keeps the order unchanged. Would the number exceeding 0.5 remain unchanged? It can move because the sigmoid crosses 0.5 at score zero. The next lesson separates the ranking decision from the threshold decision.
-
-# %%
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-rng = np.random.default_rng(85)
-lead = rng.integers(1,121,1000)
-prepaid = rng.binomial(1,.46,1000)
-nights = rng.integers(1,9,1000)
-z = -2.4 + .029*lead - 1.2*prepaid + .7*(nights>5)
-df = pd.DataFrame(dict(lead=lead,prepaid=prepaid,nights=nights,
-                       cancelled=rng.binomial(1,1/(1+np.exp(-z)))))
-print(df.head().to_string(index=False))
-
-# ### 01 / Convert evidence into probability
-# A linear score z can be any number. The logistic curve 1 / (1 + exp(−z)) maps it to a probability between zero and one. At z = 0 the probability is 0.5. A coefficient adds to log odds, so a one-unit change multiplies the odds by exp(coefficient), holding the other predictors fixed.
-
-# %%
-z = np.array([-3,-1,0,1,3])
-print(pd.DataFrame({"score":z,"probability":1/(1+np.exp(-z))}))
-print(df.iloc[:600].groupby("prepaid").cancelled.mean())
-
-# ### Separate odds and probability
-#
-# |Probability|Odds for cancellation|Log odds|
-# |---|---|---|
-# |0.20|1 to 4|−1.386|
-# |0.50|1 to 1|0|
-# |0.80|4 to 1|1.386|
-#
-# For p = 0.20 the odds are p/(1−p) = 0.25. Doubling odds gives 0.5, which translates to probability 0.5/1.5 = 0.333. Doubling odds does not double probability.
-# ### 02 / Fit on information available at booking
-# The model minimises penalised log loss. Assigning extremely small probability to the observed outcome is costly. Column 1 contains the estimated probability of class 1, cancellation.
-
-# %%
-from sklearn.linear_model import LogisticRegression
-features = ["lead","prepaid","nights"]
-X, y = df[features], df.cancelled
-model = LogisticRegression().fit(X.iloc[:600], y.iloc[:600])
-risk = model.predict_proba(X.iloc[600:800])[:,1]
-actual = y.iloc[600:800].to_numpy()
-print(model.classes_)
-print(pd.Series(model.coef_[0],index=features))
-print("Odds multiplier for 10 more days",np.exp(10*model.coef_[0,0]))
-print("Expected vs actual cancellations",round(risk.sum()),actual.sum())
-
-# ### 03 / Check calibration
-# If 100 bookings receive probability 0.3, approximately 30 cancellations would be consistent with good calibration. Compare predicted and observed fractions within bands and inspect their sample sizes.
-
-# %%
-bands = pd.DataFrame({"p":risk,"outcome":actual})
-bands["band"] = pd.cut(risk,np.linspace(0,1,6),include_lowest=True)
-report = bands.groupby("band",observed=True).agg(n=("p","size"),forecast=("p","mean"),observed=("outcome","mean"))
-print(report.round(3))
-plt.plot([0,1],[0,1],"--",color="grey")
-plt.scatter(report.forecast,report.observed,s=report.n*3)
-plt.xlabel("Mean predicted probability")
-plt.ylabel("Observed cancellation rate")
-plt.title("Larger circles represent more bookings")
-plt.show()
-
-# Points above the diagonal indicate underprediction in that band. A tiny band is noisy. A model can rank bookings correctly and still misstate total demand. Deposit status is associated with risk here. Estimating the effect of a new deposit rule requires a different design.
-# ### In class · 15 minutes
-# Compare predicted and observed cancellations for prepaid and unpaid reservations in the validation batch. Test four versus eight bands and identify one conclusion sensitive to sample size.
-#
-# **Exit question** · What does a calibrated 0.30 mean? Choose between “About 30 cancellations per 100 similar bookings” and “Every third guest cancels”. Defend your answer before checking the interactive reader.
-# ### Method notes
-#
-# **`default_rng`**  This constructs a generator with its own internal state. A seed allows the sequence to be recreated. Keep the same input draws across competing policies when you want the observed difference to reflect the policies alone.
-#
-# **`binomial`**  One draw is a count of successes in a fixed number of trials at a specified probability. A size argument repeats that experiment. Verify the simulated mean against the product of trial count and probability before exploring extremes.
-#
-# **`groupby`**  Grouping defines which records belong together. A reduction returns one result per group, a transformation keeps the original grain, and a filter keeps or removes entire groups. Check whether missing grouping keys should be retained.
-#
-# **`cut`**  Supply ordered boundary values and define which endpoint belongs to each interval. Values outside the supplied limits become missing. Verify the first and final groups, especially when the lower boundary equals a real observation.
-#
-# **`linspace`**  The third argument counts samples. With both ends included, n samples make n−1 intervals. Use endpoint=False when adjoining grids must share a boundary without sampling that point twice.
-# ## 22 · Independent management brief
+# ## 18 · Independent management brief
 # Write paired hotel reviews that change one service issue while preserving tone. Ask a partner to label them without seeing the scores. Analyse disagreements by cause.
 #
 # ### Prepare a two-minute recommendation
@@ -1306,31 +1001,41 @@ plt.show()
 # Keep the pairs together during evaluation. Record missing terms, negation, mixed topics and label ambiguity separately. Escalate urgent incidents under an independent service policy. Use genuinely new cases to evaluate any revised vocabulary.
 #
 # **Return to your first call.** The content that matters to operations can be a small part of an otherwise positive review. Explain whether your recommendation changed and name the specific result that influenced it.
-# ## 23 · Method index
-# |Method|First note|
+# **Compare with another method.** How should the desk interpret a score of 0.7 when the model has little vocabulary coverage? Explore [Logistic regression](https://businessanalyticslab.github.io/mlpa/guides/M04.html).
+# ## 19 · Method index
+#
+# |Method|First use|
 # |---|---|
-# |`agg`|Section 04|
 # |`append`|Section 14|
 # |`arange`|Section 14|
 # |`argsort`|Section 06|
 # |`array`|Section 09|
-# |`binomial`|Section 21|
+# |`bar`|Section 03|
+# |`bar_label`|Section 16|
+# |`barh`|Section 16|
 # |`concat`|Section 11|
 # |`confusion_matrix`|Section 13|
-# |`cut`|Section 21|
-# |`default_rng`|Section 21|
+# |`copy`|Section 17|
+# |`DataFrame`|Section 03|
+# |`describe`|Section 02|
+# |`duplicated`|Section 02|
 # |`enumerate`|Section 08|
 # |`fit`|Section 07|
 # |`fit_transform`|Section 04|
-# |`groupby`|Section 21|
-# |`idxmax`|Section 05|
 # |`idxmin`|Section 09|
-# |`linspace`|Section 21|
+# |`isna`|Section 02|
+# |`legend`|Section 03|
 # |`LogisticRegression`|Section 07|
 # |`make_pipeline`|Section 07|
-# |`mean`|Section 07|
-# |`predict`|Section 20|
+# |`mean`|Section 11|
+# |`plot`|Section 14|
+# |`predict`|Section 17|
 # |`predict_proba`|Section 07|
+# |`read_csv`|Section 01|
+# |`reindex`|Section 16|
+# |`Series`|Section 05|
 # |`sort_values`|Section 12|
+# |`subplots`|Section 03|
 # |`transform`|Section 04|
 # |`value_counts`|Section 03|
+# |`where`|Section 16|

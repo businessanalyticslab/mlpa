@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#X03) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/advanced/x03-convolutional-image-classifier/practice.py)
+# Python cell script · X03 · Convolutional neural networks
+# https://businessanalyticslab.github.io/mlpa/guides/X03.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/X03.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/practice.ipynb)
 #
 # # Practice · Can a scanner recognise a shifted shirt?
 #
@@ -30,11 +32,8 @@ test_y = np.tile([0,1],25)
 test_x = np.array([garment(t,2,0) for t in test_y])
 print(images.shape,test_x.shape)
 
-# %%
 # ## Your assignment
 # Compare the horizontal shift with a one-pixel downward shift. Draw both feature maps for a learned filter. Identify one limit of the two-template simulation and design a real test including an unknown garment.
-
-# %%
 # ### Reproduce the reference method first
 # The next cells restore the lesson model so you can work independently. Start your changes below them.
 
@@ -50,6 +49,7 @@ for ax,item,name in zip(axes,[images[0],images[1],response],["Shirt","Trousers",
     ax.axis("off")
 plt.show()
 
+
 # %%
 K = rng.normal(0,.2,(4,3,3))
 bias = np.zeros(4)
@@ -62,6 +62,7 @@ def cnn(batch):
     p = 1/(1+np.exp(-(pooled@weights+offset)))
     return windows,z,pooled,p
 print("Parameters",K.size+bias.size+weights.size+1)
+
 
 # %%
 rate = 1.2
@@ -83,7 +84,6 @@ plt.ylabel("Mean binary cross-entropy")
 plt.title("Learning from the synthetic training batch")
 plt.show()
 
-# %%
 # ### Change one assumption
 # Save your original result and compare against it.
 
@@ -91,8 +91,5 @@ plt.show()
 # Keep training images fixed.
 vertical = np.array([garment(t,0,1) for t in test_y])
 
-# %%
 # **Submit** a comparison table, a supporting figure and a decision in 100 words. Award two marks for correct implementation, one for using the same evaluation cases, one for interpretation and one for recognising a limitation.
-
-# %%
 # [Open lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/lesson.ipynb) · [More workshops](https://businessanalyticslab.github.io/mlpa/#advanced)

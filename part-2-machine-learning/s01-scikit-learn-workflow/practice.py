@@ -1,7 +1,7 @@
 # Python cell script · S01 · The scikit-learn workflow
 # https://businessanalyticslab.github.io/mlpa/guides/S01.html
 from IPython.display import display
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/S01.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s01-scikit-learn-workflow/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s01-scikit-learn-workflow/practice.ipynb)
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/S01.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s01-scikit-learn-workflow/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s01-scikit-learn-workflow/practice.ipynb)
 # # The scikit-learn workflow · Practice
 #
 # Your analyst goes on leave on Friday. On Saturday a new reservation plan appears and one booking arrives without lead time. Can the duty manager score it safely without rebuilding the model?

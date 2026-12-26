@@ -4,40 +4,46 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/S02.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/practice.ipynb)
 # # S02 · Naive Bayes and support vectors
 #
+# ### Where would you shelve a recipe?
+#
+# A food delivery app has twelve recipes on shelf A and eight on shelf B. Nine from A and two from B contain ginger. A new search filters for ginger.
+
+# %%
+print("Before", 12 / 20)
+print("Among ginger recipes", round(9 / (9 + 2), 3))
+
+# Shelf A supplied 60% of all cards but about 82% of ginger cards. This is conditional probability. A recipe can still be a legitimate match for more than one culinary tradition.
+#
+# **Check yourself.** What if ginger appeared in half the recipes on each shelf?
+#
+# **Reasoning.** Six A and four B would remain. The share stays at 60%, so that clue adds no evidence.
+# ![What evidence do we use? Bayes — Combine ingredient clues. SVM — Separate recipe profiles.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/S02.png)
+# ### The business decision
+#
 # The recipe app labels a family dish incorrectly. A cook asks whether the program recognised a spice combination or simply guessed the most common shelf. Make the app’s reasoning inspectable.
 #
-# ### What you will decide
+# |Question|What matters in this case|
+# |---|---|
+# |What is one observation?|One recipe|
+# |What are we trying to learn?|Collection label|
+# |Which evidence is unavailable at decision time?|Cuisine embedded in a file name|
+# |What can the team do?|Suggest a shelf with an edit option|
 #
 # A cuisine label reflects a collection’s conventions. Cross-cultural dishes can have several legitimate descriptions.
 #
-# |Question|Case definition|
-# |---|---|
-# |What does one observation represent?|One recipe|
-# |What do we want to learn?|Collection label|
-# |What information must stay outside the inputs?|Cuisine embedded in a file name|
-# |What happens after scoring?|Suggest a shelf with an edit option|
-#
-# **Make a first call.** Write the action you would authorise today and one piece of evidence that could change it. Keep the note until the final briefing. If you work in a team, ask one person to represent the customer, another to defend the budget and a third to check how the evidence was collected.
-#
-# ### Choose a path
-#
-# |Session|Activity|Your output|
-# |---|---|---|
-# |1 · See the model|Explore the first 6 visual explanations|A sketch and a prediction in your own words|
-# |2 · Change the setting|Move the method into the cinema case|A decision with a numerical comparison|
-# |3 · Check the reasoning|Run the worked lab and compare with M06|A reproducible test and a limitation|
-# |4 · Defend the decision|Complete the independent brief and practice file|A short recommendation for management|
-#
-# Start with the pictures. Move the controls in the [interactive guide](https://businessanalyticslab.github.io/mlpa/guides/S02.html), inspect a surprising result and try the question before opening its answer. In Colab run the cells from the beginning. Each case starts a fresh analysis and can reuse names from the previous one. In Spyder use the cell markers in the [Python file](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/s02-bayes-and-support-vectors/lesson.py). The saved tables are a reference for checking your own run. Randomised fits, runtime measurements and small numerical details can vary across installations.
-#
-# The practice notebook contains a separate brief for your team.
-# ### The spice cupboard
+# Predict an outcome before running the case. Compare it with the evidence and give one reason you might change your mind. The final brief asks you to defend your choice.
+# ### Try this in class
 #
 # Label two baskets A and B. In A put twelve recipes including nine with ginger. In B put eight recipes including two with ginger. Shuffle the cards. Reveal ginger on one card and ask which basket it most likely came from.
 #
-# **Check yourself.** What should we notice?
+# **Check yourself.** What did the group discover?
 #
 # **Reasoning.** The prior probability for A is twelve out of twenty. Nine of eleven ginger recipes come from A. Multiplying the priors by the within-basket ginger frequencies gives nine twentieths and two twentieths. Normalising those weights gives the same nine-elevenths answer.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 09–15 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/s02-bayes-and-support-vectors/lesson.py)
 # ## 01 · Open the case file
 # Our working file is [cuisines.csv](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/cuisines.csv). One row represents **one recipe**. The loader looks in the course data folder before using the public CSV. Keep the classroom examples separate from real customer data. For an online session with pandas imported as pd, use this one line.
 #
@@ -63,42 +69,13 @@ print(df.shape)
 display(df.iloc[:4,:8])
 
 # ## 02 · Audit before you fit
-# ### Check the storage types
-#
-# Numbers can encode categories, dates or actual measurements. Arithmetic on a room identifier has very different meaning from arithmetic on a room price. Identify which fields can sensibly be averaged. A column of text may need encoding, parsing or exclusion. An input that carries the answer must stay outside the model regardless of its storage type.
+# Check for incomplete rows and apparent duplicates. Before changing anything, ask what makes two observations distinct. A repeated feature pattern may describe two different customers. A missing value may be a measurement problem. Inspect a few examples and document why you keep or exclude them.
 
 # %%
-display(df.dtypes.value_counts())
+print("Incomplete rows", df.isna().any(axis=1).sum())
+print("Exact repeats", df.duplicated().sum())
+display(df.iloc[:, :7].describe(include="all").T.round(2))
 
-# ### Count incomplete observations
-#
-# A blank data cell means an observation was not recorded. It does not automatically mean an event failed to happen. Count rows with at least one missing field before deciding what can be salvaged. Ask whether the people with missing records could systematically differ. A complete file can also omit entire transactions that never reached the system.
-
-# %%
-print('Rows with missing values',df.isna().any(axis=1).sum())
-
-# ### Investigate apparent duplicates
-#
-# An exact repeated row is a lead for an audit. Two distinct customers can make identical choices, and repeated observations can reflect real demand. Establish the business key before deleting records. Conversely, two near-identical revisions of the same incident can escape this test and enter both training and evaluation.
-
-# %%
-print('Exact repeated rows',df.duplicated().sum())
-
-# ### Check the range of possible answers
-#
-# Distinct counts expose constants, switches and possible identifiers. Two observed values could mean a genuine binary flag or a feature recorded on only two dates. Nearly one unique value per record can indicate a key that memorises rows. Check its definition before using it as evidence.
-
-# %%
-display(df.iloc[:,:7].nunique())
-
-# ### Look for impossible values
-#
-# Read the minimum, middle and maximum where available. For text columns look at the common value and frequency. A summary can make an impossible value visible but cannot certify every relationship between columns. Ask what the person recording the observation was permitted to enter. Verify a surprising value against the source before changing it.
-
-# %%
-display(df.iloc[:,:7].describe(include='all').T.round(2))
-
-# **Review decision.** Reserve cuisine embedded in a file name for the appropriate later audit. Name a field that would become unreliable if the source software changed. Who should be notified before the next prediction?
 # ## 03 · A recipe is a row of switches
 # Imagine sorting recipe cards after the cuisine labels have fallen off. Each ingredient is present or absent. A cuisine label describes the original collection, with all its sampling and cultural limitations. Use a suggestion to aid search and leave room for multiple traditions. Exact repeats in the original prepared collection have been removed before this exercise to reduce memorisation.
 
@@ -144,13 +121,6 @@ plt.show()
 # At **korean** on the collection axis, read **Training** as 544 and **Holdout** as 234.
 #
 # A large feature count does not imply much evidence per recipe. Most switches are off. Read the number of rows in each class after deduplication before choosing a reference guess.
-# ### Check the calculation
-#
-# Locate the first observation by position. Check the units before interpreting its values.
-
-# %%
-print(view.iloc[0].round(4))
-
 # ### Method notes
 #
 # **`train_test_split`**  Pass predictors and labels together so the random selection preserves alignment. test_size controls how much to reserve. stratify asks the split to preserve approximate class proportions. It does not protect against repeated people or later dates entering both partitions. Choose the split design before training.
@@ -201,13 +171,6 @@ plt.show()
 # At **thai** on the cuisine axis, read **Before clue** as 0.1749 and **After clue** as 0.1242.
 #
 # A commonly used ingredient may provide little discrimination. Compare the change from each prior to its posterior. One distinctive spice can shift the ranking more than a staple.
-# ### Check the calculation
-#
-# Inspect the range of the displayed values in each column. The minimum and maximum may belong to different rows.
-
-# %%
-display(view.agg(['min','max']).round(4))
-
 # ### Method notes
 #
 # **`mean`**  The arithmetic mean divides the sum by the number of included observations. Keep an eye on which axis or group is being reduced. Missing-value conventions differ between array and table methods. Report the contributing count.
@@ -268,13 +231,6 @@ plt.show()
 # Compare **Validation accuracy** at smoothing settings **0.01** and **0.1**. The displayed values are 0.7603 and 0.7657.
 #
 # With one extra count per possible state a clue seen zero times in ten recipes receives 1/12. Heavy smoothing pulls all ingredient probabilities toward half and can erase useful distinctions.
-# ### Check the calculation
-#
-# Find where each series reaches its highest displayed value. A high value may represent a cost, so decide which direction is desirable.
-
-# %%
-print(view.idxmax())
-
 # ### Method notes
 #
 # **`fit`**  This is where the estimator learns. Read the arguments before looking at the score. Inputs belong in X, and a supervised estimator also needs the matching targets in y. The fitted object holds learned quantities. Calling fit again usually replaces the previous fit. Give candidates separate objects when comparing them.
@@ -332,13 +288,6 @@ plt.show()
 # At **.001** on the c axis, read **Training** as 0.7327 and **Validation** as 0.7138.
 #
 # LinearSVC learns a score for each class against the rest. The strongest score wins. The gap between leading scores is useful for inspecting ambiguity, but a margin of 0.8 does not mean 80 percent confidence.
-# ### Check the calculation
-#
-# Inspect the last two rows. These are selected by position. Check how the source table was ordered before treating them as the latest observations.
-
-# %%
-display(view.tail(2).round(3))
-
 # **Check yourself.** Should the largest C always win?
 #
 # **Reasoning.** No. It can spend flexibility on idiosyncratic training labels.
@@ -392,16 +341,6 @@ plt.show()
 # At **.1** on the gamma axis, read **Training** as 0.9292 and **Validation** as 0.7478.
 #
 # The smaller sample keeps this demonstration quick. Compare gamma settings within the chart. A fair contest with the earlier estimators requires retraining them on the same rows and giving each a comparable tuning budget.
-# ### Check the calculation
-#
-# Read the simple column averages. Each plotted row receives equal weight regardless of how many observations it represents.
-
-# %%
-print(view.mean().round(4))
-
-# ### Method notes
-#
-# **`SVC`**  The classifier can combine a curved similarity rule with support vectors. C governs the cost of margin violations. With an RBF kernel gamma determines how local a case’s influence is. A raw decision score is a signed margin-style quantity. Probability estimates require an additional calibration procedure.
 # **Check yourself.** How many pairwise contests arise for five cuisines?
 #
 # **Reasoning.** Ten. Each pair appears once.
@@ -455,196 +394,13 @@ plt.show()
 # At **chinese** on the collection axis, read **Bayes** as 0.8359 and **Margin** as 0.8256.
 #
 # Investigate errors using ingredient lists and feedback from cooks. Source labels are simplified and the recipes have already been cleaned and balanced upstream. These test results describe this file alone.
-# ### Check the calculation
-#
-# Look at the last row in isolation and reconstruct its position on the chart.
-
-# %%
-print(view.iloc[-1].round(4))
-
 # ### Method notes
 #
 # **`predict`**  A prediction requires the fields used in training, in the same units and order. The returned sequence follows the incoming row order. Attach a stable identifier before sorting anything. For regression the output is usually a number in target units. For classification it is a label drawn from the classes observed during fitting.
 # **Check yourself.** What should the app do for a mixed recipe?
 #
 # **Reasoning.** Allow several suggestions or manual entry. Keep the user in control of the description.
-# ## 09 · Compare the same observations
-# Compare the two frozen recipe classifiers. Every original shelf receives a separate report. A zero means the recipe returned to the supplied collection. A one means the suggestion differed.
-#
-# The unit on the report is **incorrect suggestions per recipe**. Call the current arrangement A and the proposed alternative B. Lower cost is better. To compare them fairly, retain both outcomes on the same row. An easy case should help both methods, and a difficult case should challenge both. Comparing A on an ordinary Monday and B during a disruption would mix a change of method with a change of workload.
-#
-# We will subtract B from A. A positive number means the proposed change saves something. A negative number means it makes this case worse. This convention is easy to reverse by accident, so check the first observation by hand before showing the result to a manager.
-
-# %%
-d = B.copy()
-truth_case = b.to_numpy()
-p0 = models["Bayes"].predict(B)
-p1 = models["Margin"].predict(B)
-before_cost = np.asarray((truth_case != p0).astype(int), dtype=float)
-after_cost = np.asarray((truth_case != p1).astype(int), dtype=float)
-print(len(before_cost), len(after_cost))
-
-
-# %%
-paired = pd.DataFrame(
-    {"A": before_cost, "B": after_cost, "group": np.asarray(truth_case)}
-)
-assert paired.notna().all().all()
-display(paired.head())
-
-
-# %%
-paired["saving"] = paired.A - paired.B
-display(paired.head(1))
-
-
-# %%
-print(paired[["A", "B", "saving"]].mean())
-
-
-# %%
-print(
-    "Reconciled",
-    np.isclose(paired.saving.mean(), paired.A.mean() - paired.B.mean()),
-)
-
-# The average difference should equal the difference between the averages when every row appears once on each side with equal weight. Passing that identity alone cannot detect a shuffled prediction column. Record order and identifiers matter because every later claim about winners and losers depends on correct pairing.
-# ## 10 · Look beyond the average
-# Ask five people to share a change worth a total of ten units. Everyone might gain two. Alternatively, one person might gain thirty and the other four lose five each. Both stories have the same mean. Only the second needs an explanation of who carries the loss. Classify rows as improvements, ties or deteriorations. A tiny tolerance stops numerical rounding from turning a tie into an apparent win.
-#
-# The median describes the middle observation after sorting. A mean well above the median suggests that the largest improvements deserve inspection. When most cases tie, the median can stay at zero even as the total changes. The largest gain and loss are useful starting points for investigation. They are poor estimates of what every customer should expect.
-
-# %%
-paired["change"] = np.select(
-    [paired.saving > 1e-8, paired.saving < -1e-8],
-    ["Better", "Worse"],
-    default="Tie",
-)
-print(paired.change.value_counts())
-
-
-# %%
-display(paired.saving.quantile([0, 0.1, 0.5, 0.9, 1]))
-
-
-# %%
-display(paired.nlargest(3, "saving"))
-
-
-# %%
-display(paired.nsmallest(3, "saving"))
-
-
-# %%
-counts = paired.change.value_counts().reindex(
-    ["Better", "Tie", "Worse"], fill_value=0
-)
-fig, ax = plt.subplots(figsize=(7, 2.6), layout="constrained")
-bars = ax.barh(counts.index, counts, color=["#00695c", "#82918f", "#b34b19"])
-ax.bar_label(bars)
-ax.set_xlabel("Paired observations")
-ax.margins(x=0.13)
-plt.show()
-
-# When recall improves for a large cuisine and drops in another collection the overall number can be misleading. Inspect the smaller collection separately and ask cooks about ambiguous labels. Try covering the totals and reading only the three bars. What conclusion would you draw? Now recover the sizes of gains and losses. Explain why a majority vote over cases need not agree with the total saving.
-# ## 11 · Who carries the downside?
-# A team may accept a small average loss in exchange for more consistent service to a group exposed to larger harms. Another may need a clear minimum improvement in every group before rollout. State the rule before seeing the breakdown. Choose a column already meaningful in the case and check both average and total. They answer different management questions.
-#
-# An average gives a sense of typical exposure for someone in that group. A total gives an indication of how much that group contributes to the portfolio result. A small group can experience the largest deterioration per person and still leave barely a mark on the total. Keep groups with few examples visible and resist precise claims about them.
-
-# %%
-summary = paired.groupby("group").saving.agg(["size", "mean", "sum"])
-display(summary)
-
-
-# %%
-print("Rows accounted for", summary["size"].sum() == len(paired))
-
-
-# %%
-print("Equal group weights", summary["mean"].mean())
-
-
-# %%
-print("Observed mix", np.average(summary["mean"], weights=summary["size"]))
-
-
-# %%
-fig, ax = plt.subplots(figsize=(8, 3.5), layout="constrained")
-ax.barh(
-    summary.index.astype(str),
-    summary["mean"],
-    color=np.where(summary["mean"] >= 0, "#00695c", "#b34b19"),
-)
-ax.axvline(0, color="#273847")
-ax.set_xlabel("Mean saving in incorrect suggestions per recipe")
-plt.show()
-
-# The weighted calculation should reproduce the overall mean. The equally weighted calculation describes a hypothetical mix where every group contributes equally. Neither automatically represents next month. Ask operations for a forecast of the incoming mix and test a proposal under both ordinary and difficult conditions.
-# ## 12 · Could a few observations change the story?
-# Imagine drawing the same number of cases from this file with replacement. Some appear twice, some disappear. Keep the comparison between A and B intact by sampling complete differences. Calculate their average. Repeating this exercise creates a bootstrap distribution. Its spread shows how sensitive this summary is to the particular observations represented in the file.
-#
-# The fitted models stay fixed. We are not repeating training, choosing new settings or simulating new competitors. A narrow range cannot repair leakage or biased selection. If several rows describe the same person or week, sample those independent units together for a serious analysis. A class demonstration on individual rows is only a first check.
-#
-# Use the middle ninety percent of simulated means as a descriptive sensitivity range. A range that crosses zero allows reversals under these resampled mixes. A range entirely on one side still leaves the practical question of how large an improvement would justify the change.
-
-# %%
-gains = paired.saving.to_numpy()
-draw_rng = np.random.default_rng(42)
-print(draw_rng.choice(gains, size=5))
-
-
-# %%
-draws = np.array(
-    [
-        draw_rng.choice(gains, size=len(gains), replace=True).mean()
-        for _ in range(1000)
-    ]
-)
-print(draws[:5])
-
-
-# %%
-limits = np.quantile(draws, [0.05, 0.5, 0.95])
-print(limits)
-
-
-# %%
-print("Resampled means below zero", sum(draws < 0))
-
-
-# %%
-fig, ax = plt.subplots(figsize=(8, 3), layout="constrained")
-ax.hist(draws, bins=22, color="#00695c")
-ax.axvline(0, ls="--", color="#b34b19", label="No improvement")
-ax.axvline(gains.mean(), color="#373584", label="Recorded mean")
-ax.set(xlabel="Mean paired saving", ylabel="Resamples")
-ax.legend(frameon=False)
-plt.show()
-
-
-# %%
-print("Largest absolute difference", np.abs(gains).max())
-
-
-# %%
-print(
-    "Average without largest absolute case",
-    np.delete(gains, np.argmax(abs(gains))).mean(),
-)
-
-
-# %%
-print(
-    "Reversal check",
-    np.sign(gains.mean())
-    != np.sign(np.delete(gains, np.argmax(abs(gains))).mean()),
-)
-
-# Removing one influential record is a sensitivity question. The original result remains the primary comparison unless the underlying observation is demonstrably wrong. If a sign turns on one example, retrieve that example, document what happened and request another period before making an expensive commitment.
-#
-# **Brief the room.** Draw a horizontal line at zero and mark the recorded mean and both ends of the resampling range. Explain what uncertainty this drawing leaves out. Name a condition under which you would deliberately choose the method with the higher recorded cost.
-# ## 13 · The cinema commission
+# ## 09 · Extension · The cinema commission
 # Move from ingredient switches to continuous measurements. Test whether a curved boundary can flag a difficult combination of ticket price, buzz and advance sales. The venue runs one screening of each of three film categories every day. Each auditorium has 160 seats. The manager must plan before the doors open. Advance reservations, posted ticket price, a pre-show rating and weekend status are available. Final occupancy is the answer. The busy flag is calculated from that answer at 110 seats. Both would leak the future if used as predictors.
 
 # %%
@@ -707,7 +463,7 @@ print(view.idxmin())
 # **Check yourself.** Would you group different films shown on the same day into different random partitions?
 #
 # **Reasoning.** Avoid it. They share a calendar and may share outside shocks. We hold out whole dates in order.
-# ## 14 · Agree on a fair comparison
+# ## 10 · Extension · Agree on a fair comparison
 # The first eighteen weeks form a training period. The next six are the rehearsal. The last six are held back for audit. A manager already knows some screenings fall on a weekend. An inexpensive alternative is to look up the average outcome for the same kind of day. Build that lookup with the training period alone. A challenger must improve on something this simple to justify its support costs.
 
 # %%
@@ -760,7 +516,7 @@ print(view.shape)
 # **Check yourself.** Can the weekly averages agree while every individual forecast is wrong?
 #
 # **Reasoning.** Yes. High and low errors can offset. Rearranging predictions across shows preserves the weekly mean.
-# ## 15 · Rehearse the settings
+# ## 11 · Extension · Rehearse the settings
 # Change one choice at a time. Here that choice is c. Each candidate receives the same training examples and the same rehearsal dates. A fresh estimator prevents information from one trial spilling into the next. Square the difference between probability and the zero-or-one busy flag. This Brier score rewards honest probability estimates. A prediction of 0.8 costs 0.04 when the room is busy and 0.64 otherwise.
 
 # %%
@@ -839,7 +595,7 @@ display(view.iloc[[0,-1]].round(3))
 # **Check yourself.** Why might the top two settings change places next month?
 #
 # **Reasoning.** Each is being judged on a limited number of programme weeks. A holiday or a surprise success can change their ranking.
-# ## 16 · Put one forecast on the desk
+# ## 12 · Extension · Put one forecast on the desk
 # The venue proposes c of 1 as a fixed demonstration policy. It was specified before ranking the candidates and need not win the rehearsal. Keep that proposal unchanged for the audit. First read six consecutive shows. Identify the largest disagreement and explain what a manager would have seen at the time. A record number is an identifier here. It carries no legitimate information about popularity.
 
 # %%
@@ -895,7 +651,7 @@ print(view.iloc[:,0].round(3))
 # **Check yourself.** What should a supervisor record when overriding the forecast?
 #
 # **Reasoning.** Keep the original number, revised decision, timestamp and reason. Later outcomes can then inform both policies.
-# ## 17 · Open the final six weeks
+# ## 13 · Extension · Open the final six weeks
 # Keep the previous model and the simple rule frozen. Group their losses by programme. An attractive venue-wide result might conceal an unworkable service for families. Conversely, an expensive intervention across all auditoriums might be unnecessary if the problem is confined to one audience. Use the same loss rule for the reference and challenger.
 
 # %%
@@ -946,7 +702,7 @@ print(view.index.tolist())
 # **Check yourself.** Can a poor result be deleted because the rival cinema opened?
 #
 # **Reasoning.** It describes exactly the environment the business now faces. Report it and define a new trial if conditions warrant a change.
-# ## 18 · Stress the business case
+# ## 14 · Extension · Stress the business case
 # Imagine a manager who can absorb idle capacity but faces escalating complaints when too few resources are available. Keep the forecasts fixed. Increase the charge for underestimating demand. The comparison is about the consequences of the policy. Changing a price in this calculation does not change the history of the screenings.
 
 # %%
@@ -1006,7 +762,7 @@ display(view.round(2).T)
 # **Check yourself.** What could make these straight lines inappropriate?
 #
 # **Reasoning.** Overtime bands, fixed shift lengths and penalties that jump after the first serious incident all create nonlinear costs.
-# ## 19 · Cross-examine the result
+# ## 15 · Extension · Cross-examine the result
 # The finance director asks whether the result depends on one unusually good week. Remove one complete audit week at a time and recalculate the advantage of the candidate. Positive values mean the proposed method has lower average loss. Removing an entire week keeps the weekday mix balanced. It also treats shows sharing the same dates as a group.
 
 # %%
@@ -1060,206 +816,7 @@ print(view.max().round(3))
 # **Check yourself.** What would make a stronger replication?
 #
 # **Reasoning.** Freeze the procedure, collect another programme cycle at a comparable venue and agree on a minimum operational improvement before viewing results.
-# ## 20 · Worked lab · Text classification and TF-IDF
-# Work from this independent setup. The examples reconstruct their data or load a teaching dataset inside the notebook. Earlier experiments may have used different sample sizes or operating costs. Keep the case boundaries visible in your notes.
-# ### How a model reads a guest review
-#
-# A manager cares whether an employee should follow up. That differs from asking whether the guest sounded happy. A guest can praise the staff and still report a broken lock. Write the label definition before collecting examples. Give two reviewers the same ambiguous messages and investigate disagreements. Even a very powerful classifier cannot reliably learn an inconsistently defined request.
-#
-# ### From words to coordinates
-#
-# A document is one review. The corpus is the collection. Tokenisation splits text into units such as words. A vocabulary gives each recognised token a column. A bag of words stores counts and discards order. Imagine columns clean, room and dirty. “clean room” becomes (1,1,0). “dirty room” becomes (0,1,1). The shared column helps establish topic but cannot distinguish the two labels.
-#
-# Most rows contain zeros because a short comment uses very few words from the full vocabulary. Sparse storage remembers only the nonzero entries and their positions. This is why a linear classifier can work with thousands of possible word features even on a modest laptop.
-#
-# ### Weighting and classification solve different problems
-#
-# TF-IDF boosts terms that recur within a document but occur in relatively few documents. In the training set, clean occurs in one of 20 reviews and room in two. Before normalisation their weights in “clean room” are about 3.35 and 2.95. Divide by the length of that two-number vector, about 4.46, to get approximately 0.75 and 0.66. Normalisation reduces the advantage a long comment might get simply from containing more words.
-#
-# Logistic regression then learns one signed coefficient per token. The score adds the intercept and the products of the document weights and the learned coefficients. A rare guest name might receive a high TF-IDF value without being useful for follow-up. Remove personal details before modelling.
-#
-# ### What gets lost?
-#
-# “Not clean” and “clean” can look identical if the first word never appeared in the training vocabulary. Removing common words carelessly can also erase negation. A bigram preserves two neighbouring words as one feature. This can separate “not clean” from “very clean”, but requires examples and creates more columns. Contextual models can represent word meaning in a sentence, yet still require independent checks on local languages, sarcasm and mixed opinions.
-#
-# **Manager’s test.** If a guest writes only unfamiliar words, a linear model sees a zero vector and falls back to its intercept. Route such cases to review. Track false negatives separately for serious service failures. Six hand-picked probes demonstrate failure modes. They cannot justify an accuracy claim about all hotel reviews.
-
-# %%
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-praise = ["clean room","great service","friendly staff","very quiet","food arrived hot",
-          "helpful desk","fresh towels","loved the pool","perfect stay","quick check in"]
-issues = ["dirty room","slow service","rude staff","very noisy","food arrived cold",
-          "unhelpful desk","missing towels","pool closed","bad stay","long check in"]
-probe = ["not clean","not very quiet","great lobby but dirty room",
-         "staff were not rude","pool closed again","loved the friendly staff"]
-df = pd.DataFrame({"text":praise+issues+probe,"complaint":[0]*10+[1]*10+[1,1,1,0,1,0]})
-print(df.head().to_string(index=False))
-
-# ### 01 / Define the label
-# We want follow-up requests, even when part of a comment is positive. The first twenty hand-labelled comments teach a toy classifier. Six deliberately difficult probes test its behaviour. They cannot estimate production accuracy.
-
-# %%
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-train, probe = df.iloc[:20], df.iloc[20:].copy()
-print(probe)
-
-# ### Inspect a tiny vocabulary
-#
-# |Term|Documents containing term out of 20|Smoothed IDF|
-# |---|---|---|
-# |room|2|2.95|
-# |clean|1|3.35|
-# |not|0|Excluded|
-#
-# These are the raw inverse-frequency factors before row normalisation. Inspect the signs of the fitted coefficients separately. A high IDF indicates rarity, not sentiment.
-# ### 02 / Turn words into features
-# Term frequency counts occurrences. Inverse document frequency reduces the weight of terms found in many documents. The default smoothed IDF is 1 + log((1 + documents)/(1 + documents containing the word)). Rows are then normalised. Fit the vocabulary on training text alone.
-
-# %%
-model = make_pipeline(TfidfVectorizer(),LogisticRegression())
-model.fit(train.text,train.complaint)
-words = model[0].get_feature_names_out()
-weights = pd.Series(model[1].coef_[0],index=words).sort_values()
-print("Is not in vocabulary?", "not" in words)
-pd.concat([weights.head(5),weights.tail(5)]).plot.barh(color="#39499B")
-plt.xlabel("Coefficient towards complaint")
-plt.title("Signals learned from twenty messages")
-plt.tight_layout()
-plt.show()
-
-# A word with a positive coefficient pushes the score towards complaint. A coefficient near zero may indicate that both categories use the same word.
-# ### 03 / Read every error
-
-# %%
-probe["risk"] = model.predict_proba(probe.text)[:,1]
-probe["predicted"] = model.predict(probe.text)
-print(probe.round(3).to_string(index=False))
-print("Identical vectors", (model[0].transform(["clean"])!=model[0].transform(["not clean"])).nnz==0)
-
-# The training examples never contain “not”. A clean room and a room that is not clean have identical vectors. Bigrams such as “not clean” can capture context only when examples of those phrases appear during fitting. Route uncertain messages for human review and exclude personal identifiers before collecting new training material.
-# ### In class · 15 minutes
-# Write eight new training messages in matched positive and negative pairs. Keep six fresh probes separate. Compare unigrams and bigrams. Present one error involving negation and one involving mixed sentiment.
-#
-# **Exit question** · Why does the model miss “not clean”? Choose between “The vocabulary excludes not” and “TF-IDF always reverses negation”. Defend your answer before checking the interactive reader.
-# ### Method notes
-#
-# **`LogisticRegression`**  The word regression refers to fitting the underlying score. The estimator produces class probabilities and class decisions. Its default regularisation discourages very large coefficients. C controls the inverse strength of that penalty. max_iter is a limit for the numerical solver. Increasing it can help convergence but does not add new evidence.
-#
-# **`sort_values`**  Supply the ordering columns in priority order, with a direction for each. Choose a deterministic tie-breaker when selecting a top group. Retain original identifiers while rearranging rows for display.
-#
-# **`concat`**  Concatenation aligns the other axis by its labels. Check column names and types before stacking rows. A source identifier can distinguish original offsets after the combined table receives a new index.
-#
-# **`transform`**  Read this as applying a stored rule. A scaler returns rescaled measurements. A text vectorizer returns known-token columns. For a fitted K-means object the columns are distances to the learned centres. Consult the transformation being used before interpreting a number as an original business measurement.
-# ## 21 · Compare methods · Nearest neighbours
-# How would a nearest-recipe approach justify the same suggestion?
-#
-# Use this companion case from M06 to compare assumptions. Identify one idea that transfers to the opening decision and one that would give a misleading answer. The exercise uses its own sample and operating assumptions.
-# ### Classification by resemblance
-#
-# A reservation arrives with 30 days of advance notice and four nights booked. Ask the team to find similar past guests. Each similar guest supplies an observed result. K-nearest neighbours turns this intuition into a procedure. Store the training rows, measure the distance from the new row to each one, rank the distances, select the first k and take a vote. Most work happens at prediction time, so storing many guests can make live predictions slow.
-#
-# ### Construct the neighbourhood
-#
-# Imagine plotting advance notice horizontally and nights vertically. To reach a booking at (33, 8) from (30, 4), walk three units across and four up. The straight-line distance is the square root of 3² + 4², or five. Manhattan distance adds the absolute moves, giving seven. Both depend on units. Treating one day as equivalent to one night is a decision about what similarity means.
-#
-# Standardisation subtracts each training mean and divides by its training standard deviation. When calculating a difference, the means cancel. If the training spread is 30 days and two nights, a change of ten days contributes a third of a standard deviation and a change of four nights contributes two. That can reverse the nearest neighbour. Reuse the same scale for future guests.
-#
-# ### Why the map has boundaries
-#
-# Imagine sliding a new booking across the map. As long as its nearest neighbours remain the same, its vote stays unchanged. When a different point enters the neighbourhood, the vote can jump. With k = 1 every training point owns a region. This flexibility can follow noise. With k equal to all bookings, every guest receives the same majority prediction. Between these extremes, select k on validation data.
-#
-# A vote of four cancellations among five neighbours gives 0.8 for that neighbourhood. The result can be unstable when there are few examples. An alternative gives closer guests more weight. If several identical records carry different labels, distance alone cannot separate them. Investigate omitted drivers such as prepaid status.
-#
-# **Test your intuition.** Add a random customer ID as a numerical input. Large ID differences can overwhelm the legitimate distance. Scaling the ID still adds meaningless variation. Choose useful features before standardising. In many dimensions it also becomes harder to find genuinely close examples. M10 explores feature compression.
-
-# %%
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-rng = np.random.default_rng(85)
-lead = rng.integers(1,121,1000)
-prepaid = rng.binomial(1,.46,1000)
-nights = rng.integers(1,9,1000)
-z = -2.4 + .029*lead - 1.2*prepaid + .7*(nights>5)
-df = pd.DataFrame(dict(lead=lead,prepaid=prepaid,nights=nights,
-                       cancelled=rng.binomial(1,1/(1+np.exp(-z)))))
-print(df.head().to_string(index=False))
-
-# ### 01 / Vote by distance
-# For two features, Euclidean distance is the square root of the sum of squared differences. Each of the k closest labelled examples votes. The largest vote wins. Compare a query at 30 days and four nights with two alternatives.
-
-# %%
-query = np.array([30,4])
-others = np.array([[31,8],[40,4]])
-print("Raw distances",np.linalg.norm(others-query,axis=1))
-print("In months",np.linalg.norm((others-query)/[30,1],axis=1))
-
-# A change of units flips the nearest booking. Dividing differences by the training standard deviations makes both dimensions comparable. Equal scale still leaves a modelling choice about relevance.
-# ### Count a neighbourhood vote
-#
-# |Neighbour rank|Class|Votes for cancellation so far|
-# |---|---|---|
-# |1|Stay|0 of 1|
-# |2|Cancel|1 of 2|
-# |3|Cancel|2 of 3|
-#
-# This illustrative guest changes from Stay at k = 1 to Cancel at k = 3. For an even k, ties need a rule. Larger k can also blend dissimilar guests.
-# ### 02 / Plot the regions
-# Fit to 600 bookings. The background approximates the predicted probability of cancellation over a grid. Horizontal position represents lead time. Small k can follow individual labels too closely.
-
-# %%
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
-X = df[["lead","nights"]].to_numpy()
-y = df.cancelled.to_numpy()
-a,b = np.meshgrid(np.arange(1,121),np.arange(1,9))
-grid = np.c_[a.ravel(),b.ravel()]
-fig,axes = plt.subplots(1,3,figsize=(11,3))
-for ax,label,clf in zip(axes,["Raw 9","Scaled 9","Scaled 51"],
-    [KNeighborsClassifier(9),make_pipeline(StandardScaler(),KNeighborsClassifier(9)),
-     make_pipeline(StandardScaler(),KNeighborsClassifier(51))]):
-    clf.fit(X[:600],y[:600])
-    p = clf.predict_proba(grid)[:,1].reshape(a.shape)
-    im = ax.pcolormesh(a,b,p,cmap="Blues",vmin=0,vmax=1,shading="nearest")
-    ax.set(title=label,xlabel="Lead days")
-    print(label,round(clf.score(X[600:800],y[600:800]),3))
-axes[0].set_ylabel("Nights")
-fig.colorbar(im,ax=axes,label="Cancellation vote share")
-plt.show()
-
-# ### 03 / Inspect an individual vote
-
-# %%
-dist,indices = clf[-1].kneighbors(clf[0].transform([query]))
-print(df.iloc[indices[0][:5]][["lead","nights","cancelled"]])
-print("Full vote",y[indices[0]].mean())
-
-# The last model uses 51 votes, even though the preview displays five. Smoother regions can hide local patterns. Compare against the majority baseline before arguing for extra complexity.
-# ### In class · 15 minutes
-# Act as five bookings. Hold a vote using k = 1, 3 and 5. Then test these values on the validation set with and without scaling. Identify a prediction that switches.
-#
-# **Exit question** · What changes when days become months? Choose between “Raw distance weights” and “The observed outcome”. Defend your answer before checking the interactive reader.
-# ### Method notes
-#
-# **`default_rng`**  This constructs a generator with its own internal state. A seed allows the sequence to be recreated. Keep the same input draws across competing policies when you want the observed difference to reflect the policies alone.
-#
-# **`binomial`**  One draw is a count of successes in a fixed number of trials at a specified probability. A size argument repeats that experiment. Verify the simulated mean against the product of trial count and probability before exploring extremes.
-#
-# **`array`**  A regular numeric array stores a common element type and shape. Mixed input can promote integers to floating point or even text. Inspect shape and dtype at the boundary where records become measurements.
-#
-# **`arange`**  Specify start, excluded stop and step in that order. With noninteger increments the representation of the end can be surprising. Choose linspace when the exact number of samples is the main requirement.
-#
-# **`ravel`**  A flattened array can be a view. The default traversal reads across the last axis first. Keep the original shape and traversal convention with saved features so a future reader can reconstruct the image.
-#
-# **`KNeighborsClassifier`**  Fitting stores the reference examples. Scoring looks up n_neighbors nearby rows and combines their votes. Scaling, distance and weighting determine who gets a say. The prediction service needs access to the reference set, so response time and storage often grow with the training collection.
-#
-# **`reshape`**  The new dimensions must multiply to the original number of entries. The single inferred dimension is written as −1. A successful reshape proves a size constraint, but only the source order can establish the meaning of the new coordinates.
-# ## 22 · Independent management brief
+# ## 16 · Independent management brief
 # Choose two overlapping cuisines. Identify a common ingredient and a rare one. Show how one ingredient changes the prior and compare Bayes with a support vector boundary on the same remaining rows.
 #
 # ### Prepare a two-minute recommendation
@@ -1279,36 +836,36 @@ print("Full vote",y[indices[0]].mean())
 # Compute training frequencies with smoothing and report both priors before adding evidence. Inspect discordant cases with the ingredient list visible. If either label is plausible, count the edit burden and test a short list of suggestions alongside top-one recall.
 #
 # **Return to your first call.** A cuisine label reflects a collection’s conventions. Cross-cultural dishes can have several legitimate descriptions. Explain whether your recommendation changed and name the specific result that influenced it.
-# ## 23 · Method index
-# |Method|First note|
+# **Compare with another method.** How would a nearest-recipe approach justify the same suggestion? Explore [Nearest neighbours](https://businessanalyticslab.github.io/mlpa/guides/M06.html).
+# ## 17 · Method index
+#
+# |Method|First use|
 # |---|---|
-# |`agg`|Section 04|
-# |`append`|Section 15|
-# |`arange`|Section 21|
-# |`array`|Section 21|
-# |`astype`|Section 18|
-# |`between`|Section 13|
-# |`binomial`|Section 21|
-# |`concat`|Section 20|
-# |`default_rng`|Section 21|
+# |`append`|Section 11|
+# |`astype`|Section 14|
+# |`bar`|Section 03|
+# |`between`|Section 09|
+# |`DataFrame`|Section 03|
+# |`describe`|Section 02|
+# |`duplicated`|Section 02|
 # |`fit`|Section 05|
-# |`get_dummies`|Section 13|
+# |`get_dummies`|Section 09|
 # |`groupby`|Section 04|
 # |`idxmax`|Section 04|
-# |`idxmin`|Section 13|
-# |`KNeighborsClassifier`|Section 21|
-# |`LogisticRegression`|Section 20|
-# |`make_pipeline`|Section 15|
-# |`map`|Section 05|
+# |`idxmin`|Section 09|
+# |`isna`|Section 02|
+# |`items`|Section 08|
+# |`legend`|Section 03|
+# |`make_pipeline`|Section 11|
 # |`mean`|Section 04|
+# |`plot`|Section 06|
 # |`predict`|Section 08|
-# |`predict_proba`|Section 15|
-# |`ravel`|Section 21|
-# |`reshape`|Section 21|
+# |`predict_proba`|Section 11|
+# |`read_csv`|Section 01|
 # |`score`|Section 05|
-# |`sort_values`|Section 20|
-# |`StandardScaler`|Section 15|
+# |`Series`|Section 11|
+# |`StandardScaler`|Section 11|
+# |`subplots`|Section 03|
 # |`SVC`|Section 07|
 # |`train_test_split`|Section 03|
-# |`transform`|Section 20|
 # |`value_counts`|Section 03|

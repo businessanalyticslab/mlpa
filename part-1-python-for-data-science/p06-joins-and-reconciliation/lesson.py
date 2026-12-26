@@ -4,6 +4,26 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P06.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/practice.ipynb)
 # # P06 · Data preparation and joins
 #
+# ### How does one sale become two?
+#
+# A till records two cups of product A. A price sheet lists A twice at ₹30. Guess the reported revenue after a simple join.
+
+# %%
+import pandas as pd
+
+till = pd.DataFrame({"sku": ["A"], "qty": [2]})
+prices = pd.DataFrame({"sku": ["A", "A"], "price": [30, 30]})
+joined = till.merge(prices, on="sku")
+print(joined, (joined.qty * joined.price).sum())
+
+# One till line matches twice. The report doubles ₹60 to ₹120 even though the two quoted prices agree. Check the relationship between the tables before trusting a grand total.
+#
+# **Check yourself.** What if the duplicate prices differ?
+#
+# **Reasoning.** Hold the line for review. An effective date or authorised price list must determine which price applies.
+# ![Does each line have one valid price? Yes — Check the result. No — Isolate the mismatch.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P06.png)
+# ### The full case
+#
 # A six-line till file turns into nine lines when prices are added. How can the report look financially plausible while every product comparison is unreliable?
 #
 # ### Before you begin
@@ -24,6 +44,11 @@ from IPython.display import display
 # |4|19–24|Release an extract|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p06-joins-and-reconciliation/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p06-joins-and-reconciliation/lesson.py)
 # ## 01 · Understand the source contract
 #
 # A ledger records transactions. A product table records attributes about the products sold. Decide which table sets the number of rows in the report. The requirement here is one output for each recorded line, including reversals. A full receipt can contain several products.
@@ -801,7 +826,7 @@ plt.show()
 # | 4 | 12 | 3 |
 # | 6 | 18 | 3 |
 #
-# Between settings 1 and 3, **output a rows** changes by +6.000 and **source a rows** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 1 and 3, **output a rows** changes by +6.000 and **source a rows** by +0.000.
 #
 # A third quotation creates three more output records. The extra records contain real identifiers, so a visual scan of only the first line can look convincing. Always count the occurrences of each original line identifier after attaching attributes.
 #
@@ -858,7 +883,7 @@ plt.show()
 # | 75 | 360 | 330 |
 # | 150 | 360 | 480 |
 #
-# Between settings 45 and 55, **broken subtotal** changes by +0.000 and **reconciled net** by +20.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 45 and 55, **broken subtotal** changes by +0.000 and **reconciled net** by +20.000.
 #
 # The broken subtotal stays fixed because the omitted line never participates in it. At ₹90 the two errors cancel exactly and the grand total looks perfect. The report still attributes the wrong amounts to products and dates. A balanced aggregate is necessary but insufficient.
 #
@@ -912,7 +937,7 @@ plt.show()
 # | 5 | 4 | 14 |
 # | 9 | 0 | 18 |
 #
-# Between settings 0 and 2, **net units** changes by -2.000 and **handled units** by +2.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 0 and 2, **net units** changes by -2.000 and **handled units** by +2.000.
 #
 # A return reduces net sales by one and adds one handling task. Taking absolute values before computing revenue would incorrectly treat the refund as another sale. Dropping negative entries entirely would overstate net sales and understate work at the same time.
 #
@@ -972,7 +997,7 @@ plt.show()
 # | 34 | 184 | 204 |
 # | 45 | 195 | 270 |
 #
-# Between settings 32 and 34, **historical valuation** changes by +2.000 and **latest price only** by +12.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 32 and 34, **historical valuation** changes by +2.000 and **latest price only** by +12.000.
 #
 # The error behaves differently for price rises and price cuts. Each rupee of change affects only one unit under historical valuation, while the incorrect calculation applies it six times. A current price file can be useful for planning but cannot reconstruct a historical invoice on its own.
 #
@@ -1028,7 +1053,7 @@ plt.show()
 # | 13 | 83 | 23 |
 # | 24 | 138 | 23 |
 #
-# Between settings 11 and 13, **converted pieces** changes by +10.000 and **raw amounts** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 11 and 13, **converted pieces** changes by +10.000 and **raw amounts** by +0.000.
 #
 # The raw total of 23 has no single unit until a convention is applied. At twelve pieces per carton the correct total is 78 pieces. A simple range rule might accept both totals, which is why a unit check belongs beside type and missing-value checks.
 #
@@ -1089,7 +1114,7 @@ plt.show()
 # | 10 | 66.6667 | 37.5 |
 # | 18 | 66.6667 | 25 |
 #
-# Between settings 3 and 5, **stays matched (%)** changes by +0.000 and **nights matched (%)** by -12.121. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 3 and 5, **stays matched (%)** changes by +0.000 and **nights matched (%)** by -12.121.
 #
 # The count-based indicator never changes. A long unresolved booking can dominate the nights that cannot be allocated. A loyalty desk may care about distinct visitors, while a finance team needs the amount at risk. Present the denominator next to each coverage measure.
 #
@@ -1127,7 +1152,7 @@ df = pd.DataFrame({"ticket":[11,11,12,13,14,15], "day":[2,2,2,3,3,4],
                    "sku":list("ABACBA"), "units":[2,1,3,2,-1,1]})
 print(df.head().to_string(index=False))
 
-# ### 01 / Identify the grain
+# ### Identify the grain
 # Each ticket can contain multiple products. Each product should have exactly one price for this period. A negative quantity reverses a previous sale. Treating it as positive invents revenue.
 
 # %%
@@ -1145,7 +1170,7 @@ print(prices[prices.duplicated("sku",keep=False)])
 # |Validated join|2|60|
 #
 # The second match adds a fictitious ₹60 without adding a customer. Draw one arrow per match to see why.
-# ### 02 / Watch one row multiply
+# ### Watch one row multiply
 # A left join retains each receipt line. It produces one result per matching price, including duplicates. Product C has no match and receives a missing value. The default sum can silently skip that line.
 
 # %%
@@ -1154,7 +1179,7 @@ print(bad[["ticket","sku","units","price","_merge"]])
 print(len(df),len(bad), (bad.units*bad.price).sum())
 
 # Each A line has two matches. The six A units are counted twice. B sales cancel out and C is missing. ₹360 is a subtotal of a broken join.
-# ### 03 / Repair and reconcile
+# ### Repair and reconcile
 # The price owner confirms that both A rows describe the same offer and C costs ₹50. Remove only exact copies. A conflicting price needs investigation. The many-to-one validation prevents a repeated key on the right.
 
 # %%

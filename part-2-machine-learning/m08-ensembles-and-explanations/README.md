@@ -1,19 +1,14 @@
 # M08 · Forests, boosting and importance
 
-A vendor offers one hundred decision trees. The existing team uses one. Your procurement brief must explain which errors the extra trees can repair and which they might repeat together.
+Five trees estimate 80% risk and four estimate 20%. A supervisor calls this a five-to-four vote. What probability would the forest report?
 
-**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M08.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m08-ensembles-and-explanations/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m08-ensembles-and-explanations/practice.ipynb) · [Classroom lab](https://businessanalyticslab.github.io/mlpa/#M08/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M08.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m08-ensembles-and-explanations/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m08-ensembles-and-explanations/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#M08/lab)
 
-Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
+![Can the next tree start independently?](../../assets/diagrams/M08.png)
 
-## Case data
+## Study files
 
-[bookings.csv](../../data/bookings.csv) · [cinema.csv](../../data/cinema.csv)
-
-```python
-import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/bookings.csv")
-```
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -26,19 +21,15 @@ df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/ma
 7. [Ask what the model relies on](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s07)
 8. [Pay for complexity](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s08)
 9. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s09)
-10. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s10)
-11. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s11)
-12. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s12)
-13. [The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s13)
-14. [Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s14)
-15. [Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s15)
-16. [Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s16)
-17. [Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s17)
-18. [Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s18)
-19. [Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s19)
-20. [Worked lab · Forests, boosting and importance](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s20)
-21. [Compare methods · Decision trees and overfitting](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s21)
-22. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s22)
-23. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s23)
+10. [Worked lab · Forests, boosting and importance](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s10)
+11. [Extension · The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s11) · optional
+12. [Extension · Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s12) · optional
+13. [Extension · Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s13) · optional
+14. [Extension · Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s14) · optional
+15. [Extension · Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s15) · optional
+16. [Extension · Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s16) · optional
+17. [Extension · Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s17) · optional
+18. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s18)
+19. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M08.html#s19)
 
-[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

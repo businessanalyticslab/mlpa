@@ -2,4 +2,4 @@
 
 [Current chapter](../part-2-machine-learning/m13-neural-networks-and-vision) · [Interactive reader](https://businessanalyticslab.github.io/mlpa/#M13)
 
-This folder preserves the pilot URLs.
+This folder mirrors the current lesson and practice files for students with earlier links.

@@ -1,19 +1,14 @@
 # M09 · K-means and RFM
 
-The marketing director has budget for three messages. The analyst has discovered five colourful clusters. Before paying for artwork, decide which distinctions can change an offer and which merely look interesting.
+Six customers bought 1, 2, 3, 8, 9 and 13 times. Put starting flags at 1 and 3. Give a tie to the first flag. Where will the flags move after one round?
 
-**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M09.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/practice.ipynb) · [Classroom lab](https://businessanalyticslab.github.io/mlpa/#M09/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M09.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m09-customer-segmentation/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#M09/lab)
 
-Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
+![Must every shopper get one group?](../../assets/diagrams/M09.png)
 
-## Case data
+## Study files
 
-[retail.csv](../../data/retail.csv) · [cinema.csv](../../data/cinema.csv) · [mall.csv](../../data/mall.csv) · [tracks.csv](../../data/tracks.csv)
-
-```python
-import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/retail.csv")
-```
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -29,19 +24,8 @@ df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/ma
 10. [Let membership overlap](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s10)
 11. [Transfer to a shopping mall](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s11)
 12. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s12)
-13. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s13)
-14. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s14)
-15. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s15)
-16. [Programme a film festival](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s16)
-17. [Change the scale of the map](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s17)
-18. [Separate pictures from assignments](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s18)
-19. [How much detail should survive?](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s19)
-20. [Write a useful group description](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s20)
-21. [Place new shows without moving the map](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s21)
-22. [Test a campaign proposal](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s22)
-23. [Worked lab · K-means and RFM](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s23)
-24. [Compare methods · Principal component analysis](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s24)
-25. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s25)
-26. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s26)
+13. [Worked lab · K-means and RFM](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s13)
+14. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s14)
+15. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M09.html#s15)
 
-[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

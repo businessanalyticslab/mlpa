@@ -2,7 +2,7 @@
 
 **[Open the course](https://businessanalyticslab.github.io/mlpa/)** · [First session](start/) · [Data catalogue](data/) · [Revision guide](resources/) · [Capstone briefs](projects/) · [Offline ZIP](https://github.com/businessanalyticslab/mlpa/archive/refs/heads/main.zip)
 
-Start with a decision. Change a variable in the browser, read the saved output and run your own experiment in Colab. Open a chapter folder for the paired Python scripts. The original P05, M09 and M13 directories preserve published pilot links. Use the two part directories for current lessons.
+Start with a decision. Change a variable in the browser, read the saved output and run your own experiment in Colab. Open a chapter folder for the paired Python scripts. The original P05, M09 and M13 directories mirror the current course files for earlier links.
 
 ## Part I · Python for Data Science
 
@@ -25,7 +25,7 @@ Study each guide in four sessions. Try the browser experiments, run the notebook
 
 ## Part II · Machine Learning and Predictive Decision-Making
 
-Explore the figures before opening the code. The S guides teach the scikit-learn workflow and compare classifiers. Each chapter includes a cinema case and an independent management brief.
+Explore the figures before opening the code. The S guides teach the scikit-learn workflow and compare classifiers. Each chapter ends with an independent management brief. Selected guides include a cinema case for transfer practice.
 
 |Chapter|Visual guide|Colab|Assignment|
 |---|---|---|---|
@@ -53,10 +53,10 @@ Choose a follow-up after the relevant core chapter. X01 extends the music map, X
 
 | Workshop | Case | Colab | Independent work |
 |---|---|---|---|
-| [X01 · Recommendation systems](advanced/x01-film-recommendations/) | [What should we screen next?](https://businessanalyticslab.github.io/mlpa/#X01) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/practice.ipynb) |
-| [X02 · Anomaly detection](advanced/x02-returns-anomaly-detection/) | [Which returns deserve a second look?](https://businessanalyticslab.github.io/mlpa/#X02) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/practice.ipynb) |
-| [X03 · Convolutional neural networks](advanced/x03-convolutional-image-classifier/) | [Can a scanner recognise a shifted shirt?](https://businessanalyticslab.github.io/mlpa/#X03) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/practice.ipynb) |
-| [X04 · Exploration and exploitation](advanced/x04-bandits-and-cafe-offers/) | [Which café special should we try next?](https://businessanalyticslab.github.io/mlpa/#X04) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/practice.ipynb) |
+| [X01 · Recommendation systems](advanced/x01-film-recommendations/) | [What should we screen next?](https://businessanalyticslab.github.io/mlpa/guides/X01.html) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x01-film-recommendations/practice.ipynb) |
+| [X02 · Anomaly detection](advanced/x02-returns-anomaly-detection/) | [Which returns deserve a second look?](https://businessanalyticslab.github.io/mlpa/guides/X02.html) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x02-returns-anomaly-detection/practice.ipynb) |
+| [X03 · Convolutional neural networks](advanced/x03-convolutional-image-classifier/) | [Can a scanner recognise a shifted shirt?](https://businessanalyticslab.github.io/mlpa/guides/X03.html) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/practice.ipynb) |
+| [X04 · Exploration and exploitation](advanced/x04-bandits-and-cafe-offers/) | [Which café special should we try next?](https://businessanalyticslab.github.io/mlpa/guides/X04.html) | [Lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/lesson.ipynb) | [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/practice.ipynb) |
 
 ## Use the course library
 
@@ -82,4 +82,4 @@ orders = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlp
 
 [Motion studies and transcripts](assets/video/) · [Python requirements](requirements.txt). The interactive map uses Plotly.js under the MIT licence. Training results may vary slightly across package versions.
 
-[19 narrated walkthroughs and transcripts](assets/walkthroughs/) · [Compare clustering methods and defend the elbow](https://businessanalyticslab.github.io/mlpa/#M09) · [Calculate and check a gradient](https://businessanalyticslab.github.io/mlpa/#M13)
+[19 narrated walkthroughs and transcripts](assets/walkthroughs/) · [Compare clustering methods and defend the elbow](https://businessanalyticslab.github.io/mlpa/guides/M09.html) · [Calculate and check a gradient](https://businessanalyticslab.github.io/mlpa/guides/M13.html)

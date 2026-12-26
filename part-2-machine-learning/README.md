@@ -1,6 +1,6 @@
 # Machine Learning and Predictive Decision-Making
 
-Explore the figures before opening the code. The S guides teach the scikit-learn workflow and compare classifiers. Each chapter includes a cinema case and an independent management brief.
+Explore the figures before opening the code. The S guides teach the scikit-learn workflow and compare classifiers. Each chapter ends with an independent management brief. Selected guides include a cinema case for transfer practice.
 
 |Chapter|Visual guide|Colab|Assignment|
 |---|---|---|---|

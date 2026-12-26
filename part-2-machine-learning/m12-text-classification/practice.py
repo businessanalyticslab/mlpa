@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#M12) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m12-text-classification/practice.py)
+# Python cell script · M12 · Text classification and TF-IDF
+# https://businessanalyticslab.github.io/mlpa/guides/M12.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/M12.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/practice.ipynb)
 #
 # # Practice · Is a compliment hiding a complaint?
 #
@@ -24,7 +26,6 @@ probe = ["not clean","not very quiet","great lobby but dirty room",
 df = pd.DataFrame({"text":praise+issues+probe,"complaint":[0]*10+[1]*10+[1,1,1,0,1,0]})
 print(df.head().to_string(index=False))
 
-# %%
 # ## Your analysis
 # Change the starter code. Use a small hand calculation or an assertion to check the result.
 
@@ -34,7 +35,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 # Make two pipelines using ngram_range=(1,1) and (1,2). Keep the probes out of fit().
 
-# %%
 # ## Decision note
 # Replace the prompts in the next cell. Swap with a partner and ask them to reproduce your result from a clean session.
 
@@ -44,8 +44,5 @@ evidence = ""  # Include a number and its unit.
 limitation = ""  # What could reverse your decision?
 print(claim, evidence, limitation)
 
-# %%
 # **Submit** the completed notebook or script, a table or figure and your decision note. Five marks for correct calculations (2), a reproducible check (1), evidence (1) and a limitation (1).
-
-# %%
 # [Revisit lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m12-text-classification/lesson.ipynb) · [Course index](https://businessanalyticslab.github.io/mlpa/)

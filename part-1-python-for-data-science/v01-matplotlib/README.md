@@ -1,10 +1,14 @@
 # V01 · Matplotlib from first marks to figures
 
-Which picture explains the rush?
+A café can take 45 orders per hour. Compare three successive counts of 32, 58 and 72. Which shift deserves cover first?
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/V01.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/practice.ipynb)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/V01.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/practice.ipynb)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![Does the horizontal order matter?](../../assets/diagrams/V01.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,12 +36,12 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Export and inspect](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s22)
 23. [Transfer to a cumulative report](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s23)
 24. [Build a management figure](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s24)
-25. [Size a raster for publication](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s25)
-26. [Reconstruct cumulative counts](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s26)
-27. [Select a staffing capacity](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s27)
-28. [Compare share with angle](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s28)
-29. [Inspect how bins change the view](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s29)
-30. [Identify intervals beyond a waiting target](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s30)
-31. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s31)
+25. [Size a raster for publication](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s25) · optional
+26. [Reconstruct cumulative counts](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s26) · optional
+27. [Select a staffing capacity](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s27) · optional
+28. [Compare share with angle](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s28) · optional
+29. [Inspect how bins change the view](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s29) · optional
+30. [Identify intervals beyond a waiting target](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s30) · optional
+31. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/V01.html#s31) · optional
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

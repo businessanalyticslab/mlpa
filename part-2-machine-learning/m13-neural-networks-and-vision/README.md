@@ -1,19 +1,14 @@
 # M13 · Neural networks
 
-A handwritten 9 becomes a 3 when a sticker covers part of a parcel label. The network is very sure of itself. Your team has to decide which parcels can travel without a human check.
+A parcel scanner reads two parts of a handwritten digit at 0.8 and 0.2 brightness. One stroke supports the guess, the other counts against it. How much reaches the next layer?
 
-**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M13.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb) · [Classroom lab](https://businessanalyticslab.github.io/mlpa/#M13/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M13.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m13-neural-networks-and-vision/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#M13/lab)
 
-Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
+![Is the weighted score positive?](../../assets/diagrams/M13.png)
 
-## Case data
+## Study files
 
-[digits.csv](../../data/digits.csv) · [cinema.csv](../../data/cinema.csv) · [reviews.csv](../../data/reviews.csv)
-
-```python
-import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/digits.csv")
-```
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -30,19 +25,8 @@ df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/ma
 11. [Decide when to stop](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s11)
 12. [Send uncertain parcels to a person](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s12)
 13. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s13)
-14. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s14)
-15. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s15)
-16. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s16)
-17. [The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s17)
-18. [Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s18)
-19. [Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s19)
-20. [Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s20)
-21. [Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s21)
-22. [Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s22)
-23. [Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s23)
-24. [Worked lab · Neural networks](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s24)
-25. [Compare methods · Text classification and TF-IDF](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s25)
-26. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s26)
-27. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s27)
+14. [Worked lab · Neural networks](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s14)
+15. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s15)
+16. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M13.html#s16)
 
-[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

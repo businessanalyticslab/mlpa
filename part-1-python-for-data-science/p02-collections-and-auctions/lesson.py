@@ -4,6 +4,23 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P02.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/practice.ipynb)
 # # P02 · Collections and text
 #
+# ### Who is actually winning?
+#
+# Asha bids ₹500, Neel bids ₹620 and Asha returns with ₹700. How many people bid, and what evidence must the organiser keep?
+
+# %%
+bids = [("Asha", 500), ("Neel", 620), ("Asha", 700)]
+print(len(bids), len({"Asha", "Neel"}))
+print(bids[-1])
+
+# Three events came from two names. The last bid also happens to be the highest here. A time-ordered list preserves the evidence needed to check that coincidence.
+#
+# **Check yourself.** Neel adds a later bid of ₹600. Has the winner changed?
+#
+# **Reasoning.** No. The last record changed, but the highest recorded offer remains ₹700. Confirm identities using bidder IDs before payment.
+# ![Must we replay every bid? Yes — Keep a list of events. No — Look up by bidder ID.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P02.png)
+# ### The full case
+#
 # Four bids appear on the screen. The organiser says four people participated. Can a different choice of Python collection change the winner?
 #
 # ### Before you begin
@@ -24,6 +41,11 @@ from IPython.display import display
 # |4|19–24|Auction and admissions|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p02-collections-and-auctions/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p02-collections-and-auctions/lesson.py)
 # ## 01 · Strings preserve identity
 #
 # The auction desk receives a name with an extra space. A string is an ordered sequence of characters. Its length includes spaces. Two entries can look alike on a projector while comparing unequal. Before treating names as keys, examine the representation that exposes those invisible differences.
@@ -715,7 +737,7 @@ plt.show()
 # | 5 | 4 | 3 |
 # | 6 | 4 | 3 |
 #
-# Between settings 3 and 5, **raw names** changes by +1.000 and **clean names** by +1.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 3 and 5, **raw names** changes by +1.000 and **clean names** by +1.000.
 #
 # The empty prefix contains no people. The third submission creates a fourth-looking spelling problem before Ravi arrives. Once both spellings become asha, the third event changes the price history but leaves the number of distinct people unchanged. A running view catches the exact event at which a count diverges.
 #
@@ -771,7 +793,7 @@ plt.show()
 # | 3 | 1,820 | 1,200 |
 # | 5 | 3,020 | 0 |
 #
-# Between settings 1 and 3, **before cut** changes by +1,320.000 and **after cut** by -1,320.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 1 and 3, **before cut** changes by +1,320.000 and **after cut** by -1,320.000.
 #
 # Moving the cut by one transfers one amount from the suffix to the prefix. Their combined total remains ₹3,020 even when one side is empty. A repeated or omitted event would violate this conservation check. This is the same boundary convention used by many array operations.
 #
@@ -828,7 +850,7 @@ plt.show()
 # | 650 | 650 | 700 |
 # | 800 | 800 | 800 |
 #
-# Between settings 540 and 560, **latest entry** changes by +20.000 and **highest entry** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 540 and 560, **latest entry** changes by +20.000 and **highest entry** by +0.000.
 #
 # At ₹550 the latest-entry dictionary would send the prize to Ravi while the maximum policy retains Asha. Above the old record both rules agree. This is a case where a technically correct dictionary update can implement the wrong agreement.
 #
@@ -887,7 +909,7 @@ plt.show()
 # | 710 | 1 | 2 |
 # | 750 | 1 | 2 |
 #
-# Between settings 690 and 710, **joint leaders** changes by +0.000 and **reserve met** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 690 and 710, **joint leaders** changes by +0.000 and **reserve met** by +0.000.
 #
 # A tie at the very top occurs at one setting. At ₹620 Ravi matches a lower offer and there is still only one leader. A comparison between the first two unsorted names could miss the true tie. The reserve count answers a separate eligibility question.
 #
@@ -953,7 +975,7 @@ plt.show()
 # | 4 | 2 | 1 |
 # | 5 | 3 | 2 |
 #
-# Between settings 2 and 4, **morning forms** changes by +1.000 and **current am** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 2 and 4, **morning forms** changes by +1.000 and **current am** by +0.000.
 #
 # The third form can decrease the current count even though no form is deleted from the source list. The two views support different tasks. A clerk handling every revision needs the first history. The person setting up chairs needs the latest valid preference for each ID.
 #
@@ -1012,7 +1034,7 @@ plt.show()
 # | 4 | 2 | 1 |
 # | 5 | 3 | 1 |
 #
-# Between settings 3 and 5, **verified guests** changes by +1.000 and **id checks** by +1.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 3 and 5, **verified guests** changes by +1.000 and **id checks** by +1.000.
 #
 # A second scan by 008 changes neither count. At four scans there are three unique people but only two verified guests. The last arrival resolves the missing confirmed guest without resolving the unmatched 011. Equal totals never substitute for an identity-level comparison.
 #
@@ -1040,7 +1062,7 @@ plt.show()
 # A string method creates a cleaned value. The raw spelling survives in the source list. Sorting with `key=lambda pair: pair[1]` gives Python a tiny function whose answer is the field to compare. Sorting entire tuples without this instruction compares names first.
 #
 # **Self-check.** Two “Asha” accounts have different customer numbers. Would trimming the name and keeping only the higher bid be valid? No. Normalise spelling for display, but use the customer number as the key when identity matters.
-# ### 01 / Preserve the evidence
+# ### Preserve the evidence
 # A list keeps order. Each tuple pairs a name with a rupee bid. Index 0 means the first entry and −1 the last. A slice stops just before its second index.
 
 # %%
@@ -1057,7 +1079,7 @@ print(bids[0][1])
 # |Hypothetical later bid|asha|700|
 #
 # Suppose the last bid was ₹550. A running maximum keeps the ₹700 record. A blind update would overwrite it.
-# ### 02 / Decide what counts as the same bidder
+# ### Decide what counts as the same bidder
 # A set retains distinct values. Strip outer spaces and fold case before counting. Two people can still share a name, so a real auction would need bidder IDs.
 
 # %%
@@ -1066,7 +1088,7 @@ print(names)
 print("Unique bidders", len(set(names)))
 
 # The expression inside the brackets creates one cleaned string per pair. The result keeps all four events for audit.
-# ### 03 / Rank without losing the winning bid
+# ### Rank without losing the winning bid
 # A dictionary associates a unique key with a value. Each iteration visits a pair. For positive bids, zero is a safe starting value. Taking the maximum prevents a later lower bid from replacing an earlier one.
 
 # %%

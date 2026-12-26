@@ -4,6 +4,24 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P07.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/practice.ipynb)
 # # P07 · Statistics and uncertainty
 #
+# ### Whose wait is typical?
+#
+# Five deliveries take 20, 21, 22, 23 and 64 minutes. The manager wants to advertise an average wait. What will most customers recognise?
+
+# %%
+import numpy as np
+
+wait = np.array([20, 21, 22, 23, 64])
+print(np.mean(wait), np.median(wait), sum(wait > 30))
+
+# The mean is 30 minutes and the median is 22. One customer waited over an hour. Report the middle experience and the failure rate separately.
+#
+# **Check yourself.** What changes if the last trip takes another 20 minutes?
+#
+# **Reasoning.** The mean rises by four minutes. The median and share above 30 minutes stay the same.
+# ![What is the customer asking? Typical — How long is a usual wait?. Risk — Will I miss a deadline?.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P07.png)
+# ### The full case
+#
 # The median delivery is faster, yet a customer waits eighty minutes. Which measure belongs on a service promise and how certain can the team be with twenty trips in each period?
 #
 # ### Before you begin
@@ -24,6 +42,11 @@ from IPython.display import display
 # |4|19–24|Evaluate policies|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p07-distributions-and-sampling/lesson.py)
 # ## 01 · Begin with the population
 #
 # A dispatcher has twenty journey times before a change and twenty afterwards. A population is the set we want to describe, such as all future deliveries in a service zone. A sample is what we observed. A statistic summarises the sample. A parameter describes the population. The gap between the two matters when promising a delivery time.
@@ -761,7 +784,7 @@ plt.show()
 # | 120 | 30.25 | 23 |
 # | 180 | 33.25 | 23 |
 #
-# Between settings 75 and 85, **mean minutes** changes by +0.500 and **median minutes** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 75 and 85, **mean minutes** changes by +0.500 and **median minutes** by +0.000.
 #
 # Each twenty additional minutes adds one minute to the mean. The middle observations never move because the changed journey stays at the upper end. A stable median reassures us about an ordinary trip while saying little about the staff time consumed by a severe incident.
 #
@@ -816,7 +839,7 @@ plt.show()
 # | 91 | 37.58 | 53.61 |
 # | 100 | 43 | 80 |
 #
-# Between settings 89 and 91, **old minutes** changes by +0.760 and **new minutes** by +4.680. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 89 and 91, **old minutes** changes by +0.760 and **new minutes** by +4.680.
 #
 # The new policy looks attractive near the middle and troublesome near the slow end. Interpolation connects neighbouring positions and can move rapidly where there is a large gap. A percentile selected after seeing the results can favour whichever policy the analyst already prefers.
 #
@@ -873,7 +896,7 @@ plt.show()
 # | 46 | 0 | 15 |
 # | 65 | 0 | 5 |
 #
-# Between settings 44 and 46, **old late (%)** changes by +0.000 and **new late (%)** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 44 and 46, **old late (%)** changes by +0.000 and **new late (%)** by +0.000.
 #
 # Both curves descend in steps because no journey becomes late when more time is allowed. At thirty minutes the new method has seven fewer breaches. At forty-five it has three more. A threshold is a substantive part of the question and must be justified by customer needs.
 #
@@ -931,7 +954,7 @@ plt.show()
 # | 50 | 40 | 10 |
 # | 100 | 80 | 0 |
 #
-# Between settings 5 and 15, **true alerts** changes by +8.000 and **false alerts** by -2.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 5 and 15, **true alerts** changes by +8.000 and **false alerts** by -2.000.
 #
 # Correct alerts increase with the number of genuinely delayed orders. False alerts decrease because fewer shipments remain eligible to generate them. At ten late shipments we expect eight genuine warnings against eighteen false alarms. The alert precision is eight divided by twenty-six.
 #
@@ -988,7 +1011,7 @@ plt.show()
 # | 50 | 50 | 45 |
 # | 100 | 100 | 70 |
 #
-# Between settings 35 and 45, **no action (inr)** changes by +10.000 and **intervene (inr)** by +5.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 35 and 45, **no action (inr)** changes by +10.000 and **intervene (inr)** by +5.000.
 #
 # The expected loss without action is numerically equal to the displayed percentage because failure costs ₹100. At forty percent the cost of prevented failures offsets the intervention. Above that risk the lower line belongs to the intervention. These are expected amounts across comparable orders.
 #
@@ -1044,7 +1067,7 @@ plt.show()
 # | 56 | 280 | 210 |
 # | 72 | 510 | 510 |
 #
-# Between settings 54 and 56, **unequal cost** changes by +7.500 and **equal cost** by +25.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 54 and 56, **unequal cost** changes by +7.500 and **equal cost** by +25.000.
 #
 # The equal-cost curve is lowest around the middle of the demand sample. Greater shortage cost shifts the preferred quantity upward. Evaluate integer quantities because a kitchen prepares whole portions. Both curves exclude fixed labour and assume yesterday’s sample represents tomorrow.
 #
@@ -1077,7 +1100,7 @@ df = pd.DataFrame({"period":["Old"]*20+["New"]*20,
                16,17,18,19,19,20,21,22,22,23,23,24,24,25,26,27,28,51,60,80]})
 print(df.head().to_string(index=False))
 
-# ### 01 / Separate centre from tail
+# ### Separate centre from tail
 # The mean divides total minutes by orders. The median splits sorted observations in half. A 90th percentile is a boundary near the slowest tenth. Pandas interpolates between adjacent values when needed.
 
 # %%
@@ -1095,7 +1118,7 @@ print(g.quantile(.90))
 # |100th|Row 20|80|
 #
 # For linear interpolation the one-based position is 1 + (n − 1)p. At p = 0.9 this gives 18.1. Move one tenth of the way from 51 to 60.
-# ### 02 / Show the individuals
+# ### Show the individuals
 # A box spans the middle half. Its inner line is the median. Points beyond the whiskers deserve investigation. Do not erase a genuine failure because it looks unusual.
 
 # %%
@@ -1109,7 +1132,7 @@ ax.legend()
 plt.show()
 print(df.assign(late=df.minutes>45).groupby("period").late.mean())
 
-# ### 03 / How repeatable is the difference?
+# ### How repeatable is the difference?
 # Resample 20 deliveries with replacement from each group. Compute the new median minus the old median 2,000 times. The middle 95% of these simulated gaps describes sampling variation under an independent, representative sample assumption.
 
 # %%

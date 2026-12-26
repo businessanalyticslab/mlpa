@@ -1,16 +1,22 @@
-# X04 · Which café special should we try next?
+# X04 · Exploration and exploitation
 
-The café can display one offer per visitor. Learn from feedback while balancing immediate contribution against information for tomorrow. Start after M05.
+A café can display one offer. Chai earns ₹18 when accepted, a wrap ₹45 and cold brew ₹60. Assume acceptance rates of 55%, 30% and 20%. Which offer should the board favour?
 
-[Interactive lesson](https://businessanalyticslab.github.io/mlpa/#X04) · [Video](../../assets/walkthroughs/X04.mp4) · [Transcript](../../assets/walkthroughs/#x04)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/X04.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#X04/lab)
 
-| Start here | GitHub | Colab | Spyder |
-|---|---|---|---|
-| Worked example | [Read](lesson.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/lesson.ipynb) | [Script](lesson.py) |
-| Your investigation | [Read](practice.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/practice.ipynb) | [Script](practice.py) |
+![Is this an exploration round?](../../assets/diagrams/X04.png)
 
-Run the cells in order. These examples create their own simulated data. [Local setup](../../start/)
+## Study files
 
-## Your assignment
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
-Shorten the day to 50 visitors, then raise cold brew acceptance to 0.28. Compare at least 30 seeds with identical environments across policies. Give the owner a reason to keep some exploration even when a winner seems clear.
+## Contents
+
+1. [Separate sales from contribution](https://businessanalyticslab.github.io/mlpa/guides/X04.html#s01)
+2. [Update an average without storing every sale](https://businessanalyticslab.github.io/mlpa/guides/X04.html#s02)
+3. [Compare decisions across repeated days](https://businessanalyticslab.github.io/mlpa/guides/X04.html#s03)
+4. [How long does the café have to learn?](https://businessanalyticslab.github.io/mlpa/guides/X04.html#s04)
+5. [When today’s offer changes tomorrow](https://businessanalyticslab.github.io/mlpa/guides/X04.html#s05)
+6. [Independent investigation](https://businessanalyticslab.github.io/mlpa/guides/X04.html#s06)
+
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

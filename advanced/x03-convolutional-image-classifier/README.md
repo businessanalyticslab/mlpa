@@ -1,16 +1,23 @@
-# X03 · Can a scanner recognise a shifted shirt?
+# X03 · Convolutional neural networks
 
-Replace a position-specific digit reader with a small convolutional classifier. A warehouse wants to separate T-shirts and trousers in a controlled scanner. Use the gradient exercise in M13 first.
+Picture a sleeve edge as three identical rows of dark, dark and bright pixels. Multiply each row by −1, 0 and 1, then add the results. What happens when the edge reverses?
 
-[Interactive lesson](https://businessanalyticslab.github.io/mlpa/#X03) · [Video](../../assets/walkthroughs/X03.mp4) · [Transcript](../../assets/walkthroughs/#x03)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/X03.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#X03/lab)
 
-| Start here | GitHub | Colab | Spyder |
-|---|---|---|---|
-| Worked example | [Read](lesson.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/lesson.ipynb) | [Script](lesson.py) |
-| Your investigation | [Read](practice.ipynb) | [Run](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x03-convolutional-image-classifier/practice.ipynb) | [Script](practice.py) |
+![Does the patch match this edge?](../../assets/diagrams/X03.png)
 
-Run the cells in order. These examples create their own simulated data. [Local setup](../../start/)
+## Study files
 
-## Your assignment
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
-Compare the horizontal shift with a one-pixel downward shift. Draw both feature maps for a learned filter. Identify one limit of the two-template simulation and design a real test including an unknown garment.
+## Contents
+
+1. [Learn a local pattern](https://businessanalyticslab.github.io/mlpa/guides/X03.html#s01)
+2. [What survives a smaller feature map?](https://businessanalyticslab.github.io/mlpa/guides/X03.html#s02)
+3. [Make the detector trainable](https://businessanalyticslab.github.io/mlpa/guides/X03.html#s03)
+4. [Send the error back](https://businessanalyticslab.github.io/mlpa/guides/X03.html#s04)
+5. [Test a different position](https://businessanalyticslab.github.io/mlpa/guides/X03.html#s05)
+6. [Separate a shift from a new garment](https://businessanalyticslab.github.io/mlpa/guides/X03.html#s06)
+7. [Independent investigation](https://businessanalyticslab.github.io/mlpa/guides/X03.html#s07)
+
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

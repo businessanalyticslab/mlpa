@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#M01) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-2-machine-learning/m01-prediction-and-leakage/practice.py)
+# Python cell script · M01 · ML workflow and leakage
+# https://businessanalyticslab.github.io/mlpa/guides/M01.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/M01.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/practice.ipynb)
 #
 # # Practice · What do we know at checkout?
 #
@@ -26,7 +28,6 @@ df = pd.DataFrame(dict(km=km,rain=rain,zone=zone,minutes=minutes,
                        support=(minutes>40).astype(int),batch=np.where(later,"New","Old")))
 print(df.head().to_string(index=False))
 
-# %%
 # ## Your analysis
 # Change the starter code. Use a small hand calculation or an assertion to check the result.
 
@@ -35,7 +36,6 @@ old = df.iloc[:450].copy()
 old["late"] = (old.minutes>35).astype(int)
 # Train on rows 0–299 and evaluate on 300–449.
 
-# %%
 # ## Decision note
 # Replace the prompts in the next cell. Swap with a partner and ask them to reproduce your result from a clean session.
 
@@ -45,8 +45,5 @@ evidence = ""  # Include a number and its unit.
 limitation = ""  # What could reverse your decision?
 print(claim, evidence, limitation)
 
-# %%
 # **Submit** the completed notebook or script, a table or figure and your decision note. Five marks for correct calculations (2), a reproducible check (1), evidence (1) and a limitation (1).
-
-# %%
 # [Revisit lesson](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/lesson.ipynb) · [Course index](https://businessanalyticslab.github.io/mlpa/)

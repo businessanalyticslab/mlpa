@@ -1,19 +1,14 @@
 # M01 · ML workflow and leakage
 
-The customer has one finger on the checkout button. You have five seconds to make a promise. A data scientist offers an almost perfect warning system built on yesterday’s support calls. Would you put it live?
+A courier is assigned six minutes after checkout. The parcel arrives after 38 minutes. Which information could the checkout screen have used?
 
-**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M01.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/practice.ipynb) · [Classroom lab](https://businessanalyticslab.github.io/mlpa/#M01/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/M01.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/m01-prediction-and-leakage/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#M01/lab)
 
-Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
+![Was it known at checkout?](../../assets/diagrams/M01.png)
 
-## Case data
+## Study files
 
-[delivery.csv](../../data/delivery.csv) · [cinema.csv](../../data/cinema.csv)
-
-```python
-import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/delivery.csv")
-```
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -25,20 +20,8 @@ df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/ma
 6. [Earn the right to complicate](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s06)
 7. [A rehearsal for launch](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s07)
 8. [Turn a prediction into a promise](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s08)
-9. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s09)
-10. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s10)
-11. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s11)
-12. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s12)
-13. [The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s13)
-14. [Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s14)
-15. [Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s15)
-16. [Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s16)
-17. [Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s17)
-18. [Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s18)
-19. [Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s19)
-20. [Worked lab · ML workflow and leakage](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s20)
-21. [Compare methods · Monitoring and drift](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s21)
-22. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s22)
-23. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s23)
+9. [Worked lab · ML workflow and leakage](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s09)
+10. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s10)
+11. [Method index](https://businessanalyticslab.github.io/mlpa/guides/M01.html#s11)
 
-[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

@@ -1,10 +1,14 @@
 # P07 · Statistics and uncertainty
 
-Did delivery actually get faster?
+Five deliveries take 20, 21, 22, 23 and 64 minutes. The manager wants to advertise an average wait. What will most customers recognise?
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/P07.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/practice.ipynb) · [Short classroom lab](https://businessanalyticslab.github.io/mlpa/#P07/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/P07.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p07-distributions-and-sampling/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#P07/lab)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![What is the customer asking?](../../assets/diagrams/P07.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,13 +36,13 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Transfer to café inventory](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s22)
 23. [Communicate a decision](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s23)
 24. [Plan a precision target](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s24)
-25. [Move one exceptionally late trip](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s25)
-26. [Select a percentile](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s26)
-27. [Renegotiate the promise](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s27)
-28. [Base rates in a warning system](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s28)
-29. [Pay for prevention](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s29)
-30. [Balance leftovers and shortages](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s30)
-31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s31)
+25. [Move one exceptionally late trip](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s25) · optional
+26. [Select a percentile](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s26) · optional
+27. [Renegotiate the promise](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s27) · optional
+28. [Base rates in a warning system](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s28) · optional
+29. [Pay for prevention](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s29) · optional
+30. [Balance leftovers and shortages](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s30) · optional
+31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s31) · optional
 32. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/P07.html#s32)
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

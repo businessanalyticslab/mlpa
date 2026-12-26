@@ -1,7 +1,7 @@
 # Python cell script · V03 · Interactive visualisation with Plotly
 # https://businessanalyticslab.github.io/mlpa/guides/V03.html
 from IPython.display import display
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/V03.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v03-plotly/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v03-plotly/practice.ipynb)
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/V03.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v03-plotly/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v03-plotly/practice.ipynb)
 # # V03 · Practice
 #
 # A supervisor wants to filter a route report in a browser, inspect individual trips and send the result to a colleague. How can you keep every displayed state tied to a verified number?

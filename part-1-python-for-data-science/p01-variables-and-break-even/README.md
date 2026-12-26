@@ -1,10 +1,14 @@
 # P01 · Python foundations
 
-Can the festival café break even?
+A ₹40 drink costs ₹18 to make. After 81 sales, will the club cover ₹1,800 of rent? Try one extra sale.
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/P01.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/practice.ipynb) · [Short classroom lab](https://businessanalyticslab.github.io/mlpa/#P01/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/P01.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p01-variables-and-break-even/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#P01/lab)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![Price minus cost is positive?](../../assets/diagrams/P01.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,13 +36,13 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Model a step in cost](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s22)
 23. [Communicate uncertainty](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s23)
 24. [Build a reproducible decision note](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s24)
-25. [What does the till remember?](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s25)
-26. [Plan the carton order](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s26)
-27. [Price a cancelled order](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s27)
-28. [A wholesale discount](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s28)
-29. [Screening with a steward](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s29)
-30. [Count the complimentary seats](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s30)
-31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s31)
+25. [What does the till remember?](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s25) · optional
+26. [Plan the carton order](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s26) · optional
+27. [Price a cancelled order](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s27) · optional
+28. [A wholesale discount](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s28) · optional
+29. [Screening with a steward](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s29) · optional
+30. [Count the complimentary seats](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s30) · optional
+31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s31) · optional
 32. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/P01.html#s32)
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

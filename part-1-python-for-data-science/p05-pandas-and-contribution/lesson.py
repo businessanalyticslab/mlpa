@@ -2,7 +2,33 @@
 # https://businessanalyticslab.github.io/mlpa/guides/P05.html
 from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/P05.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p05-pandas-and-contribution/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p05-pandas-and-contribution/practice.ipynb)
-# # Pandas from first table to business decision
+# # P05 · Pandas from first table to business decision
+#
+# ### Which bestseller earns more?
+#
+# A café sells 15 cups of chai at ₹30 and six cold brews at ₹100. After ingredients costing ₹12 and ₹40 per cup respectively, which earns more?
+
+# %%
+import pandas as pd
+
+menu = pd.DataFrame(
+    {
+        "item": ["Chai", "Cold brew"],
+        "cups": [15, 6],
+        "price": [30, 100],
+        "cost": [12, 40],
+    }
+)
+menu["left"] = menu.cups * (menu.price - menu.cost)
+print(menu[["item", "cups", "left"]])
+
+# Chai wins by number sold. Cold brew leaves ₹360 against ₹270. Each row here is a product summary. The receipt file later contains several rows for each product.
+#
+# **Check yourself.** Does ₹360 mean profit for the day?
+#
+# **Reasoning.** No. It contributes toward rent and other fixed costs. The full case adds wraps, preparation time and the original receipts.
+# ![What is the owner trying to maximise? Demand — Count cups sold. Margin — Calculate contribution.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/P05.png)
+# ### The full case
 #
 # At closing time the café has sold 15 cups of chai, seven wraps and six cold brews. The cashier wants chai on tomorrow’s board. The owner points to the money collected for wraps. The chef asks how much money is left after paying for ingredients. **Can three people read the same receipt book and each pick a different winner?**
 #
@@ -18,6 +44,11 @@ from IPython.display import display
 # | Work independently | 19–23 | A passenger analysis, export and assessment |
 #
 # Allow roughly 60–90 minutes per session including practice. This is a study estimate. You can read the results here or run the notebook from the first cell. In Spyder, open the Python file and run its cells in order. Restart and run from the top if an experiment changes a later result. For a local installation, run `python -m pip install pandas numpy matplotlib seaborn openpyxl ipython` in your environment’s terminal.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Try the final task before opening the worked answers or comparing your approach with a partner.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p05-pandas-and-contribution/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/p05-pandas-and-contribution/lesson.py)
 # ## 01 · Think in rows, columns and labels
 #
 # A spreadsheet can mix titles, notes, totals and data on one sheet. A DataFrame works best as a rectangle in which each row records one observation and each column records one property. The question “one observation of what?” is the first design choice.

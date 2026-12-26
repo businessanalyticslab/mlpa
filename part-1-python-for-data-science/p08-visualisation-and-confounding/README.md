@@ -1,10 +1,14 @@
 # P08 · Visual reasoning and fair comparisons
 
-Which branch is really faster?
+East serves mostly dine-in customers and West mostly pickups. East is faster within each channel. Can West still win the headline comparison?
 
-**[Read and experiment](https://businessanalyticslab.github.io/mlpa/guides/P08.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/practice.ipynb) · [Short classroom lab](https://businessanalyticslab.github.io/mlpa/#P08/lab)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/P08.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/p08-visualisation-and-confounding/practice.ipynb) · [Classroom activity](https://businessanalyticslab.github.io/mlpa/#P08/lab)
 
-GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the interactive guide for browser controls. In Spyder, open [lesson.py](lesson.py), run the cells in order and work through [practice.py](practice.py). The [course requirements](../../requirements.txt) list the local packages.
+![What will the comparison decide?](../../assets/diagrams/P08.png)
+
+## Study files
+
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -32,13 +36,13 @@ GitHub shows the worked [notebook](lesson.ipynb) with saved results. Use the int
 22. [Compare economic value](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s22)
 23. [Explain the reversal in one figure](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s23)
 24. [Specify an accountable decision](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s24)
-25. [Shift the common workload](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s25)
-26. [Reconstruct an overall reversal](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s26)
-27. [Test the visual baseline](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s27)
-28. [Ask how many orders must improve](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s28)
-29. [Value the advertising mix](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s29)
-30. [Set a transparent bonus weight](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s30)
-31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s31)
+25. [Shift the common workload](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s25) · optional
+26. [Reconstruct an overall reversal](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s26) · optional
+27. [Test the visual baseline](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s27) · optional
+28. [Ask how many orders must improve](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s28) · optional
+29. [Value the advertising mix](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s29) · optional
+30. [Set a transparent bonus weight](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s30) · optional
+31. [Classroom case](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s31) · optional
 32. [Independent assignment](https://businessanalyticslab.github.io/mlpa/guides/P08.html#s32)
 
-[Python guides](../) · [Datasets](../../data/) · [All chapters](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

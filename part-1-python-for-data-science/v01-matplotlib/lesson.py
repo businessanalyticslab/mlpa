@@ -4,6 +4,30 @@ from IPython.display import display
 # [Course](https://businessanalyticslab.github.io/mlpa/) · [Interactive guide](https://businessanalyticslab.github.io/mlpa/guides/V01.html) · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/lesson.ipynb) · [Practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/practice.ipynb)
 # # V01 · Matplotlib from first marks to figures
 #
+# ### When does capacity run out?
+#
+# A café can take 45 orders per hour. Compare three successive counts of 32, 58 and 72. Which shift deserves cover first?
+
+# %%
+import matplotlib.pyplot as plt
+
+hours = [11, 12, 13]
+orders = [32, 58, 72]
+plt.bar(hours, orders, color=["#00695c", "#b34b19", "#b34b19"])
+plt.axhline(45, color="#444590", ls="--", label="Capacity 45")
+plt.xticks(hours, ["11 am", "Noon", "1 pm"])
+plt.ylabel("Orders in the hour")
+plt.legend()
+plt.show()
+
+# The 1 pm hour exceeds capacity by 27 orders. Noon is also above capacity. The horizontal reference turns a count chart into a staffing decision.
+#
+# **Check yourself.** Does this prove the café lost 40 sales?
+#
+# **Reasoning.** No. The queue might absorb some demand. You need observed abandonment to estimate lost sales.
+# ![Does the horizontal order matter? Time — Connect adjacent hours. Groups — Use separate bars.](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/assets/diagrams/V01.png)
+# ### The full case
+#
 # The café has eight hourly counts, a staffing target and room for one figure in the meeting. How can a chart reveal exactly when capacity runs out?
 #
 # ### Before you begin
@@ -24,6 +48,11 @@ from IPython.display import display
 # |4|19–24|Design and export|
 #
 # Finish each session by explaining one output to a classmate without showing the code. After the four sessions, use sections 25–30 to test assumptions and the final assignment to make your own recommendation. In a short class, complete one session and one experiment, then use the worked answers for revision.
+# ### How to study this chapter
+#
+# Run the notebook from the top. The visual guide lets you explore the same examples without running Python. Sections 25–31 are optional. You can go straight to the assignment after the main case.
+#
+# [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-1-python-for-data-science/v01-matplotlib/practice.ipynb) · [Python script](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/part-1-python-for-data-science/v01-matplotlib/lesson.py)
 # ## 01 · Start with a comparison
 #
 # A manager wants to know when to call in extra staff. A list of hourly orders shows magnitude. A line between successive counts reveals how demand builds and recedes. Decide first whether connecting observations has a meaning. Hours have a sequence. Products on a shelf generally do not.
@@ -947,7 +976,7 @@ plt.show()
 # | 180 | 1,080 | 1,620 |
 # | 300 | 1,800 | 2,700 |
 #
-# Between settings 110 and 130, **six inches** changes by +120.000 and **nine inches** by +180.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 110 and 130, **six inches** changes by +120.000 and **nine inches** by +180.000.
 #
 # Doubling resolution doubles both pixel dimensions. A six-by-three-inch picture at 120 dpi has 720 by 360 samples. The same figure at 240 dpi has four times the number of image samples. Check the final display width before committing to a larger file.
 #
@@ -1003,7 +1032,7 @@ plt.show()
 # | 5 | 192 | 225 |
 # | 8 | 292 | 360 |
 #
-# Between settings 3 and 5, **orders received** changes by +130.000 and **potential service** by +90.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 3 and 5, **orders received** changes by +130.000 and **potential service** by +90.000.
 #
 # By the end of the day cumulative capacity exceeds cumulative demand. That can coexist with a severe lunch queue. The calculation would transfer unused capacity from the morning to lunchtime even for tasks that cannot be done ahead. Label any carryover assumption explicitly.
 #
@@ -1062,7 +1091,7 @@ plt.show()
 # | 50 | 30 | 22 |
 # | 80 | 0 | 0 |
 #
-# Between settings 44 and 46, **total excess** changes by -6.000 and **peak excess** by -2.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 44 and 46, **total excess** changes by -6.000 and **peak excess** by -2.000.
 #
 # The first curve changes slope whenever the line crosses an observed count. Beyond 72 the team can meet every observed hour. At capacity 45 three gaps add to 44 while the peak gap is 27. A manager planning a single intervention should know which quantity is being targeted.
 #
@@ -1118,7 +1147,7 @@ plt.show()
 # | 16 | 55.1724 | 24.1379 |
 # | 30 | 69.7674 | 16.2791 |
 #
-# Between settings 14 and 16, **chai share (%)** changes by +3.321 and **wrap share (%)** by -1.788. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 14 and 16, **chai share (%)** changes by +3.321 and **wrap share (%)** by -1.788.
 #
 # When chai grows, the wrap share falls even though exactly seven wraps still sell. A percentage graphic makes this mechanical relationship look like a change in demand. Report the number of units beside the distribution if viewers may infer changes in volume.
 #
@@ -1173,7 +1202,7 @@ plt.show()
 # | 40 | 19 | 17 |
 # | 65 | 20 | 19 |
 #
-# Between settings 29 and 31, **old below** changes by +3.000 and **new below** by +0.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 29 and 31, **old below** changes by +3.000 and **new below** by +0.000.
 #
 # A one-minute adjustment at a heavily repeated value can move several trips. With twenty observations, each trip moves the share by five points. A bin-count panel can be checked by summing the resulting bars and comparing the total with the sample count.
 #
@@ -1232,7 +1261,7 @@ plt.show()
 # | 8 | 2 | 2 |
 # | 15 | 0 | 0 |
 #
-# Between settings 6 and 8, **wait breaches** changes by -1.000 and **also overloaded** by -1.000. Check these differences by subtracting the earlier observation from the later one. The chart connects the tested settings. Values between them have not been measured.
+# Between settings 6 and 8, **wait breaches** changes by -1.000 and **also overloaded** by -1.000.
 #
 # The second count cannot exceed the first because it applies an additional condition. A gap means some long waits occur even with apparently sufficient capacity. Check product mix or equipment problems before expanding the whole shift. These data are hourly means, which can mask variation within each interval.
 #

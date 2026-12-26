@@ -1,5 +1,7 @@
-# %%
-# [Course](https://businessanalyticslab.github.io/mlpa/) · [Experiment](https://businessanalyticslab.github.io/mlpa/#X04) · [Open in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/practice.ipynb) · [Spyder](https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/advanced/x04-bandits-and-cafe-offers/practice.py)
+# Python cell script · X04 · Exploration and exploitation
+# https://businessanalyticslab.github.io/mlpa/guides/X04.html
+from IPython.display import display
+# [Read the guide](https://businessanalyticslab.github.io/mlpa/guides/X04.html) · [Worked notebook](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/practice.ipynb)
 #
 # # Practice · Which café special should we try next?
 #
@@ -17,11 +19,8 @@ margin = np.array([18.,45.,60.])
 chance = np.array([.55,.30,.20])
 print("Expected INR per display",margin*chance)
 
-# %%
 # ## Your assignment
 # Shorten the day to 50 visitors, then raise cold brew acceptance to 0.28. Compare at least 30 seeds with identical environments across policies. Give the owner a reason to keep some exploration even when a winner seems clear.
-
-# %%
 # ### Reproduce the reference method first
 # The next cells restore the lesson model so you can work independently. Start your changes below them.
 
@@ -48,7 +47,6 @@ def simulate(epsilon,seed,n=500):
     return np.sum(rewards),np.cumsum(regret),counts
 print("Counts",simulate(.1,50)[2])
 
-# %%
 # ### Change one assumption
 # Save your original result and compare against it.
 
@@ -57,8 +55,5 @@ print("Counts",simulate(.1,50)[2])
 chance[2] = .28
 print(margin*chance)
 
-# %%
 # **Submit** a comparison table, a supporting figure and a decision in 100 words. Award two marks for correct implementation, one for using the same evaluation cases, one for interpretation and one for recognising a limitation.
-
-# %%
 # [Open lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/advanced/x04-bandits-and-cafe-offers/lesson.ipynb) · [More workshops](https://businessanalyticslab.github.io/mlpa/#advanced)

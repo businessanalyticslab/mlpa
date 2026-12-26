@@ -1,19 +1,14 @@
 # S02 · Naive Bayes and support vectors
 
-The recipe app labels a family dish incorrectly. A cook asks whether the program recognised a spice combination or simply guessed the most common shelf. Make the app’s reasoning inspectable.
+A food delivery app has twelve recipes on shelf A and eight on shelf B. Nine from A and two from B contain ginger. A new search filters for ginger.
 
-**[Open the visual guide](https://businessanalyticslab.github.io/mlpa/guides/S02.html)** · [Run in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/lesson.ipynb) · [Practice in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/practice.ipynb)
+[Try the visual guide](https://businessanalyticslab.github.io/mlpa/guides/S02.html) · [Run the lesson in Colab](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/lesson.ipynb) · [Open practice](https://colab.research.google.com/github/businessanalyticslab/mlpa/blob/main/part-2-machine-learning/s02-bayes-and-support-vectors/practice.ipynb)
 
-Study the [worked notebook](lesson.ipynb) or open [lesson.py](lesson.py) in Spyder. Use [practice.py](practice.py) for your own solution. Run cells in order with the [course packages](../../requirements.txt).
+![What evidence do we use?](../../assets/diagrams/S02.png)
 
-## Case data
+## Study files
 
-[cuisines.csv](../../data/cuisines.csv) · [cinema.csv](../../data/cinema.csv) · [reviews.csv](../../data/reviews.csv) · [bookings.csv](../../data/bookings.csv)
-
-```python
-import pandas as pd
-df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/main/data/cuisines.csv")
-```
+The [lesson notebook](lesson.ipynb) includes saved results. The [practice notebook](practice.ipynb) leaves space for your answers. For Spyder, use the [lesson script](lesson.py) and [practice script](practice.py) with the [course packages](../../requirements.txt).
 
 ## Contents
 
@@ -25,20 +20,14 @@ df = pd.read_csv("https://raw.githubusercontent.com/businessanalyticslab/mlpa/ma
 6. [Stretch a boundary between cuisines](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s06)
 7. [When a straight boundary fails](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s07)
 8. [Audit who loses visibility](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s08)
-9. [Compare the same observations](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s09)
-10. [Look beyond the average](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s10)
-11. [Who carries the downside?](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s11)
-12. [Could a few observations change the story?](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s12)
-13. [The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s13)
-14. [Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s14)
-15. [Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s15)
-16. [Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s16)
-17. [Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s17)
-18. [Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s18)
-19. [Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s19)
-20. [Worked lab · Text classification and TF-IDF](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s20)
-21. [Compare methods · Nearest neighbours](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s21)
-22. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s22)
-23. [Method index](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s23)
+9. [Extension · The cinema commission](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s09) · optional
+10. [Extension · Agree on a fair comparison](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s10) · optional
+11. [Extension · Rehearse the settings](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s11) · optional
+12. [Extension · Put one forecast on the desk](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s12) · optional
+13. [Extension · Open the final six weeks](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s13) · optional
+14. [Extension · Stress the business case](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s14) · optional
+15. [Extension · Cross-examine the result](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s15) · optional
+16. [Independent management brief](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s16)
+17. [Method index](https://businessanalyticslab.github.io/mlpa/guides/S02.html#s17)
 
-[All ML guides](../) · [Data dictionary](../../data/) · [Course](../../)
+[Datasets and field definitions](../../data/) · [Part index](../) · [All chapters](../../)

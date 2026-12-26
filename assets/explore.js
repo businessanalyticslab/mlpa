@@ -100,7 +100,7 @@ if(demos[key]){
  const panel=document.createElement('div')
  panel.className='live concept'
  panel.innerHTML='<div class="eyebrow">Try a small example</div><h3>'+title+'</h3><div class="diagram"></div><label>'+caption+'　<b></b><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+initial+'"></label><output></output>'
- document.querySelector('#intro .tools').after(panel)
+ document.querySelector('#intro .lead').after(panel)
  const input=panel.querySelector('input'),target=panel.querySelector('.diagram')
  const A='#00695c',B='#404c94',C='#ad4517',G='#d7e1e7',D='#173949'
  function drawIdea(){
@@ -125,7 +125,7 @@ if(demos[key]){
  line(50,y(10),520,y(10+v/2),B,3);label(266,20,'Minutes   ·   Orange shows the misses')
  msg='The rule is 10 + '+(v/10).toFixed(1)+' × kilometres. Total squared error is '+cost.toFixed(2)+'. Try to reduce it with the intercept held at ten.'
  }else if(key==='M03'){
- const base=18000-1000*v,premium=4000-350*v
+ const base=15000-1000*v,premium=4000-350*v
  label(300,29,'Illustrative price rules for the same mileage')
  ;[['City',base,0],['Road, fixed gap',base,4000],['Road, interaction',base,premium]].forEach(([n,b,h],i)=>{let y=55+i*55;label(83,y+21,n);box(165,y,b/65,30,A);if(h)box(165+b/65,y,h/65,30,B);label(536,y+21,'₹'+(b+h))})
  msg='The fixed Road premium stays at ₹4,000. The interacting premium falls to ₹'+premium+' at this age. These teaching prices illustrate two assumptions before fitting the actual listings.'
@@ -142,9 +142,9 @@ if(demos[key]){
  label(300,217,found+' found     /     '+(v-found)+' false alerts     /     '+(3-found)+' missed')
  msg='Precision is '+(v?pct(found/v):'undefined with no calls')+'. Recall is '+pct(found/3)+'. There are three cancellations even when the queue changes.'
  }else if(key==='M06'){
- const pts=[[31,8],[40,4],[42,6],[28,1],[52,4]],dist=pts.map(([x,y])=>Math.hypot((x-30)/v,y-4)),win=dist.indexOf(Math.min(...dist))
+ const pts=[[31,8],[40,4]],dist=pts.map(([x,y])=>Math.hypot((x-30)/v,y-4)),win=dist.indexOf(Math.min(...dist))
  label(300,26,'New booking at 30 days and 4 nights')
- pts.forEach(([x,y],i)=>{let t=53+36*i;label(70,t+8,x+' d, '+y+' n');box(142,t,Math.max(2,dist[i]*16),13,i===win?A:G);label(548,t+11,dist[i].toFixed(2))})
+ pts.forEach(([x,y],i)=>{let t=80+66*i;label(70,t+8,x+' d, '+y+' n');box(142,t,Math.max(2,dist[i]*16),13,i===win?A:G);label(548,t+11,dist[i].toFixed(2))})
  msg='Nearest booking is '+pts[win][0]+' days and '+pts[win][1]+' nights. Each bar measures distance after dividing the day difference by '+v+'.'
  }else if(key==='M07'){
  label(300,24,'Eight bookings · four cancellations')
